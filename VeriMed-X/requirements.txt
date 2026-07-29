@@ -1,0 +1,56 @@
+# VeriMed-X — Python dependencies
+# Install: pip install -r requirements.txt
+
+# ── Web framework ──────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9        # form data support
+
+# ── LangChain / LangGraph ──────────────────────────────────────
+langchain==0.2.6
+langchain-core==0.2.11
+langchain-community==0.2.6
+langchain-groq==0.1.6
+langchain-huggingface==0.0.3
+langchain-text-splitters==0.2.2
+langgraph==0.1.19
+
+# ── LLM / Embeddings ───────────────────────────────────────────
+groq==0.9.0
+sentence-transformers==3.0.1
+
+# ── NLI model (DeBERTa) ────────────────────────────────────────
+transformers==4.41.2
+torch==2.6.0                   # CPU build; swap for torch+cu121 if GPU available
+
+# ── Vector store + retrieval ───────────────────────────────────
+faiss-cpu
+rank-bm25==0.2.2               # BM25 sparse retrieval
+
+# ── Database ───────────────────────────────────────────────────
+asyncpg==0.29.0                # async PostgreSQL driver
+pgvector==0.2.5                # pgvector Python client (type codec)
+
+# ── Document loading ───────────────────────────────────────────
+pypdf==4.2.0                   # PDF ingestion for WHO/ICMR guidelines
+
+# ── Validation ─────────────────────────────────────────────────
+pydantic==2.7.4
+pydantic-settings==2.3.1
+
+# ── Frontend ───────────────────────────────────────────────────
+streamlit==1.35.0
+requests==2.32.3               # Streamlit → FastAPI HTTP calls
+
+# ── Utilities ──────────────────────────────────────────────────
+python-dotenv==1.0.1           # load .env files locally
+numpy==1.26.4
+
+# ── Testing (dev-only) ──────────────────────────────────────────
+# These are listed in requirements.txt so a fresh `pip install -r requirements.txt`
+# gives you a working test environment. The test suite is offline-only (uses
+# fake asyncpg / sentence_transformers / torch from tests/conftest.py) — no
+# Postgres or GPU required.
+pytest==8.2.2
+pytest-asyncio==0.23.7
+biopython-datasets

@@ -1,0 +1,59 @@
+{
+  "query_id": "abc-123",
+  "query": "Can Metformin cause Vitamin B12 deficiency?",
+  "draft_answer": "Metformin has been associated with reduced serum vitamin B12 levels in patients with type 2 diabetes. [CHUNK_001] The mechanism involves interference with calcium-dependent absorption of the intrinsic factor-B12 complex. [CHUNK_004] According to ICMR guidelines, annual B12 monitoring is recommended for long-term metformin users. [CHUNK_009]",
+  "claims": [
+    {
+      "claim_id": "C001",
+      "claim_text": "Metformin may reduce serum vitamin B12 levels in patients with type 2 diabetes.",
+      "verdict": "SUPPORTED",
+      "confidence": 0.91,
+      "evidence_strength": "Strong",
+      "reasoning": "Supported by 3 PubMed sources including a 2019 systematic review (PMID 29704894). Confidence 91%, Strong evidence.",
+      "supporting_evidence": [
+        { "source_name": "PubMed", "source_type": "paper", "authority_score": 0.95, "pmid": "29704894", "year": 2019, "title": "Prevalence of B12 deficiency in metformin-treated T2DM" }
+      ],
+      "contradicting_evidence": []
+    },
+    {
+      "claim_id": "C002",
+      "claim_text": "All patients taking Metformin develop vitamin B12 deficiency.",
+      "verdict": "CONTRADICTED",
+      "confidence": 0.82,
+      "evidence_strength": "Moderate",
+      "reasoning": "Contradicted by 2 cohort studies showing only 10-30% prevalence, not universal deficiency.",
+      "supporting_evidence": [],
+      "contradicting_evidence": [
+        { "source_name": "PubMed", "source_type": "paper", "authority_score": 0.85, "pmid": "19190207", "year": 2010, "title": "B12 deficiency prevalence in metformin users" }
+      ]
+    },
+    {
+      "claim_id": "C003",
+      "claim_text": "Annual serum vitamin B12 monitoring is recommended for patients on long-term metformin therapy.",
+      "verdict": "SUPPORTED",
+      "confidence": 0.94,
+      "evidence_strength": "Strong",
+      "reasoning": "Directly supported by ICMR clinical practice guidelines (2023).",
+      "supporting_evidence": [
+        { "source_name": "ICMR", "source_type": "guideline", "authority_score": 0.87, "url": "https://www.icmr.gov.in/", "year": 2023, "title": "ICMR CPG for Type 2 Diabetes Management" }
+      ],
+      "contradicting_evidence": []
+    }
+  ],
+  "conflict_resolution": {
+    "has_conflict": true,
+    "supporting_count": 2,
+    "contradicting_count": 1,
+    "evidence_strength": "Moderate",
+    "final_verdict": "EVIDENCE SUPPORTS WITH NOTABLE DISSENT — 2 claims supported, 1 contradicted."
+  },
+  "overall_confidence": 0.87,
+  "reflection_count": 0,
+  "processing_time_ms": 9240,
+  "grounding_report": {
+    "grounding_score": 0.95,
+    "valid_citations": ["[CHUNK_001]", "[CHUNK_004]", "[CHUNK_009]"],
+    "hallucinated_citations": [],
+    "ungrounded_sentences": []
+  }
+}
