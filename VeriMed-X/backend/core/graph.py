@@ -100,9 +100,9 @@ def _simplify_evidence(chunk: EvidenceChunk) -> dict:
     Strip full chunk text from evidence objects before sending to the frontend.
 
     The frontend needs source metadata for display (source name, PMID, link,
-    authority score). It does not need the raw passage text — that is only
-    required internally by the NLI verifier. Sending full text in every
-    verdict response inflates payload size and leaks corpus content.
+    authority score) plus a short excerpt of the matched passage, so each
+    verdict shows the evidence span it was judged against (Explainability
+    NFR). The full text stays internal to keep payloads small.
     """
     return {
         "source_name":    chunk["source_name"],
@@ -112,6 +112,9 @@ def _simplify_evidence(chunk: EvidenceChunk) -> dict:
         "url":            chunk.get("url"),
         "title":          chunk.get("title"),
         "year":           chunk.get("year"),
+        # Short span of the matched passage so each verdict shows the
+        # evidence it was judged against (Explainability NFR).
+        "excerpt":        (chunk.get("text") or "")[:300] or None,
     }
 
 
@@ -136,6 +139,8 @@ def _format_output_node(state: VeriMedXState) -> dict:
             "claim_text":             v["claim_text"],
             "verdict":                v["verdict"],
             "confidence":             v["confidence"],
+            "nli_score":              v.get("nli_score", 0.0),
+            "is_priority":            v.get("is_priority", False),
             "evidence_strength":      v["evidence_strength"],
             "reasoning":              v["reasoning"],
             # Evidence objects simplified: text field removed
@@ -227,7 +232,7 @@ def make_reflection_router(
         logger.info(
             "[ReflectionRouter] confidence=%.3f (thr=%.2f) | "
             "insufficient_ratio=%.2f (thr=%.2f) | "
-            "passes=%d/%d | conflict=%s → %s",
+            "passes=%d/%d | conflict=%s -> %s",
             overall_confidence, confidence_threshold,
             insufficient_ratio, insufficient_ratio_threshold,
             reflection_count, max_passes,
@@ -330,7 +335,7 @@ def get_verimedx_app(config: Optional[VeriMedXConfig] = None):
 
         config = VeriMedXConfig(
             groq_api_key          = settings.GROQ_API_KEY,
-            claim_extractor_model = "gemma2-9b-it",   # faster for extraction
+            claim_extractor_model = "openai/gpt-oss-20b",   # faster for extraction
         )
 
         @app.on_event("startup")
@@ -341,7 +346,7 @@ def get_verimedx_app(config: Optional[VeriMedXConfig] = None):
         async def query(req: QueryRequest):
             pipeline = get_verimedx_app()
             state    = make_initial_state(req.query, req.session_id)
-            result   = pipeline.invoke(state)
+            result   = await pipeline.ainvoke(state)
             return result["final_response"]
     """
     global _app_instance, _app_config
@@ -376,7 +381,7 @@ if __name__ == "__main__":
 
     cfg = VeriMedXConfig(
         groq_api_key          = api_key,
-        claim_extractor_model = "llama-3.1-70b-versatile",
+        claim_extractor_model = "openai/gpt-oss-20b",
     )
 
     pipeline = get_verimedx_app(cfg)
@@ -384,7 +389,8 @@ if __name__ == "__main__":
         "Can Metformin cause Vitamin B12 deficiency?",
         session_id="smoke_test_001",
     )
-    result = pipeline.invoke(state)
+    import asyncio
+    result = asyncio.run(pipeline.ainvoke(state))
     final  = result.get("final_response", {})
 
     print(f"\nOverall confidence : {final.get('overall_confidence', 0):.2%}")

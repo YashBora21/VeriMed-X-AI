@@ -9,6 +9,7 @@ export type VerdictKey =
   | "SUPPORTED"
   | "NOT_SUPPORTED"
   | "CONTRADICTED"
+  | "EVIDENCE_INCONCLUSIVE"
   | "INSUFFICIENT_EVIDENCE";
 
 export const VERDICT_COLORS: Record<
@@ -38,6 +39,14 @@ export const VERDICT_COLORS: Record<
     text:   "#7f1d1d",   // red-900
     icon:   "❌",
     label:  "CONTRADICTED",
+  },
+  EVIDENCE_INCONCLUSIVE: {
+    badge:  "#7c3aed",   // violet-600
+    bg:     "#f5f3ff",   // violet-50
+    border: "#c4b5fd",   // violet-300
+    text:   "#4c1d95",   // violet-900
+    icon:   "⚖️",
+    label:  "INCONCLUSIVE",
   },
   INSUFFICIENT_EVIDENCE: {
     badge:  "#475569",   // slate-600

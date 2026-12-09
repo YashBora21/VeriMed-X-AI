@@ -39,6 +39,9 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import math
+import os
+import re
 from typing import Any, Dict, List, Optional
 
 import torch
@@ -64,14 +67,32 @@ NLI_MODEL_NAME = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
 # Per-chunk thresholds — chunk is "supporting" or "contradicting" if
 # its individual NLI probability exceeds these values.
 CHUNK_ENTAILMENT_THRESHOLD    = 0.55
-CHUNK_CONTRADICTION_THRESHOLD = 0.55
+# Asymmetric on purpose. DeBERTa-MNLI over-predicts "contradiction" when a
+# passage is on the same topic but states a different fact (e.g. a chunk on
+# HbA1c *treatment targets* <7.0% scored 0.61 contradiction against the
+# correct diagnostic cut-off "HbA1c >= 6.5%"). A false CONTRADICTED on a
+# correct clinical claim is the more harmful error in the UI, so a chunk
+# must be strongly contradictory to count against a claim.
+CHUNK_CONTRADICTION_THRESHOLD = 0.80
 
-# Verdict thresholds — applied to authority-WEIGHTED aggregate scores.
-# Conservative by design: a medical system should prefer "Insufficient
-# Evidence" over a low-confidence SUPPORTED or CONTRADICTED verdict.
+# Verdict thresholds. Verdicts are decided from the chunks that pass
+# the per-chunk thresholds above (see _verify_single_claim).
+# VERDICT_SUPPORTED_MIN_ENTAILMENT / _CONTRADICTED_ are kept for
+# backward compatibility of imports; they are no longer used.
 VERDICT_SUPPORTED_MIN_ENTAILMENT    = 0.65
 VERDICT_CONTRADICTED_MIN_CONTRADICT = 0.55
-VERDICT_INSUFFICIENT_MAX            = 0.35  # both entailment AND contradiction below this
+VERDICT_INSUFFICIENT_MAX            = 0.35  # best entailment below this, no side taken → INSUFFICIENT
+CONFLICT_DOMINANCE_RATIO            = 2.0   # one side needs ≥ 2× the other's authority to win
+
+# Minimum share of a claim's content words a chunk must contain before its
+# NLI contradiction score can count against the claim (off-topic guard).
+CONTRADICTION_MIN_OVERLAP = 0.30
+
+# Pair pruning. Each claim is scored against the chunks it cites plus its
+# top-N most lexically similar chunks, not every retrieved chunk. Cuts
+# DeBERTa pairs ~3x (12 claims x 12 chunks = 144 -> ~60) with no change
+# for claims whose evidence is cited. 0 = score against all chunks.
+NLI_MAX_CHUNKS_PER_CLAIM = int(os.getenv("NLI_MAX_CHUNKS_PER_CLAIM", "5"))
 
 # Evidence strength bands
 STRENGTH_STRONG_MIN_CONFIDENCE   = 0.80
@@ -100,7 +121,7 @@ class NLIVerifier:
     threads in a FastAPI async context.
     """
 
-    def __init__(self, device: str = "cpu") -> None:
+    def __init__(self, device: str = "cpu", quantize: bool = False) -> None:
         """
         Args:
             device: "cpu" (default) or "cuda" if a GPU is available.
@@ -115,6 +136,16 @@ class NLIVerifier:
         self.model = AutoModelForSequenceClassification.from_pretrained(NLI_MODEL_NAME)
         self.model.eval()
         self.model.to(self.device)
+
+        # Optional dynamic int8 quantization of Linear layers (CPU only).
+        # ~1.5-2x faster on CPU; validate accuracy with
+        # evaluation/eval_verifier.py before enabling (env NLI_QUANTIZE=true).
+        self.quantized = bool(quantize and self.device.type == "cpu")
+        if self.quantized:
+            self.model = torch.ao.quantization.quantize_dynamic(
+                self.model, {torch.nn.Linear}, dtype=torch.qint8,
+            )
+            logger.info("[NLIVerifier] Dynamic int8 quantization enabled.")
 
         # Read label order directly from model config rather than hardcoding
         # indices. DeBERTa-v3-base-mnli-fever-anli uses:
@@ -154,10 +185,14 @@ class NLIVerifier:
             Each dict: {"entailment": float, "neutral": float, "contradiction": float}
             Values sum to 1.0 (softmax output).
         """
-        all_results: List[dict[str, float]] = []
+        # Score pairs in length order so each batch pads to similar lengths
+        # (less wasted compute), then restore the caller's order.
+        order = sorted(range(len(pairs)), key=lambda i: len(pairs[i][0]) + len(pairs[i][1]))
+        sorted_pairs = [pairs[i] for i in order]
+        sorted_results: List[dict[str, float]] = []
 
-        for batch_start in range(0, len(pairs), batch_size):
-            batch = pairs[batch_start: batch_start + batch_size]
+        for batch_start in range(0, len(sorted_pairs), batch_size):
+            batch = sorted_pairs[batch_start: batch_start + batch_size]
             premises    = [p for p, _ in batch]
             hypotheses  = [h for _, h in batch]
 
@@ -179,8 +214,11 @@ class NLIVerifier:
                     label: float(row[idx])
                     for idx, label in self.id2label.items()
                 }
-                all_results.append(scores)
+                sorted_results.append(scores)
 
+        all_results: List[dict[str, float]] = [None] * len(pairs)  # type: ignore[list-item]
+        for pos, original_index in enumerate(order):
+            all_results[original_index] = sorted_results[pos]
         return all_results
 
 
@@ -342,6 +380,100 @@ def check_claim_cache(ledger: Any, claim: AtomicClaim, threshold: float = CACHE_
     return asyncio.run(coro)
 
 
+_STOPWORDS = frozenset("""
+a an the and or of in on for to with by is are was were be been being as at from
+that this these those it its into than then such may might can could should would
+patients patient people use used using also more less most other which who whom
+""".split())
+
+
+def _content_tokens(text: str) -> set:
+    return {t for t in re.findall(r"[a-z0-9]+(?:\.[0-9]+)?", text.lower())
+            if t not in _STOPWORDS and (len(t) > 2 or t[0].isdigit())}
+
+
+def _topic_overlap(claim_toks: set, chunk_text: str) -> float:
+    """Share of the claim's content tokens that appear in the chunk."""
+    if not claim_toks:
+        return 0.0
+    return len(claim_toks & _content_tokens(chunk_text)) / len(claim_toks)
+
+
+# Attribution lead-ins ("According to ICMR, ...", "The WHO guideline states
+# that ...", "WHO lists X as Y") are not checkable by NLI: the chunk text
+# rarely names its own source, so DeBERTa scores them neutral (measured:
+# entailment 0.08 with the lead-in vs 1.00 without, same chunk). Source
+# attribution is checked separately via the chunk's metadata.
+_SRC = r"(?:the\s+)?(?:[A-Z][\w\-]*(?:\s+[A-Z0-9][\w\-]*)*\s+)?(?:\d{4}\s+)?"
+_DOC = r"(?:guidelines?|guidance|document|review|study|paper|authors?|evidence|literature|abstract|meta-analysis|recommendations?|criteria)"
+_ATTR_PATTERNS = [
+    # Only source phrases: "In patients with CKD, ..." or "Based on eGFR, ..."
+    # are clinical qualifiers and must be kept.
+    re.compile(r"^(?:according\s+to|per|as\s+per|as\s+stated\s+in)\s+[^,]{2,90},\s*", re.I),
+    re.compile(r"^[Ii]n\s+(?:the\s+)?(?:[A-Z]{2,}[\w\-]*\s+)+(?:\d{4}\s+)?" + _DOC + r"[^,]{0,40},\s*"),
+    re.compile(r"^" + _SRC + r"(?:" + _DOC + r"\s+)?(?:explicitly\s+|also\s+|further\s+)?"
+               r"(?:states?|notes?|says|reports?|indicates?|describes?|confirms?|explains?|emphasi[sz]es|specifies|mentions|highlights|clarifies)"
+               r"\s+(?:that\s+)?", re.I),
+]
+# Trailing form: "..., according to the ICMR Guidelines for ... ." (the
+# source must start with a capital, so "... per day" is untouched).
+_TRAILING_ATTR = re.compile(
+    r",?\s+(?:according\s+to|as\s+per|per|as\s+(?:stated|recommended|defined)\s+(?:in|by))\s+(?:the\s+)?[A-Z][^.]{0,140}\.?$"
+)
+_LISTS_AS = re.compile(
+    r"^" + _SRC + r"(?:" + _DOC + r"\s+)?(?:lists|identifies|classifies|considers|treats|describes|recognises|recognizes)\s+(.+?)\s+as\s+(an?\s+|the\s+)?(.+)$",
+    re.I,
+)
+
+
+def nli_hypothesis(claim_text: str) -> str:
+    """Claim text with any leading source attribution removed, for NLI."""
+    text = claim_text.strip()
+    m = _LISTS_AS.match(text)
+    if m:
+        subj, art, rest = m.group(1), m.group(2) or "", m.group(3)
+        text = f"{subj} is {art}{rest}"
+    else:
+        for pat in _ATTR_PATTERNS:
+            new = pat.sub("", text, count=1)
+            if new != text:
+                text = new
+                break
+    text = _TRAILING_ATTR.sub(".", text)
+    text = text.strip().strip('"“”')
+    return text[:1].upper() + text[1:] if text else claim_text
+
+
+def select_candidate_chunks(
+    claim: AtomicClaim,
+    evidence_chunks: List[EvidenceChunk],
+    chunk_label_map: Dict[str, str],
+    max_chunks: int = NLI_MAX_CHUNKS_PER_CLAIM,
+) -> List[EvidenceChunk]:
+    """
+    Chunks a claim is scored against: every chunk it cites, then the most
+    lexically similar remaining chunks, up to max_chunks in total (cited
+    chunks are always kept even if they exceed it). max_chunks <= 0 or a
+    small evidence set returns all chunks unchanged.
+    """
+    if max_chunks <= 0 or len(evidence_chunks) <= max_chunks:
+        return list(evidence_chunks)
+
+    cited_ids = {chunk_label_map.get(lbl) for lbl in claim.get("cited_chunks", [])}
+    cited  = [c for c in evidence_chunks if c["chunk_id"] in cited_ids]
+    others = [c for c in evidence_chunks if c["chunk_id"] not in cited_ids]
+
+    claim_toks = _content_tokens(claim["claim_text"])
+
+    def _overlap(chunk: EvidenceChunk) -> float:
+        toks = _content_tokens(chunk["text"])
+        return len(claim_toks & toks) / math.sqrt(len(toks) + 1)
+
+    others.sort(key=_overlap, reverse=True)
+    n_extra = max(0, max_chunks - len(cited))
+    return cited + others[:n_extra]
+
+
 def _build_reasoning(
     verdict: str,
     confidence: float,
@@ -382,6 +514,16 @@ def _build_reasoning(
             f"{', '.join(contra_sources)}.{supp_note}"
         )
 
+    if verdict == "EVIDENCE_INCONCLUSIVE":
+        supp_sources   = [_source_str(c) for c in supporting[:2]]
+        contra_sources = [_source_str(c) for c in contradicting[:2]]
+        return (
+            f"Evidence inconclusive: {len(supporting)} source(s) support this claim "
+            f"({', '.join(supp_sources)}) and {len(contradicting)} contradict it "
+            f"({', '.join(contra_sources)}), with comparable source authority. "
+            "Expert review recommended."
+        )
+
     if verdict == "NOT_SUPPORTED":
         return (
             f"No retrieved evidence directly supports this claim "
@@ -414,8 +556,13 @@ class VerificationAgent:
         self,
         nli_verifier: NLIVerifier,
         ledger:       Optional["ClaimLedger"] = None,
+        max_chunks_per_claim: Optional[int] = None,
     ) -> None:
         self.nli    = nli_verifier
+        # Pair pruning limit (see select_candidate_chunks); 0 = all chunks.
+        self.max_chunks_per_claim = (
+            NLI_MAX_CHUNKS_PER_CLAIM if max_chunks_per_claim is None else max_chunks_per_claim
+        )
         # Optional claim ledger: when wired, the agent checks the cache
         # for each claim before running NLI. When None (or _pool is None,
         # i.e. DB unreachable), the agent silently runs the normal NLI path.
@@ -472,65 +619,78 @@ class VerificationAgent:
             chunk for chunk, s in scored
             if s["entailment"] >= CHUNK_ENTAILMENT_THRESHOLD
         ]
+        # A chunk may only count AGAINST a claim if it is about the same
+        # thing: DeBERTa gives contradiction ~1.0 to off-topic pairs (a
+        # digoxin chunk vs an allopurinol claim, a foot-care chunk vs a
+        # warfarin claim). Require the chunk to cover a minimum share of
+        # the claim's content words.
+        claim_toks = _content_tokens(claim["claim_text"])
         contradicting = [
             chunk for chunk, s in scored
             if s["contradiction"] >= CHUNK_CONTRADICTION_THRESHOLD
+            and _topic_overlap(claim_toks, chunk["text"]) >= CONTRADICTION_MIN_OVERLAP
         ]
 
-        # ── Authority-weighted aggregate scores ──────────────────
-        total_authority = sum(c["authority_score"] for c in evidence_chunks)
-        if total_authority == 0:
-            total_authority = 1.0   # guard against empty corpus edge case
-
-        w_entailment = sum(
-            s["entailment"] * chunk["authority_score"]
-            for chunk, s in scored
-        ) / total_authority
-
-        w_contradiction = sum(
-            s["contradiction"] * chunk["authority_score"]
-            for chunk, s in scored
-        ) / total_authority
-
-        # ── Verdict decision ─────────────────────────────────────
+        # ── Per-chunk evidence → verdict ─────────────────────────
         #
-        # Decision tree (conservative: prefer Insufficient over wrong verdict):
+        # A claim is judged on the chunks that actually take a side
+        # (entailment or contradiction ≥ 0.55), weighted by authority.
+        # Neutral chunks are ignored: retrieval always returns many
+        # chunks that are about *other* claims in the same answer, and
+        # averaging over them diluted every verdict toward 0 (with
+        # top_k=12, a claim entailed at 0.99 by one source scored 0.085).
         #
-        #   SUPPORTED:            w_entailment ≥ 0.65  AND  w_contradiction < 0.35
-        #   CONTRADICTED:         w_contradiction ≥ 0.55
-        #                         (can coexist with partial entailment)
-        #   INSUFFICIENT_EVIDENCE: both w_entailment < 0.35 AND w_contradiction < 0.35
-        #   NOT_SUPPORTED:        everything else
-        #                         (some entailment but below threshold)
+        #   SUPPORTED              supporting only, or supporting authority
+        #                          ≥ 2× contradicting authority
+        #   CONTRADICTED           contradicting only, or contradicting
+        #                          authority ≥ 2× supporting authority
+        #   EVIDENCE_INCONCLUSIVE  both sides present, neither dominates (FR8a)
+        #   NOT_SUPPORTED          no side taken, but best entailment ≥ 0.35
+        #   INSUFFICIENT_EVIDENCE  no side taken, best entailment < 0.35
         #
-        if (
-            w_entailment >= VERDICT_SUPPORTED_MIN_ENTAILMENT
-            and w_contradiction < VERDICT_CONTRADICTED_MIN_CONTRADICT
-        ):
-            verdict     = "SUPPORTED"
-            confidence  = round(w_entailment, 3)
+        def _weighted(chunks: List[EvidenceChunk], key: str) -> float:
+            ids = {id(c) for c in chunks}
+            pairs = [(s[key], c["authority_score"]) for c, s in scored if id(c) in ids]
+            tot = sum(a for _, a in pairs)
+            return sum(p * a for p, a in pairs) / tot if tot else 0.0
 
-        elif w_contradiction >= VERDICT_CONTRADICTED_MIN_CONTRADICT:
-            verdict     = "CONTRADICTED"
-            confidence  = round(w_contradiction, 3)
+        sup_auth = sum(c["authority_score"] for c in supporting)
+        con_auth = sum(c["authority_score"] for c in contradicting)
+        w_entailment    = _weighted(supporting, "entailment")
+        w_contradiction = _weighted(contradicting, "contradiction")
+        best_entailment     = max((s["entailment"] for _, s in scored), default=0.0)
+        best_contradiction  = max((s["contradiction"] for _, s in scored), default=0.0)
 
-        elif (
-            w_entailment < VERDICT_INSUFFICIENT_MAX
-            and w_contradiction < VERDICT_INSUFFICIENT_MAX
-        ):
-            verdict     = "INSUFFICIENT_EVIDENCE"
-            confidence  = round(max(w_entailment, w_contradiction), 3)
-
+        if supporting and contradicting:
+            both = sup_auth + con_auth
+            if sup_auth >= CONFLICT_DOMINANCE_RATIO * con_auth:
+                verdict    = "SUPPORTED"
+                confidence = w_entailment * sup_auth / both
+            elif con_auth >= CONFLICT_DOMINANCE_RATIO * sup_auth:
+                verdict    = "CONTRADICTED"
+                confidence = w_contradiction * con_auth / both
+            else:
+                verdict    = "EVIDENCE_INCONCLUSIVE"
+                confidence = max(w_entailment, w_contradiction)
+        elif supporting:
+            verdict    = "SUPPORTED"
+            confidence = w_entailment
+        elif contradicting:
+            verdict    = "CONTRADICTED"
+            confidence = w_contradiction
+        elif best_entailment >= VERDICT_INSUFFICIENT_MAX:
+            verdict    = "NOT_SUPPORTED"
+            confidence = best_entailment
         else:
-            verdict     = "NOT_SUPPORTED"
-            confidence  = round(w_entailment, 3)
+            verdict    = "INSUFFICIENT_EVIDENCE"
+            confidence = max(best_entailment, best_contradiction)
+        confidence = round(confidence, 3)
 
-        # ── Authority-weighted confidence (used in claim ledger) ─
-        # Re-weights confidence by the authority of supporting sources only.
-        support_authority = sum(c["authority_score"] for c in supporting) or 1.0
-        auth_weighted_score = round(
-            w_entailment * (support_authority / total_authority), 3
-        )
+        # ── Authority-weighted support score (used in claim ledger) ─
+        # Mean entailment of supporting chunks × share of retrieved
+        # authority that supports the claim.
+        total_authority = sum(c["authority_score"] for c in evidence_chunks) or 1.0
+        auth_weighted_score = round(w_entailment * (sup_auth / total_authority), 3)
 
         # ── Evidence strength ────────────────────────────────────
         strength = _compute_evidence_strength(supporting, confidence)
@@ -549,7 +709,7 @@ class VerificationAgent:
             claim_text            = claim["claim_text"],
             verdict               = verdict,
             confidence            = confidence,
-            nli_score             = round(w_entailment, 3),
+            nli_score             = round(best_entailment, 3),   # raw best-chunk DeBERTa entailment
             authority_weighted_score = auth_weighted_score,
             evidence_strength     = strength,
             supporting_evidence   = supporting_sorted,
@@ -567,10 +727,12 @@ class VerificationAgent:
         """
         Post-verification conflict analysis across ALL claims.
 
-        A conflict exists when the system finds both SUPPORTED and
-        CONTRADICTED verdicts in the same query response — meaning
-        different sources agree and disagree with different parts of
-        the answer.
+        A conflict exists when any claim is CONTRADICTED, or when any
+        claim is EVIDENCE_INCONCLUSIVE (its own sources disagree).
+
+        supporting_count / contradicting_count / inconclusive_count are
+        CLAIM counts (used by the UI banner); supporting_sources /
+        contradicting_sources are distinct STUDY/guideline counts (FR8a).
 
         The final_verdict is authority-weighted: if the supporting
         evidence pool carries much higher total authority than the
@@ -582,10 +744,12 @@ class VerificationAgent:
         """
         supported_verdicts    = [v for v in verdicts if v["verdict"] == "SUPPORTED"]
         contradicted_verdicts = [v for v in verdicts if v["verdict"] == "CONTRADICTED"]
+        inconclusive_verdicts = [v for v in verdicts if v["verdict"] == "EVIDENCE_INCONCLUSIVE"]
 
-        has_conflict = len(contradicted_verdicts) > 0
+        has_conflict = bool(contradicted_verdicts or inconclusive_verdicts)
 
-        # Sum authority weight of all sources on each side
+        # Sum authority weight of all sources on each side. Inconclusive
+        # claims contribute to both sides (their sources genuinely disagree).
         def _total_authority(verdict_list: List[ClaimVerdict], key: str) -> float:
             return sum(
                 chunk["authority_score"]
@@ -593,8 +757,15 @@ class VerificationAgent:
                 for chunk in v[key]         # type: ignore[literal-required]
             )
 
-        support_authority   = _total_authority(supported_verdicts,    "supporting_evidence")
-        contradict_authority = _total_authority(contradicted_verdicts, "contradicting_evidence")
+        support_authority    = _total_authority(supported_verdicts + inconclusive_verdicts,    "supporting_evidence")
+        contradict_authority = _total_authority(contradicted_verdicts + inconclusive_verdicts, "contradicting_evidence")
+
+        # FR8a: count distinct STUDIES / guidelines on each side, not claims.
+        def _source_key(chunk: EvidenceChunk) -> tuple:
+            return (chunk.get("source_name"), chunk.get("pmid") or chunk.get("title") or chunk.get("chunk_id"))
+
+        supporting_sources    = {_source_key(c) for v in verdicts for c in v.get("supporting_evidence", [])}
+        contradicting_sources = {_source_key(c) for v in verdicts for c in v.get("contradicting_evidence", [])}
 
         if not has_conflict:
             if supported_verdicts:
@@ -630,15 +801,19 @@ class VerificationAgent:
                 "EVIDENCE INCONCLUSIVE — EXPERT REVIEW RECOMMENDED. "
                 f"{len(supported_verdicts)} claim(s) supported, "
                 f"{len(contradicted_verdicts)} contradicted, "
+                f"{len(inconclusive_verdicts)} with conflicting sources, "
                 "with comparable source authority on both sides."
             )
 
         return ConflictResolution(
-            has_conflict     = has_conflict,
-            supporting_count = len(supported_verdicts),
-            contradicting_count = len(contradicted_verdicts),
-            evidence_strength = strength,
-            final_verdict    = final_verdict,
+            has_conflict          = has_conflict,
+            supporting_count      = len(supported_verdicts),
+            contradicting_count   = len(contradicted_verdicts),
+            inconclusive_count    = len(inconclusive_verdicts),
+            supporting_sources    = len(supporting_sources),
+            contradicting_sources = len(contradicting_sources),
+            evidence_strength     = strength,
+            final_verdict         = final_verdict,
         )
 
     # ── Overall confidence ───────────────────────────────────────
@@ -795,26 +970,37 @@ class VerificationAgent:
             len(nli_claims), len(evidence_chunks), len(skip_claims),
         )
 
-        # ── Step 2: Build all (premise, hypothesis) pairs ────────
-        # Order: for each claim, iterate all chunks.
-        # This gives us a flat list we can send to NLIVerifier in one call.
-        all_pairs: List[tuple[str, str]] = [
-            (chunk["text"], claim["claim_text"])
+        # ── Step 2: Build (premise, hypothesis) pairs ────────────
+        # Each claim is paired with its candidate chunks (cited + most
+        # similar, see select_candidate_chunks), flattened into one list
+        # so NLIVerifier runs a single batched call.
+        label_map = state.get("chunk_label_map", {}) or {}
+        candidates: List[List[EvidenceChunk]] = [
+            select_candidate_chunks(claim, evidence_chunks, label_map, self.max_chunks_per_claim)
             for claim in nli_claims
-            for chunk in evidence_chunks
         ]
+        all_pairs: List[tuple[str, str]] = [
+            (chunk["text"], nli_hypothesis(claim["claim_text"]))
+            for claim, cands in zip(nli_claims, candidates)
+            for chunk in cands
+        ]
+        logger.info(
+            "[VerificationAgent] NLI pairs: %d (vs %d unpruned).",
+            len(all_pairs), len(nli_claims) * len(evidence_chunks),
+        )
 
         nli_verdicts: List[ClaimVerdict] = []
         if all_pairs:
             # ── Step 3: Batch NLI inference ──────────────────────
-            all_scores = self.nli.score_pairs(all_pairs, batch_size=8)
+            # CPU-bound: run off the event loop so the API stays responsive.
+            all_scores = await asyncio.to_thread(self.nli.score_pairs, all_pairs, 8)
 
             # ── Step 4: Re-slice scores back per claim ───────────
-            n_chunks = len(evidence_chunks)
-
-            for i, claim in enumerate(nli_claims):
-                claim_scores = all_scores[i * n_chunks : (i + 1) * n_chunks]
-                verdict = self._verify_single_claim(claim, evidence_chunks, claim_scores)
+            offset = 0
+            for claim, cands in zip(nli_claims, candidates):
+                claim_scores = all_scores[offset : offset + len(cands)]
+                offset += len(cands)
+                verdict = self._verify_single_claim(claim, cands, claim_scores)
                 nli_verdicts.append(verdict)
 
         # ── Step 5: Add pre-flagged insufficient claims ──────────
@@ -966,5 +1152,6 @@ def build_verification_agent(
         verifier = build_verification_agent(device="cpu", ledger=ledger_singleton)
         graph.add_node("verification", verifier.as_node())
     """
-    nli = NLIVerifier(device=device)
+    quantize = os.getenv("NLI_QUANTIZE", "false").lower() == "true"
+    nli = NLIVerifier(device=device, quantize=quantize)
     return VerificationAgent(nli_verifier=nli, ledger=ledger)

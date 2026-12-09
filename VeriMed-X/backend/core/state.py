@@ -67,7 +67,7 @@ class ClaimVerdict(TypedDict):
     """
     claim_id: str
     claim_text: str
-    verdict: str                # SUPPORTED | NOT_SUPPORTED | CONTRADICTED | INSUFFICIENT_EVIDENCE
+    verdict: str                # SUPPORTED | NOT_SUPPORTED | CONTRADICTED | EVIDENCE_INCONCLUSIVE | INSUFFICIENT_EVIDENCE
     confidence: float           # 0.0–1.0; authority-weighted NLI score
     nli_score: float            # raw DeBERTa entailment probability (before authority weighting)
     authority_weighted_score: float
@@ -86,8 +86,11 @@ class ConflictResolution(TypedDict):
     Consumed by: format_output node
     """
     has_conflict: bool
-    supporting_count: int
-    contradicting_count: int
+    supporting_count: int       # claims SUPPORTED
+    contradicting_count: int    # claims CONTRADICTED
+    inconclusive_count: int     # claims EVIDENCE_INCONCLUSIVE
+    supporting_sources: int     # distinct studies/guidelines supporting any claim (FR8a)
+    contradicting_sources: int  # distinct studies/guidelines contradicting any claim (FR8a)
     evidence_strength: str      # Weak | Moderate | Strong
     final_verdict: str          # human-readable summary
 
@@ -176,7 +179,7 @@ def make_initial_state(query: str, session_id: str) -> VeriMedXState:
 
     Example:
         state = make_initial_state("Can Metformin cause B12 deficiency?", "sess_abc123")
-        result = app.invoke(state)
+        result = await app.ainvoke(state)
     """
     return VeriMedXState(
         query=query,
