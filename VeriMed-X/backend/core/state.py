@@ -39,6 +39,8 @@ class EvidenceChunk(TypedDict):
     url: Optional[str]          # direct link to source document
     title: Optional[str]        # document/paper title
     year: Optional[int]         # publication year
+    origin: Optional[str]       # "bootstrap" | "live" | "registry"
+    retrieved_at: Optional[str] # ISO-8601 timestamp when retrieved
 
 
 class AtomicClaim(TypedDict):
@@ -73,6 +75,8 @@ class ClaimVerdict(TypedDict):
     supporting_evidence: List[EvidenceChunk]
     contradicting_evidence: List[EvidenceChunk]
     reasoning: str              # human-readable explanation of the verdict
+    is_priority: bool           # copied from AtomicClaim for ledger is_safety_miss
+    qualifiers: Optional[dict]  # population, dose, comparator, outcome, polarity
 
 
 class ConflictResolution(TypedDict):
@@ -124,6 +128,8 @@ class VeriMedXState(TypedDict):
     # ── Research Agent ────────────────────────────────────────────
     evidence_chunks: List[EvidenceChunk]
     retrieval_query: str           # logged sub-queries joined for debugging
+    retrieval_status: str          # local_only | live_fetched | live_failed | no_evidence
+    snapshot_date: Optional[str]   # ISO-8601 date cutoff for reproducible evals
 
     # ── Synthesizer Agent ─────────────────────────────────────────
     draft_answer:     str
@@ -177,6 +183,8 @@ def make_initial_state(query: str, session_id: str) -> VeriMedXState:
         session_id=session_id,
         evidence_chunks=[],
         retrieval_query="",
+        retrieval_status="local_only",
+        snapshot_date=None,
         draft_answer="",
         chunk_label_map={},
         grounding_report={},

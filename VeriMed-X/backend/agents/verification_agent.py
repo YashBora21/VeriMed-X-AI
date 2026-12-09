@@ -294,6 +294,26 @@ async def _check_claim_cache_async(ledger: Any, claim: AtomicClaim, threshold: f
         )
         return None
 
+    # Rule 4: Stale verdicts invalidated by newer papers must be re-verified
+    if hit is not None and hit.get("is_stale", False):
+        logger.info(
+            "[VerificationAgent] Cache hit for claim %s is marked stale — re-verifying.",
+            claim.get("claim_id", "?"),
+        )
+        return None
+
+    # Rule 5: Context-aware qualifier check when qualifiers are present
+    if hit is not None and hit.get("qualifiers"):
+        from backend.core.qualifiers import extract_qualifiers, qualifiers_match
+
+        current_q = extract_qualifiers(claim["claim_text"])
+        if not qualifiers_match(current_q, hit["qualifiers"]):
+            logger.info(
+                "[VerificationAgent] Qualifier mismatch for claim %s (%s vs %s) — re-verifying.",
+                claim.get("claim_id", "?"), current_q, hit["qualifiers"],
+            )
+            return None
+
     return hit
 
 
@@ -441,6 +461,7 @@ class VerificationAgent:
                     "This aspect was flagged during synthesis as having "
                     "no supporting evidence in the retrieved corpus."
                 ),
+                is_priority           = bool(claim.get("is_priority", False)),
             )
 
         # ── Pair each chunk with its NLI scores ─────────────────
@@ -534,6 +555,7 @@ class VerificationAgent:
             supporting_evidence   = supporting_sorted,
             contradicting_evidence = contradicting_sorted,
             reasoning             = reasoning,
+            is_priority           = bool(claim.get("is_priority", False)),
         )
 
     # ── Evidence Conflict Resolver ───────────────────────────────
@@ -713,6 +735,7 @@ class VerificationAgent:
                     evidence_strength="Weak",
                     supporting_evidence=[], contradicting_evidence=[],
                     reasoning="No evidence was retrieved for this query.",
+                    is_priority=bool(c.get("is_priority", False)),
                 )
                 for c in claims
             ]
@@ -907,6 +930,7 @@ class VerificationAgent:
                 f"[Served from claim ledger, similarity={hit.get('similarity', 0):.2f}] "
                 + hit.get("reasoning", "")
             ),
+            is_priority               = bool(claim.get("is_priority", False)),
         )
 
     def as_node(self):

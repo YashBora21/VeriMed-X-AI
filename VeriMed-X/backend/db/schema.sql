@@ -77,6 +77,11 @@ CREATE TABLE IF NOT EXISTS claim_ledger (
     -- Priority: dosage / contraindication / interaction / monitoring
     is_priority              BOOLEAN     NOT NULL DEFAULT FALSE,
 
+    -- Medical qualifiers for context-aware reuse (population, dose, comparator, outcome, polarity)
+    qualifiers               JSONB       NOT NULL DEFAULT '{}',
+    source_version           TEXT,
+    is_stale                 BOOLEAN     NOT NULL DEFAULT FALSE,
+
     -- Safety miss: priority claim that returned NOT_SUPPORTED or INSUFFICIENT.
     -- Computed at insert time; queryable without re-evaluating the expression.
     is_safety_miss           BOOLEAN     NOT NULL DEFAULT FALSE,
@@ -192,3 +197,35 @@ FROM claim_ledger
 WHERE verdict != 'INSUFFICIENT_EVIDENCE'
 GROUP BY verdict
 ORDER BY mean_confidence DESC;
+
+
+-- =============================================================
+-- TABLE 4: papers
+-- Canonical metadata store for bootstrap, live PubMed, and
+-- registry-ingested papers/guidelines.
+-- Supports deduplication by pmid and snapshot_date filtering.
+-- =============================================================
+
+CREATE TABLE IF NOT EXISTS papers (
+    id               BIGSERIAL   PRIMARY KEY,
+    pmid             TEXT        UNIQUE,
+    doi              TEXT,
+    title            TEXT        NOT NULL,
+    abstract         TEXT        NOT NULL,
+    source           TEXT        NOT NULL DEFAULT 'pubmed',
+    source_type      TEXT        NOT NULL DEFAULT 'paper',
+    publication_type TEXT        NOT NULL DEFAULT 'pubmed_abstract',
+    authority_score  FLOAT       NOT NULL DEFAULT 0.65,
+    year             INT,
+    journal          TEXT,
+    first_seen_at    TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    origin           TEXT        NOT NULL DEFAULT 'bootstrap'
+                     CHECK (origin IN ('bootstrap', 'live', 'registry')),
+    is_retracted     BOOLEAN     NOT NULL DEFAULT FALSE
+);
+
+CREATE INDEX IF NOT EXISTS idx_papers_first_seen
+    ON papers (first_seen_at);
+
+CREATE INDEX IF NOT EXISTS idx_papers_origin
+    ON papers (origin);

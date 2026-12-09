@@ -219,8 +219,8 @@ class CorpusIngestionPipeline:
         faiss_store, bm25 = pipeline.build_indices(docs, "data/indices")
     """
 
-    CHUNK_SIZE    = 512
-    CHUNK_OVERLAP = 64
+    CHUNK_SIZE    = 1200
+    CHUNK_OVERLAP = 150
 
     def __init__(self, embeddings: HuggingFaceEmbeddings) -> None:
         self.embeddings = embeddings
@@ -457,6 +457,44 @@ def build_hybrid_retriever(
 # 5. RESEARCH AGENT
 # ─────────────────────────────────────────────────────────────────
 
+import threading
+from datetime import datetime, timezone
+
+
+def is_sufficient(
+    chunks: List[EvidenceChunk],
+    entities: List[str],
+    min_chunks: int = 3,
+    similarity_threshold: float = 0.0,
+) -> bool:
+    """Return True if local retrieval has enough relevant chunks."""
+    if len(chunks) < min_chunks:
+        return False
+    if similarity_threshold > 0.0:
+        qualifying = [c for c in chunks if c.get("authority_score", 0.0) >= similarity_threshold]
+        if len(qualifying) < min_chunks:
+            return False
+    if entities:
+        combined = " ".join(c.get("text", "").lower() for c in chunks)
+        if not any(e.lower() in combined for e in entities if e):
+            return False
+    return True
+
+
+def filter_by_snapshot(docs: List[Any], snapshot_date: Optional[str]) -> List[Any]:
+    """Filter out documents whose first_seen_at is after snapshot_date."""
+    if not snapshot_date:
+        return docs
+    kept = []
+    for doc in docs:
+        meta = getattr(doc, "metadata", {}) or {}
+        first_seen = meta.get("first_seen_at")
+        if first_seen and str(first_seen)[:10] > snapshot_date[:10]:
+            continue
+        kept.append(doc)
+    return kept
+
+
 class ResearchAgent:
     """
     Implements the Research node of the VeriMed-X LangGraph pipeline.
@@ -478,10 +516,41 @@ class ResearchAgent:
         llm_model: str = "llama-3.1-70b-versatile",
         top_k: int = 12,
         reflection_top_k: int = 16,   # broader retrieval on reflection passes
+        enable_live_fetch: Optional[bool] = None,
+        live_fetch_max_results: Optional[int] = None,
+        live_fetch_timeout_s: Optional[float] = None,
+        min_chunks: Optional[int] = None,
+        similarity_threshold: Optional[float] = None,
     ) -> None:
         self.retriever     = retriever
         self.top_k         = top_k
         self.reflection_top_k = reflection_top_k
+        self._retriever_lock = threading.Lock()
+        self.enable_live_fetch = (
+            enable_live_fetch
+            if enable_live_fetch is not None
+            else os.getenv("ENABLE_LIVE_FETCH", "false").lower() == "true"
+        )
+        self.live_fetch_max_results = (
+            live_fetch_max_results
+            if live_fetch_max_results is not None
+            else int(os.getenv("LIVE_FETCH_MAX_RESULTS", "5"))
+        )
+        self.live_fetch_timeout_s = (
+            live_fetch_timeout_s
+            if live_fetch_timeout_s is not None
+            else float(os.getenv("LIVE_FETCH_TIMEOUT_S", "8.0"))
+        )
+        self.min_chunks = (
+            min_chunks
+            if min_chunks is not None
+            else int(os.getenv("MIN_CHUNKS", "3"))
+        )
+        self.similarity_threshold = (
+            similarity_threshold
+            if similarity_threshold is not None
+            else float(os.getenv("SIMILARITY_THRESHOLD", "0.0"))
+        )
         self.llm = ChatGroq(
             model=llm_model,
             api_key=groq_api_key,
@@ -526,6 +595,11 @@ class ResearchAgent:
                 parts = raw.split("```")
                 raw = parts[1].lstrip("json").strip() if len(parts) > 1 else raw
 
+            if raw.startswith("```"):
+                raw = raw.split("```", 2)[1]
+                if raw.lstrip().startswith("json"):
+                    raw = raw.lstrip()[4:]
+                raw = raw.strip()
             parsed = json.loads(raw)
             sub_queries = parsed.get("queries", [])
 
@@ -632,7 +706,10 @@ class ResearchAgent:
         """
         query            = state["query"]
         reflection_count = state.get("reflection_count", 0)
+        snapshot_date    = state.get("snapshot_date")
         effective_top_k  = self.reflection_top_k if reflection_count > 0 else self.top_k
+        now_iso          = datetime.now(timezone.utc).isoformat()
+        retrieval_status = "local_only"
 
         logger.info(
             "[ResearchAgent] Starting (reflection_count=%d, top_k=%d) for query: '%s'",
@@ -643,7 +720,9 @@ class ResearchAgent:
         sub_queries = self._generate_sub_queries(query, reflection_count)
 
         # Step 2: Hybrid retrieval across all sub-queries
-        raw_docs = self._retrieve_all(sub_queries)
+        with self._retriever_lock:
+            raw_docs = self._retrieve_all(sub_queries)
+        raw_docs = filter_by_snapshot(raw_docs, snapshot_date)
         logger.info("[ResearchAgent] Retrieved %d raw documents.", len(raw_docs))
 
         # Step 3: Deduplicate
@@ -652,19 +731,71 @@ class ResearchAgent:
 
         # Step 4 & 5: Authority scoring + ranking + top-k
         evidence_chunks = self._to_evidence_chunks(unique_docs, effective_top_k)
+        for c in evidence_chunks:
+            c.setdefault("origin", "bootstrap")
+            c["retrieved_at"] = now_iso
+
+        # Step 5b: Live PubMed fallback when local evidence is insufficient
+        entities = [sq["text"] for sq in sub_queries[:2]]
+        if (
+            self.enable_live_fetch
+            and not snapshot_date
+            and not is_sufficient(
+                evidence_chunks,
+                entities=[],
+                min_chunks=self.min_chunks,
+                similarity_threshold=self.similarity_threshold,
+            )
+        ):
+            try:
+                from backend.retrieval.pubmed_live import search_and_fetch_pubmed
+
+                live_papers = search_and_fetch_pubmed(
+                    query=query,
+                    max_results=self.live_fetch_max_results,
+                    timeout_s=self.live_fetch_timeout_s,
+                )
+                if live_papers:
+                    retrieval_status = "live_fetched"
+                    for p in live_papers:
+                        evidence_chunks.append(
+                            EvidenceChunk(
+                                chunk_id=f"live_{p['pmid']}",
+                                text=f"{p['title']}. {p['abstract']}",
+                                source="pubmed",
+                                source_name="PubMed",
+                                source_type="paper",
+                                publication_type=p["publication_type"],
+                                authority_score=AUTHORITY_SCORES.get(p["publication_type"], 0.65),
+                                pmid=p["pmid"],
+                                url=p["url"],
+                                title=p["title"],
+                                year=p["year"],
+                                origin="live",
+                                retrieved_at=now_iso,
+                            )
+                        )
+            except Exception as exc:
+                logger.warning("[ResearchAgent] Live PubMed fetch failed: %s", exc)
+                retrieval_status = "live_failed"
+
+        if not evidence_chunks and retrieval_status != "live_failed":
+            retrieval_status = "no_evidence"
 
         retrieval_log = " | ".join(sq["text"] for sq in sub_queries)
 
         logger.info(
-            "[ResearchAgent] Returning %d evidence chunks. Top source: %s (score=%.2f)",
+            "[ResearchAgent] Returning %d evidence chunks (status=%s). Top source: %s (score=%.2f)",
             len(evidence_chunks),
+            retrieval_status,
             evidence_chunks[0]["source_name"] if evidence_chunks else "none",
             evidence_chunks[0]["authority_score"] if evidence_chunks else 0.0,
         )
 
         return {
             "evidence_chunks": evidence_chunks,
-            "retrieval_query":  retrieval_log,
+            "retrieval_query": retrieval_log,
+            "retrieval_status": retrieval_status,
         }
 
     def as_node(self):
@@ -687,6 +818,7 @@ def build_research_agent(
     index_dir:    str   = "data/indices",
     groq_api_key: str   = "",
     top_k:        int   = 12,
+    llm_model:    str   = "openai/gpt-oss-20b",
 ) -> ResearchAgent:
     """
     Build and return a fully-wired ResearchAgent.
@@ -709,6 +841,7 @@ def build_research_agent(
         retriever    = retriever,
         groq_api_key = groq_api_key,
         top_k        = top_k,
+        llm_model    = llm_model,
     )
 
 
@@ -738,16 +871,14 @@ if __name__ == "__main__":
     all_docs: List[Document] = []
 
     # ── PubMed papers ───────────────────────────────────────────
-    pubmed_sources = [
-        ("data/raw/pubmed_metformin_b12.json",   "cohort_study"),
-        ("data/raw/pubmed_diabetes_general.json", "paper"),
-        ("data/raw/pubmed_drug_interactions.json", "observational"),
-    ]
-    for path, pub_type in pubmed_sources:
-        if Path(path).exists():
-            all_docs.extend(pipeline.ingest_pubmed_json(path, pub_type))
-        else:
-            logger.warning("Missing corpus file: %s (skipping)", path)
+    json_files = sorted(
+        p for p in Path("data/raw").glob("*.json")
+        if p.name != "corpus_manifest.json"
+    )
+    if not json_files:
+        logger.warning("No JSON corpus files found in data/raw/*.json")
+    for path in json_files:
+        all_docs.extend(pipeline.ingest_pubmed_json(str(path), "paper"))
 
     # ── Guidelines ──────────────────────────────────────────────
     guideline_sources = [

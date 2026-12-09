@@ -232,7 +232,8 @@ def _safe_parse_json(raw: str) -> Optional[dict]:
       2. Trailing commas (not valid JSON, but common LLM output)
       3. Completely unparseable output → returns None
     """
-    cleaned = _strip_fences(raw)
+    cleaned = re.sub(r'<think>.*?</think>', '', raw, flags=re.DOTALL).strip()
+    cleaned = _strip_fences(cleaned)
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:
@@ -241,6 +242,13 @@ def _safe_parse_json(raw: str) -> Optional[dict]:
         try:
             return json.loads(fixed)
         except json.JSONDecodeError:
+            # Extract first {...} block if wrapped in prose
+            m = re.search(r'\{.*\}', fixed, re.DOTALL)
+            if m:
+                try:
+                    return json.loads(m.group(0))
+                except json.JSONDecodeError:
+                    return None
             return None
 
 
@@ -272,7 +280,8 @@ class ClaimExtractorAgent:
             # any randomness here would make evaluation metrics unstable
             # across runs — two runs of the evaluator would score different
             # claim sets from the same input.
-            max_tokens  = 2048,
+            max_tokens   = 4096,
+            model_kwargs = {"extra_body": {"reasoning_effort": "low"}},
         )
 
     # ── Private helpers ─────────────────────────────────────────

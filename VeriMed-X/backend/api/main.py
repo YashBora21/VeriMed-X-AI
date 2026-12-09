@@ -29,6 +29,9 @@ import logging
 import os
 from contextlib import asynccontextmanager
 
+from dotenv import load_dotenv
+load_dotenv()
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -80,6 +83,20 @@ async def lifespan(app: FastAPI):
     if not groq_api_key:
         logger.error("GROQ_API_KEY not set. Set it and restart.")
         raise RuntimeError("GROQ_API_KEY environment variable is required.")
+
+    # Fail fast if any configured Groq model is not in the live model list
+    import httpx
+    from groq import Groq
+    _groq = Groq(api_key=groq_api_key, http_client=httpx.Client(timeout=10.0))
+    _live_models = {m.id for m in _groq.models.list().data}
+    for _env_key, _default in (
+        ("RESEARCH_MODEL", "openai/gpt-oss-20b"),
+        ("SYNTH_MODEL", "openai/gpt-oss-120b"),
+        ("CLAIM_MODEL", "openai/gpt-oss-20b"),
+    ):
+        _m = os.getenv(_env_key, _default)
+        if _m not in _live_models:
+            raise RuntimeError(f"Configured {_env_key}={_m!r} not found in live Groq models.")
 
     # ── 2. Build config ──────────────────────────────────────────
     config = VeriMedXConfig(
@@ -137,7 +154,10 @@ app = FastAPI(
 # in production by replacing ["*"] with ["https://your-domain.com"].
 app.add_middleware(
     CORSMiddleware,
-    allow_origins     = os.getenv("CORS_ORIGINS", "*").split(","),
+    allow_origins     = os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://localhost:8501",
+    ).split(","),
     allow_credentials = True,
     allow_methods     = ["GET", "POST"],
     allow_headers     = ["*"],

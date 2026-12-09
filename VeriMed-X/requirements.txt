@@ -8,7 +8,7 @@ python-multipart==0.0.9        # form data support
 
 # ── LangChain / LangGraph ──────────────────────────────────────
 langchain==0.2.6
-langchain-core==0.2.11
+langchain-core==0.2.43
 langchain-community==0.2.6
 langchain-groq==0.1.6
 langchain-huggingface==0.0.3
@@ -53,4 +53,4 @@ numpy==1.26.4
 # Postgres or GPU required.
 pytest==8.2.2
 pytest-asyncio==0.23.7
-biopython-datasets
+# biopython-datasets  # delisted from PyPI; not imported anywhere in the codebase
