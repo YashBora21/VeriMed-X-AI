@@ -10,7 +10,7 @@
 --   Mac:    brew install pgvector
 -- =============================================================
 
-CREATE EXTENSION IF NOT EXISTS pgvector;
+CREATE EXTENSION IF NOT EXISTS vector;
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 
@@ -67,6 +67,7 @@ CREATE TABLE IF NOT EXISTS claim_ledger (
                                  'SUPPORTED',
                                  'NOT_SUPPORTED',
                                  'CONTRADICTED',
+                                 'EVIDENCE_INCONCLUSIVE',
                                  'INSUFFICIENT_EVIDENCE'
                              )),
     confidence               FLOAT       NOT NULL CHECK (confidence BETWEEN 0.0 AND 1.0),

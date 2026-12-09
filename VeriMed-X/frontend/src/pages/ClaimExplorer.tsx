@@ -15,6 +15,7 @@ const VERDICT_FILTERS: Array<{ value: "" | Verdict; label: string }> = [
   { value: "SUPPORTED",           label: "Supported" },
   { value: "NOT_SUPPORTED",       label: "Not supported" },
   { value: "CONTRADICTED",        label: "Contradicted" },
+  { value: "EVIDENCE_INCONCLUSIVE", label: "Inconclusive" },
   { value: "INSUFFICIENT_EVIDENCE", label: "Insufficient" },
 ];
 

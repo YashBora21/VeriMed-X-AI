@@ -17,9 +17,9 @@ Environment variables required:
 Optional:
     INDEX_DIR        Path to FAISS + BM25 indices  (default: data/indices)
     DEVICE           cpu or cuda for DeBERTa        (default: cpu)
-    RESEARCH_MODEL   Groq model for Research Agent  (default: llama-3.1-70b-versatile)
-    SYNTH_MODEL      Groq model for Synthesizer     (default: llama-3.1-70b-versatile)
-    CLAIM_MODEL      Groq model for Claim Extractor (default: llama-3.1-70b-versatile)
+    RESEARCH_MODEL   Groq model for Research Agent  (default: openai/gpt-oss-20b)
+    SYNTH_MODEL      Groq model for Synthesizer     (default: openai/gpt-oss-120b)
+    CLAIM_MODEL      Groq model for Claim Extractor (default: openai/gpt-oss-20b)
     LOG_LEVEL        Logging verbosity               (default: INFO)
 """
 
@@ -61,10 +61,11 @@ async def lifespan(app: FastAPI):
 
     Startup (before yield):
       1. Read environment variables
-      2. Build VeriMedXConfig
-      3. Compile and cache the LangGraph pipeline
+      2. Resolve + validate Groq models, build VeriMedXConfig
+      3. Connect the asyncpg connection pool (before the graph, so the
+         Verification Agent receives a live ledger for claim reuse)
+      4. Compile and cache the LangGraph pipeline
          (loads DeBERTa ~3-5 s and FAISS indices ~1-2 s)
-      4. Connect the asyncpg connection pool
 
     Shutdown (after yield):
       5. Drain and close the DB connection pool
@@ -84,36 +85,37 @@ async def lifespan(app: FastAPI):
         logger.error("GROQ_API_KEY not set. Set it and restart.")
         raise RuntimeError("GROQ_API_KEY environment variable is required.")
 
+    # ── 2. Resolve models once, so validation and config can't drift ─
+    research_model = os.getenv("RESEARCH_MODEL", "openai/gpt-oss-20b")
+    synth_model    = os.getenv("SYNTH_MODEL",    "openai/gpt-oss-120b")
+    claim_model    = os.getenv("CLAIM_MODEL",    "openai/gpt-oss-20b")
+
     # Fail fast if any configured Groq model is not in the live model list
     import httpx
     from groq import Groq
     _groq = Groq(api_key=groq_api_key, http_client=httpx.Client(timeout=10.0))
     _live_models = {m.id for m in _groq.models.list().data}
-    for _env_key, _default in (
-        ("RESEARCH_MODEL", "openai/gpt-oss-20b"),
-        ("SYNTH_MODEL", "openai/gpt-oss-120b"),
-        ("CLAIM_MODEL", "openai/gpt-oss-20b"),
+    for _env_key, _m in (
+        ("RESEARCH_MODEL", research_model),
+        ("SYNTH_MODEL",    synth_model),
+        ("CLAIM_MODEL",    claim_model),
     ):
-        _m = os.getenv(_env_key, _default)
         if _m not in _live_models:
             raise RuntimeError(f"Configured {_env_key}={_m!r} not found in live Groq models.")
 
-    # ── 2. Build config ──────────────────────────────────────────
     config = VeriMedXConfig(
         groq_api_key          = groq_api_key,
         index_dir             = os.getenv("INDEX_DIR", "data/indices"),
         device                = os.getenv("DEVICE", "cpu"),
-        research_model        = os.getenv("RESEARCH_MODEL", "llama-3.1-70b-versatile"),
-        synthesizer_model     = os.getenv("SYNTH_MODEL",    "llama-3.1-70b-versatile"),
-        claim_extractor_model = os.getenv("CLAIM_MODEL",    "llama-3.1-70b-versatile"),
+        research_model        = research_model,
+        synthesizer_model     = synth_model,
+        claim_extractor_model = claim_model,
     )
 
-    # ── 3. Compile pipeline (expensive) ─────────────────────────
-    logger.info("Loading VeriMed-X pipeline (DeBERTa + FAISS)...")
-    get_verimedx_app(config)
-    logger.info("Pipeline ready.")
-
-    # ── 4. Connect database ──────────────────────────────────────
+    # ── 3. Connect database BEFORE building the graph ────────────
+    # build_graph() hands the ledger to the Verification Agent only if
+    # its pool exists; connecting afterwards silently disables the
+    # claim cache (FR9 semantic reuse).
     if database_url:
         await ledger.connect(dsn=database_url)
         logger.info("Database connection pool ready.")
@@ -122,6 +124,11 @@ async def lifespan(app: FastAPI):
             "DATABASE_URL not set. Claim ledger persistence is DISABLED. "
             "Queries will run but results will not be stored."
         )
+
+    # ── 4. Compile pipeline (expensive) ─────────────────────────
+    logger.info("Loading VeriMed-X pipeline (DeBERTa + FAISS)...")
+    get_verimedx_app(config)
+    logger.info("Pipeline ready.")
 
     logger.info("VeriMed-X is ready to receive requests.")
     yield

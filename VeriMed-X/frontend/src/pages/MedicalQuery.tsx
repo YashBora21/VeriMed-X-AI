@@ -237,14 +237,20 @@ function ConflictBanner({ cr }: { cr: NonNullable<QueryResponse["conflict_resolu
       <p className="text-sm text-amber-700 mt-1">
         {cr.supporting_count} claim{cr.supporting_count === 1 ? "" : "s"} supported ·{" "}
         {cr.contradicting_count} contradicted
+        {cr.inconclusive_count ? <> · {cr.inconclusive_count} inconclusive</> : null}
       </p>
+      {(cr.supporting_sources != null || cr.contradicting_sources != null) && (
+        <p className="text-xs text-amber-700 mt-0.5">
+          Sources: {cr.supporting_sources ?? 0} supporting · {cr.contradicting_sources ?? 0} contradicting
+        </p>
+      )}
       <p className="text-sm font-semibold text-amber-900 mt-1">{cr.final_verdict}</p>
     </div>
   );
 }
 
 function VerdictSummaryBar({ summary }: { summary: Record<Verdict, number> }) {
-  const order: Verdict[] = ["SUPPORTED", "CONTRADICTED", "NOT_SUPPORTED", "INSUFFICIENT_EVIDENCE"];
+  const order: Verdict[] = ["SUPPORTED", "CONTRADICTED", "EVIDENCE_INCONCLUSIVE", "NOT_SUPPORTED", "INSUFFICIENT_EVIDENCE"];
   return (
     <div className="card p-3 flex flex-wrap items-center gap-2">
       <span className="text-xs font-semibold text-slate-500 mr-1">Verdicts:</span>
@@ -328,7 +334,7 @@ function HealthFooter({ response }: { response: QueryResponse }) {
 function useVerdictSummary(claims: QueryResponse["claims"]) {
   return useMemo(() => {
     const out: Record<Verdict, number> = {
-      SUPPORTED: 0, CONTRADICTED: 0, NOT_SUPPORTED: 0, INSUFFICIENT_EVIDENCE: 0,
+      SUPPORTED: 0, CONTRADICTED: 0, EVIDENCE_INCONCLUSIVE: 0, NOT_SUPPORTED: 0, INSUFFICIENT_EVIDENCE: 0,
     };
     for (const c of claims) out[c.verdict] = (out[c.verdict] ?? 0) + 1;
     return out;

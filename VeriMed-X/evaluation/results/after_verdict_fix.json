@@ -1,0 +1,2615 @@
+{
+  "summary": {
+    "run_at": "2026-12-09T10:27:03.306187+00:00",
+    "models": {
+      "research": "openai/gpt-oss-20b",
+      "synth": "openai/gpt-oss-120b",
+      "claim": "qwen/qwen3.8-27b",
+      "nli": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+    },
+    "index_dir": "data/indices",
+    "claim_ledger": "disabled (no DB)",
+    "startup_s": 6.6,
+    "metrics": {
+      "queries_total": 12,
+      "queries_ok": 12,
+      "queries_failed": 0,
+      "claims_total": 129,
+      "claims_per_query_mean": 10.75,
+      "verdicts_as_shipped": {
+        "SUPPORTED": 40,
+        "INSUFFICIENT_EVIDENCE": 53,
+        "EVIDENCE_INCONCLUSIVE": 6,
+        "NOT_SUPPORTED": 3,
+        "CONTRADICTED": 27
+      },
+      "faithfulness_as_shipped_pct": 31.0,
+      "verdicts_max_chunk_counterfactual": {
+        "SUPPORTED": 33,
+        "INSUFFICIENT_EVIDENCE": 53,
+        "INCONCLUSIVE": 17,
+        "NOT_SUPPORTED": 3,
+        "CONTRADICTED": 23
+      },
+      "faithfulness_max_chunk_pct": 25.6,
+      "priority_claims": 25,
+      "priority_unsupported_as_shipped": 2,
+      "queries_with_conflict": 7,
+      "queries_reflected": 5,
+      "reflection_passes_mean": 0.58,
+      "expectation_hit_as_shipped": "8/12",
+      "expectation_hit_max_chunk": "7/12",
+      "grounding_score_mean": 0.621,
+      "latency_p50_s": 55.88,
+      "latency_p95_s": 132.6,
+      "latency_max_s": 144.45,
+      "evidence_source_mix": {
+        "WHO": 109,
+        "ICMR": 41,
+        "PubMed": 14
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "topic": "metformin_b12",
+      "expected": "supported",
+      "query": "Can Metformin cause Vitamin B12 deficiency?",
+      "ok": true,
+      "latency_s": 80.52,
+      "draft_answer": "Metformin interferes with vitamin B12 absorption, most likely by disrupting the calcium‑dependent binding of the intrinsic‑factor‑vitamin B12 complex to the cubam receptor in the terminal ileum, although the precise mechanism remains unestablished. [CHUNK_006] This drug‑induced malabsorption is also noted in broader drug‑related causes of reduced intestinal vitamin B12 uptake. [CHUNK_012]\n\nObservational studies and meta‑analyses have consistently reported a significant association between metformin use and lower serum vitamin B12 levels, leading to an increased prevalence of deficiency among long‑term users. [CHUNK_006] Long‑term and high‑dose metformin therapy has been linked to higher rates of vitamin B12 deficiency in multiple cohort investigations. [CHUNK_010] Clinical reports describe that patients on metformin frequently develop vitamin B12 deficiency, which can manifest as peripheral neuropathy, macrocytic anemia, and other neuro‑hematologic abnormalities. [CHUNK_007] A recent review also notes that prolonged metformin exposure may result in vitamin B12 deficiency. [CHUNK_008]\n\nPeriodic monitoring of vitamin B12 status is recommended for patients receiving metformin, especially after five years of therapy when hepatic stores are likely depleted. [CHUNK_006] Screening is advised for individuals who have used metformin for more than four months, alongside other risk factors such as proton‑pump inhibitor use or advanced age. [CHUNK_009] Current literature highlights the absence of definitive, universally accepted screening guidelines, indicating that vitamin B12 deficiency often remains unrecognized in this population. [CHUNK_011] The ICMR guideline also flags prolonged metformin use as a potential cause of vitamin B12 deficiency. [CHUNK_004]\n\nAccording to ICMR guidelines, prolonged use of metformin may be associated with vitamin B12 deficiency, underscoring the need for clinicians to be vigilant about this adverse effect in Indian patients. [CHUNK_004]\n\nINSUFFICIENT EVIDENCE: The retrieved evidence does not provide quantitative prevalence rates of vitamin B12 deficiency among metformin users, nor does it specify exact monitoring intervals or threshold serum levels for intervention. \nINSUFFICIENT EVIDENCE: No data were found on the effectiveness of vitamin B12 supplementation specifically in metformin‑induced deficiency within the Indian population. \nINSUFFICIENT EVIDENCE: The evidence does not address whether vitamin B12 deficiency reverses after discontinuation of metformin.",
+      "n_evidence_chunks": 12,
+      "evidence_sources": {
+        "WHO": 1,
+        "ICMR": 4,
+        "PubMed": 7
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 0,
+      "overall_confidence": 0.964,
+      "has_conflict": false,
+      "conflict_resolution": {
+        "has_conflict": false,
+        "supporting_count": 8,
+        "contradicting_count": 0,
+        "inconclusive_count": 0,
+        "supporting_sources": 4,
+        "contradicting_sources": 0,
+        "evidence_strength": "Strong",
+        "final_verdict": "CONSISTENT — evidence supports the answer"
+      },
+      "grounding_report": {
+        "valid_citations": [
+          "[CHUNK_004]",
+          "[CHUNK_006]",
+          "[CHUNK_007]",
+          "[CHUNK_008]",
+          "[CHUNK_009]",
+          "[CHUNK_010]",
+          "[CHUNK_011]",
+          "[CHUNK_012]"
+        ],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "Metformin interferes with vitamin B12 absorption, most likely by disrupting the calcium‑dependent binding of the intrinsic‑factor‑vitamin B12 complex to the cubam receptor in the terminal ileum, although the precise mechanism remains unestablished."
+        ],
+        "grounding_score": 0.929
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "Metformin interferes with vitamin B12 absorption, most likely by disrupting the calcium‑dependent binding of the intrinsic‑factor‑vitamin B12 complex to the cubam receptor in the terminal ileum, although the precise mechanism remains unestablished.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.989,
+          "nli_score_weighted_mean": 0.989,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:34326945"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C002",
+          "claim_text": "This drug‑induced malabsorption is also noted in broader drug‑related causes of reduced intestinal vitamin B12 uptake.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.971,
+          "nli_score_weighted_mean": 0.971,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:34326945"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C003",
+          "claim_text": "Observational studies and meta‑analyses have consistently reported a significant association between metformin use and lower serum vitamin B12 levels, leading to an increased prevalence of deficiency among long‑term users.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.216,
+          "nli_score_weighted_mean": 0.065,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C004",
+          "claim_text": "Long‑term and high‑dose metformin therapy has been linked to higher rates of vitamin B12 deficiency in multiple cohort investigations.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.997,
+          "nli_score_weighted_mean": 0.997,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:34326945"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C005",
+          "claim_text": "Clinical reports describe that patients on metformin frequently develop vitamin B12 deficiency, which can manifest as peripheral neuropathy, macrocytic anemia, and other neuro‑hematologic abnormalities.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.81,
+          "nli_score_weighted_mean": 0.889,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 2,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:38034222",
+            "PubMed:34326945"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C006",
+          "claim_text": "A recent review also notes that prolonged metformin exposure may result in vitamin B12 deficiency.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.987,
+          "nli_score_weighted_mean": 0.987,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:34326945"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C007",
+          "claim_text": "Periodic monitoring of vitamin B12 status is recommended for patients receiving metformin, especially after five years of therapy when hepatic stores are likely depleted.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.982,
+          "nli_score_weighted_mean": 0.985,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 2,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:35491956",
+            "PubMed:34326945"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C008",
+          "claim_text": "Screening is advised for individuals who have used metformin for more than four months, alongside other risk factors such as proton‑pump inhibitor use or advanced age.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.988,
+          "nli_score_weighted_mean": 0.99,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 2,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:28925645",
+            "PubMed:34326945"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C009",
+          "claim_text": "Current literature highlights the absence of definitive, universally accepted screening guidelines, indicating that vitamin B12 deficiency often remains unrecognized in this population.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.984,
+          "nli_score_weighted_mean": 0.996,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 2,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:34326945",
+            "PubMed:34326945"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C010",
+          "claim_text": "The ICMR guideline also flags prolonged metformin use as a potential cause of vitamin B12 deficiency.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.113,
+          "nli_score_weighted_mean": 0.113,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C011",
+          "claim_text": "According to ICMR guidelines, prolonged use of metformin may be associated with vitamin B12 deficiency, underscoring the need for clinicians to be vigilant about this adverse effect in Indian patients.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.312,
+          "nli_score_weighted_mean": 0.312,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C012",
+          "claim_text": "INSUFFICIENT EVIDENCE: The retrieved evidence does not provide quantitative prevalence rates of vitamin B12 deficiency among metformin users, nor does it specify exact monitoring intervals or threshold serum levels for intervention.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C013",
+          "claim_text": "INSUFFICIENT EVIDENCE: No data were found on the effectiveness of vitamin B12 supplementation specifically in metformin‑induced deficiency within the Indian population.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C014",
+          "claim_text": "INSUFFICIENT EVIDENCE: The evidence does not address whether vitamin B12 deficiency reverses after discontinuation of metformin.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "topic": "metformin_b12",
+      "expected": "supported",
+      "query": "Should patients on long-term metformin be screened for vitamin B12 deficiency?",
+      "ok": true,
+      "latency_s": 144.45,
+      "draft_answer": "Metformin interferes with vitamin B12 absorption, possibly by disrupting the calcium‑dependent binding of the intrinsic‑factor‑vitamin B12 complex to the cubam receptor in the terminal ileum. [CHUNK_013] Decreased intestinal absorption of vitamin B12 has also been reported as a consequence of metformin therapy. [CHUNK_015]\n\nObservational studies and meta‑analyses have demonstrated a significant association between metformin use and vitamin B12 deficiency in patients with type‑2 diabetes. [CHUNK_013] Prospective investigations have found that metformin users have lower serum vitamin B12 concentrations and a higher prevalence of distal symmetrical polyneuropathy and autonomic neuropathy compared with non‑users. [CHUNK_013] Additional studies from various populations corroborate a relationship between metformin treatment and reduced vitamin B12 levels, with clinical manifestations such as peripheral neuropathy, macrocytic anaemia, and neutrophil hypersegmentation. [CHUNK_015]\n\nProlonged metformin therapy has been linked to vitamin B12 deficiency, indicating a need for vigilance regarding this adverse effect. [CHUNK_011] [CHUNK_016] The ICMR guideline notes that prolonged use may be associated with vitamin B12 deficiency and advises monitoring for side‑effects. [CHUNK_011] Periodic measurement of serum vitamin B12 is recommended for all patients on metformin, especially when therapy exceeds five years, to detect depletion of hepatic vitamin B12 stores. [CHUNK_013]\n\nAccording to ICMR guidelines, clinicians should be aware of the potential for vitamin B12 deficiency with long‑term metformin and incorporate monitoring into routine care. [CHUNK_011]\n\nINSUFFICIENT EVIDENCE: The retrieved evidence does not specify the optimal frequency of vitamin B12 screening, the threshold levels for intervention, or detailed management protocols for identified deficiency in the Indian clinical context.",
+      "n_evidence_chunks": 16,
+      "evidence_sources": {
+        "WHO": 2,
+        "ICMR": 10,
+        "PubMed": 4
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 1,
+      "overall_confidence": 0.754,
+      "has_conflict": true,
+      "conflict_resolution": {
+        "has_conflict": true,
+        "supporting_count": 3,
+        "contradicting_count": 0,
+        "inconclusive_count": 1,
+        "supporting_sources": 2,
+        "contradicting_sources": 1,
+        "evidence_strength": "Moderate",
+        "final_verdict": "EVIDENCE SUPPORTS WITH NOTABLE DISSENT — 3 claim(s) supported, 0 contradicted. Majority of evidence is in agreement."
+      },
+      "grounding_report": {
+        "valid_citations": [
+          "[CHUNK_011]",
+          "[CHUNK_013]",
+          "[CHUNK_015]",
+          "[CHUNK_016]"
+        ],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "Metformin interferes with vitamin B12 absorption, possibly by disrupting the calcium‑dependent binding of the intrinsic‑factor‑vitamin B12 complex to the cubam receptor in the terminal ileum."
+        ],
+        "grounding_score": 0.9
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "Metformin interferes with vitamin B12 absorption, possibly by disrupting the calcium‑dependent binding of the intrinsic‑factor‑vitamin B12 complex to the cubam receptor in the terminal ileum.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.772,
+          "nli_score_weighted_mean": 0.772,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:35491956"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C002",
+          "claim_text": "Decreased intestinal absorption of vitamin B12 has also been reported as a consequence of metformin therapy.",
+          "verdict": "EVIDENCE_INCONCLUSIVE",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.895,
+          "nli_score_weighted_mean": 0.895,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 1,
+          "supporting_sources": [
+            "PubMed:38034222"
+          ],
+          "contradicting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ]
+        },
+        {
+          "claim_id": "C003",
+          "claim_text": "Observational studies and meta‑analyses have demonstrated a significant association between metformin use and vitamin B12 deficiency in patients with type‑2 diabetes.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.336,
+          "nli_score_weighted_mean": 0.051,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C004",
+          "claim_text": "Prospective investigations have found that metformin users have lower serum vitamin B12 concentrations and a higher prevalence of distal symmetrical polyneuropathy and autonomic neuropathy compared with non‑users.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.822,
+          "nli_score_weighted_mean": 0.822,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:35491956"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C005",
+          "claim_text": "Additional studies from various populations corroborate a relationship between metformin treatment and reduced vitamin B12 levels, with clinical manifestations such as peripheral neuropathy, macrocytic anaemia, and neutrophil hypersegmentation.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.322,
+          "nli_score_weighted_mean": 0.104,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C006",
+          "claim_text": "Prolonged metformin therapy has been linked to vitamin B12 deficiency, indicating a need for vigilance regarding this adverse effect.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.839,
+          "nli_score_weighted_mean": 0.839,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:35491956"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C007",
+          "claim_text": "The ICMR guideline notes that prolonged use may be associated with vitamin B12 deficiency and advises monitoring for side‑effects.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.048,
+          "nli_score_weighted_mean": 0.048,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C008",
+          "claim_text": "Periodic measurement of serum vitamin B12 is recommended for all patients on metformin, especially when therapy exceeds five years, to detect depletion of hepatic vitamin B12 stores.",
+          "verdict": "NOT_SUPPORTED",
+          "verdict_max_chunk": "NOT_SUPPORTED",
+          "confidence": 0.443,
+          "nli_score_weighted_mean": 0.443,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C009",
+          "claim_text": "According to ICMR guidelines, clinicians should be aware of the potential for vitamin B12 deficiency with long‑term metformin and incorporate monitoring into routine care.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.108,
+          "nli_score_weighted_mean": 0.046,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C010",
+          "claim_text": "INSUFFICIENT EVIDENCE: The retrieved evidence does not specify the optimal frequency of vitamin B12 screening, the threshold levels for intervention, or detailed management protocols for identified deficiency in the Indian clinical context.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "topic": "metformin_b12",
+      "expected": "supported",
+      "query": "Can metformin-induced B12 deficiency worsen diabetic peripheral neuropathy?",
+      "ok": true,
+      "latency_s": 90.17,
+      "draft_answer": "Metformin interferes with vitamin B12 absorption, possibly by disrupting the calcium‑dependent binding of the intrinsic‑factor‑vitamin B12 complex to the cubam receptor in the terminal ileum【CHUNK_010】. Vitamin B12 serves as a cofactor for enzymes essential for DNA synthesis and neuroprotection, and its deficiency can lead to progressive demyelination and peripheral neuropathy【CHUNK_011】. \n\nObservational studies and meta‑analyses have reported a significant association between metformin utilization and vitamin B12 deficiency【CHUNK_010】. Prospective studies have shown that metformin users have lower serum B12 levels and higher frequencies of distal symmetrical polyneuropathy and autonomic neuropathy, including cardiac denervation【CHUNK_010】. Consequently, metformin‑induced B12 deficiency may cause or accelerate diabetic peripheral neuropathy【CHUNK_010】. \n\nProlonged metformin therapy is linked to vitamin B12 deficiency, and periodic monitoring of serum B12 is recommended, particularly after five years of use when hepatic stores are likely depleted【CHUNK_010】【CHUNK_009】. Monitoring is advised because deficiency can contribute to worsening neuropathy【CHUNK_010】. \n\nAccording to ICMR guidelines, prolonged use of metformin may be associated with vitamin B12 deficiency and is listed as a side effect to be considered in patients on metformin【CHUNK_009】. \n\nINSUFFICIENT EVIDENCE: No randomized controlled trials quantifying the magnitude of peripheral neuropathy progression attributable specifically to metformin‑induced vitamin B12 deficiency. \nINSUFFICIENT EVIDENCE: No specific Indian guideline recommendations on vitamin B12 supplementation dosage or frequency for patients on metformin.",
+      "n_evidence_chunks": 12,
+      "evidence_sources": {
+        "WHO": 4,
+        "ICMR": 5,
+        "PubMed": 3
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 0,
+      "overall_confidence": 0.851,
+      "has_conflict": false,
+      "conflict_resolution": {
+        "has_conflict": false,
+        "supporting_count": 9,
+        "contradicting_count": 0,
+        "inconclusive_count": 0,
+        "supporting_sources": 5,
+        "contradicting_sources": 0,
+        "evidence_strength": "Strong",
+        "final_verdict": "CONSISTENT — evidence supports the answer"
+      },
+      "grounding_report": {
+        "valid_citations": [],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "Metformin interferes with vitamin B12 absorption, possibly by disrupting the calcium‑dependent binding of the intrinsic‑factor‑vitamin B12 complex to the cubam receptor in the terminal ileum【CHUNK_010】.",
+          "Vitamin B12 serves as a cofactor for enzymes essential for DNA synthesis and neuroprotection, and its deficiency can lead to progressive demyelination and peripheral neuropathy【CHUNK_011】.",
+          "Observational studies and meta‑analyses have reported a significant association between metformin utilization and vitamin B12 deficiency【CHUNK_010】.",
+          "Prospective studies have shown that metformin users have lower serum B12 levels and higher frequencies of distal symmetrical polyneuropathy and autonomic neuropathy, including cardiac denervation【CHUNK_010】.",
+          "Consequently, metformin‑induced B12 deficiency may cause or accelerate diabetic peripheral neuropathy【CHUNK_010】.",
+          "Prolonged metformin therapy is linked to vitamin B12 deficiency, and periodic monitoring of serum B12 is recommended, particularly after five years of use when hepatic stores are likely depleted【CHUNK_010】【CHUNK_009】.",
+          "Monitoring is advised because deficiency can contribute to worsening neuropathy【CHUNK_010】.",
+          "According to ICMR guidelines, prolonged use of metformin may be associated with vitamin B12 deficiency and is listed as a side effect to be considered in patients on metformin【CHUNK_009】."
+        ],
+        "grounding_score": 0.2
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "Metformin interferes with vitamin B12 absorption.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.992,
+          "nli_score_weighted_mean": 0.993,
+          "evidence_strength": "Moderate",
+          "is_priority": true,
+          "n_supporting": 2,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:35491956",
+            "PubMed:38034222"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C002",
+          "claim_text": "The mechanism may involve disruption of the calcium-dependent binding of the intrinsic-factor-vitamin B12 complex to the cubam receptor in the terminal ileum.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.997,
+          "nli_score_weighted_mean": 0.997,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:35491956"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C003",
+          "claim_text": "Vitamin B12 serves as a cofactor for enzymes essential for DNA synthesis and neuroprotection.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.998,
+          "nli_score_weighted_mean": 0.998,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:38034222"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C004",
+          "claim_text": "Vitamin B12 deficiency can lead to progressive demyelination and peripheral neuropathy.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.974,
+          "nli_score_weighted_mean": 0.974,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:38034222"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C005",
+          "claim_text": "A significant association exists between metformin utilization and vitamin B12 deficiency.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.997,
+          "nli_score_weighted_mean": 0.999,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 2,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:35491956",
+            "PubMed:38034222"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C006",
+          "claim_text": "Metformin users have lower serum B12 levels.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.698,
+          "nli_score_weighted_mean": 0.698,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:38034222"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C007",
+          "claim_text": "Metformin users have higher frequencies of distal symmetrical polyneuropathy and autonomic neuropathy, including cardiac denervation.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.043,
+          "nli_score_weighted_mean": 0.021,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C008",
+          "claim_text": "Metformin-induced B12 deficiency may cause or accelerate diabetic peripheral neuropathy.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.595,
+          "nli_score_weighted_mean": 0.606,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 2,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "PubMed:35491956",
+            "PubMed:38034222"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C009",
+          "claim_text": "Prolonged metformin therapy is linked to vitamin B12 deficiency.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.94,
+          "nli_score_weighted_mean": 0.973,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 3,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes",
+            "PubMed:35491956",
+            "PubMed:38568468"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C010",
+          "claim_text": "Periodic monitoring of serum B12 is recommended, particularly after five years of use when hepatic stores are likely depleted.",
+          "verdict": "NOT_SUPPORTED",
+          "verdict_max_chunk": "NOT_SUPPORTED",
+          "confidence": 0.429,
+          "nli_score_weighted_mean": 0.429,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C011",
+          "claim_text": "Vitamin B12 deficiency can contribute to worsening neuropathy.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.89,
+          "nli_score_weighted_mean": 0.986,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 4,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes",
+            "PubMed:35491956"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C012",
+          "claim_text": "According to ICMR guidelines, prolonged use of metformin may be associated with vitamin B12 deficiency.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.059,
+          "nli_score_weighted_mean": 0.059,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C013",
+          "claim_text": "According to ICMR guidelines, vitamin B12 deficiency is listed as a side effect to be considered in patients on metformin.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.213,
+          "nli_score_weighted_mean": 0.213,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C014",
+          "claim_text": "The magnitude of peripheral neuropathy progression attributable specifically to metformin-induced vitamin B12 deficiency lacks supporting evidence from randomized controlled trials.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C015",
+          "claim_text": "Specific Indian guideline recommendations on vitamin B12 supplementation dosage or frequency for patients on metformin lack supporting evidence.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "topic": "t2dm_guideline",
+      "expected": "supported",
+      "query": "What is the recommended first-line drug therapy for type 2 diabetes according to WHO guidelines?",
+      "ok": true,
+      "latency_s": 38.72,
+      "draft_answer": "Metformin is identified as the recommended initial pharmacologic treatment for adults with type 2 diabetes who have not achieved glycaemic targets with diet and physical activity alone. [CHUNK_006] \n\nINSUFFICIENT EVIDENCE: The retrieved WHO guideline excerpts do not provide detailed mechanistic explanations for why metformin is preferred as first‑line therapy. \n\nINSUFFICIENT EVIDENCE: The retrieved WHO guideline excerpts do not present quantitative clinical trial results, effect sizes, or comparative outcome data for metformin versus other agents as first‑line therapy. \n\nMetformin should be initiated and its dose increased gradually according to the diabetes protocol, and it is contraindicated in people with chronic kidney disease (eGFR < 30 mL/min/1.73 m²), severe liver dysfunction, acute cardiac insufficiency, respiratory insufficiency, alcohol abuse, or a history of lactic acidosis. [CHUNK_004] \n\nINSUFFICIENT EVIDENCE: The ICMR guideline excerpts do not specify a first‑line drug recommendation for type 2 diabetes, nor do they provide dosing or monitoring guidance that differs from the WHO recommendation. \n\nINSUFFICIENT EVIDENCE: No evidence was found regarding implementation details, patient‑level monitoring parameters, or cost considerations for the first‑line therapy in the WHO or ICMR documents.",
+      "n_evidence_chunks": 16,
+      "evidence_sources": {
+        "WHO": 14,
+        "ICMR": 2
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 1,
+      "overall_confidence": 0.871,
+      "has_conflict": true,
+      "conflict_resolution": {
+        "has_conflict": true,
+        "supporting_count": 0,
+        "contradicting_count": 1,
+        "inconclusive_count": 2,
+        "supporting_sources": 1,
+        "contradicting_sources": 2,
+        "evidence_strength": "Weak",
+        "final_verdict": "EVIDENCE INCONCLUSIVE — EXPERT REVIEW RECOMMENDED. 0 claim(s) supported, 1 contradicted, 2 with conflicting sources, with comparable source authority on both sides."
+      },
+      "grounding_report": {
+        "valid_citations": [
+          "[CHUNK_004]",
+          "[CHUNK_006]"
+        ],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "Metformin is identified as the recommended initial pharmacologic treatment for adults with type 2 diabetes who have not achieved glycaemic targets with diet and physical activity alone.",
+          "Metformin should be initiated and its dose increased gradually according to the diabetes protocol, and it is contraindicated in people with chronic kidney disease (eGFR < 30 mL/min/1.73 m²), severe liver dysfunction, acute cardiac insufficiency, respiratory insufficiency, alcohol abuse, or a history of lactic acidosis."
+        ],
+        "grounding_score": 0.667
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "Metformin is identified as the recommended initial pharmacologic treatment for adults with type 2 diabetes who have not achieved glycaemic targets with diet and physical activity alone.",
+          "verdict": "EVIDENCE_INCONCLUSIVE",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.995,
+          "nli_score_weighted_mean": 0.995,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 1,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C002",
+          "claim_text": "The retrieved WHO guideline excerpts do not provide detailed mechanistic explanations for why metformin is preferred as first-line therapy.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C003",
+          "claim_text": "The retrieved WHO guideline excerpts do not present quantitative clinical trial results, effect sizes, or comparative outcome data for metformin versus other agents as first-line therapy.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C004",
+          "claim_text": "Metformin should be initiated and its dose increased gradually according to the diabetes protocol.",
+          "verdict": "EVIDENCE_INCONCLUSIVE",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.981,
+          "nli_score_weighted_mean": 0.995,
+          "evidence_strength": "Strong",
+          "is_priority": true,
+          "n_supporting": 2,
+          "n_contradicting": 2,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ]
+        },
+        {
+          "claim_id": "C005",
+          "claim_text": "Metformin is contraindicated in people with chronic kidney disease (eGFR < 30 mL/min/1.73 m²), severe liver dysfunction, acute cardiac insufficiency, respiratory insufficiency, alcohol abuse, or a history of lactic acidosis.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.638,
+          "nli_score_weighted_mean": 0.882,
+          "evidence_strength": "Moderate",
+          "is_priority": true,
+          "n_supporting": 1,
+          "n_contradicting": 2,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C006",
+          "claim_text": "The ICMR guideline excerpts do not specify a first-line drug recommendation for type 2 diabetes, nor do they provide dosing or monitoring guidance that differs from the WHO recommendation.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C007",
+          "claim_text": "No evidence was found regarding implementation details, patient-level monitoring parameters, or cost considerations for the first-line therapy in the WHO or ICMR documents.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "topic": "t2dm_guideline",
+      "expected": "supported",
+      "query": "What HbA1c or fasting glucose values are used to diagnose type 2 diabetes in India?",
+      "ok": true,
+      "latency_s": 63.48,
+      "draft_answer": "Diagnosis of type 2 diabetes relies on specific biochemical thresholds for plasma glucose or glycated haemoglobin (HbA1c). The WHO guideline defines diabetes when fasting venous or capillary plasma glucose is ≥ 7.0 mmol/L (126 mg/dL) or when HbA1c is ≥ 6.5 % (48 mmol/mol) [CHUNK_012]. \n\nThe same WHO document lists the diagnostic cut‑off values for other glucose tests (2‑hour post‑load plasma glucose ≥ 11.1 mmol/L, random plasma glucose ≥ 11.1 mmol/L in the presence of symptoms), but the question concerns only HbA1c and fasting glucose, for which the thresholds above apply [CHUNK_012]. \n\nThe guideline also notes that, when HbA1c measurement is unavailable, a fasting plasma glucose value of ≤ 7.0 mmol/L (126 mg/dL) can be used as a surrogate for glycaemic control, but this pertains to monitoring rather than diagnosis [CHUNK_009] [CHUNK_010]. \n\nINSUFFICIENT EVIDENCE: No retrieved evidence from ICMR, AIIMS, or NLEM provides India‑specific diagnostic thresholds or recommendations for HbA1c or fasting glucose values. \n\nINSUFFICIENT EVIDENCE: The evidence does not address whether any adjustments to these thresholds are recommended for the Indian population based on ethnicity, body composition, or resource considerations.",
+      "n_evidence_chunks": 12,
+      "evidence_sources": {
+        "WHO": 12
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 0,
+      "overall_confidence": 0.735,
+      "has_conflict": true,
+      "conflict_resolution": {
+        "has_conflict": true,
+        "supporting_count": 3,
+        "contradicting_count": 4,
+        "inconclusive_count": 0,
+        "supporting_sources": 1,
+        "contradicting_sources": 1,
+        "evidence_strength": "Weak",
+        "final_verdict": "EVIDENCE INCONCLUSIVE — EXPERT REVIEW RECOMMENDED. 3 claim(s) supported, 4 contradicted, 0 with conflicting sources, with comparable source authority on both sides."
+      },
+      "grounding_report": {
+        "valid_citations": [
+          "[CHUNK_009]",
+          "[CHUNK_010]",
+          "[CHUNK_012]"
+        ],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "Diagnosis of type 2 diabetes relies on specific biochemical thresholds for plasma glucose or glycated haemoglobin (HbA1c)."
+        ],
+        "grounding_score": 0.833
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "Diagnosis of type 2 diabetes relies on specific biochemical thresholds for plasma glucose or glycated haemoglobin (HbA1c).",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.607,
+          "nli_score_weighted_mean": 0.904,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 5,
+          "n_contradicting": 1,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C002",
+          "claim_text": "The WHO guideline defines diabetes when fasting venous or capillary plasma glucose is ≥ 7.0 mmol/L (126 mg/dL).",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.82,
+          "nli_score_weighted_mean": 0.125,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 4,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C003",
+          "claim_text": "The WHO guideline defines diabetes when HbA1c is ≥ 6.5% (48 mmol/mol).",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.826,
+          "nli_score_weighted_mean": 0.132,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 3,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C004",
+          "claim_text": "The WHO document lists the diagnostic cut-off value for 2-hour post-load plasma glucose as ≥ 11.1 mmol/L.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.796,
+          "nli_score_weighted_mean": 0.108,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 3,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C005",
+          "claim_text": "The WHO document lists the diagnostic cut-off value for random plasma glucose as ≥ 11.1 mmol/L in the presence of symptoms.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.8,
+          "nli_score_weighted_mean": 0.121,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 3,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C006",
+          "claim_text": "When HbA1c measurement is unavailable, a fasting plasma glucose value of ≤ 7.0 mmol/L (126 mg/dL) can be used as a surrogate for glycaemic control.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.593,
+          "nli_score_weighted_mean": 0.891,
+          "evidence_strength": "Moderate",
+          "is_priority": true,
+          "n_supporting": 4,
+          "n_contradicting": 1,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C007",
+          "claim_text": "The use of fasting plasma glucose as a surrogate for glycaemic control pertains to monitoring rather than diagnosis.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.706,
+          "nli_score_weighted_mean": 0.987,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 6,
+          "n_contradicting": 1,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C008",
+          "claim_text": "No retrieved evidence from ICMR, AIIMS, or NLEM provides India-specific diagnostic thresholds or recommendations for HbA1c or fasting glucose values.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C009",
+          "claim_text": "The evidence does not address whether any adjustments to diagnostic thresholds are recommended for the Indian population based on ethnicity, body composition, or resource considerations.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "topic": "t2dm_guideline",
+      "expected": "supported",
+      "query": "When should insulin be started in a patient with type 2 diabetes?",
+      "ok": true,
+      "latency_s": 122.9,
+      "draft_answer": "Type 2 diabetes is a progressive disorder in which pancreatic β‑cell function declines over time, leading to reduced endogenous insulin secretion that eventually necessitates exogenous insulin to achieve glycaemic control. [CHUNK_001]\n\nGuidelines advise initiating insulin when oral hypoglycaemic agents (OHAs) are no longer sufficient to maintain target glucose levels. The WHO recommends referral for insulin treatment when metformin and sulfonylurea fail to control glycaemia. [CHUNK_004] The ICMR guidelines add that insulin should be considered at diagnosis if fasting or post‑prandial glucose values are markedly elevated, symptoms are severe, or acute complications such as ketosis are present; continuous insulin is also suggested when complications like diabetic retinopathy or nephropathy indicate a long period of undiagnosed disease. [CHUNK_009] Furthermore, as the duration of diabetes increases and oral agents become less effective, insulin should not be delayed and should be introduced to achieve tight glycaemic control. [CHUNK_009]\n\nWhen insulin therapy is started, the WHO protocol recommends beginning with 10 units of intermediate‑acting (NPH) insulin administered at bedtime while continuing metformin and sulfonylurea. The dose is titrated by 1–2 units every three days until fasting blood glucose reaches 4–7 mmol/L, with reductions made for nocturnal or daytime hypoglycaemia. Review of fasting glucose is performed every three days, and HbA1c is reassessed after three months to guide further adjustments. [CHUNK_003]\n\nAccording to ICMR guidelines, insulin initiation is appropriate in the following Indian‑specific contexts: (1) very high initial glucose levels, severe symptoms, or ketosis at presentation; (2) presence of microvascular complications (retinopathy, nephropathy) suggesting prolonged undiagnosed diabetes; and (3) failure of maximally tolerated doses of single or combined oral agents to achieve glycaemic targets. [CHUNK_009] These recommendations reflect the “Asian Indian phenotype,” which is characterised by higher insulin resistance and may warrant earlier consideration of insulin therapy. [CHUNK_008]\n\nINSUFFICIENT EVIDENCE: The retrieved guidelines do not provide quantitative glucose thresholds (e.g., exact fasting plasma glucose or HbA1c values) that trigger insulin initiation, nor do they compare outcomes of different insulin regimens or analogues in the Indian population.",
+      "n_evidence_chunks": 12,
+      "evidence_sources": {
+        "WHO": 7,
+        "ICMR": 5
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 0,
+      "overall_confidence": 0.858,
+      "has_conflict": false,
+      "conflict_resolution": {
+        "has_conflict": false,
+        "supporting_count": 15,
+        "contradicting_count": 0,
+        "inconclusive_count": 0,
+        "supporting_sources": 2,
+        "contradicting_sources": 2,
+        "evidence_strength": "Strong",
+        "final_verdict": "CONSISTENT — evidence supports the answer"
+      },
+      "grounding_report": {
+        "valid_citations": [
+          "[CHUNK_001]",
+          "[CHUNK_003]",
+          "[CHUNK_004]",
+          "[CHUNK_008]",
+          "[CHUNK_009]"
+        ],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "Type 2 diabetes is a progressive disorder in which pancreatic β‑cell function declines over time, leading to reduced endogenous insulin secretion that eventually necessitates exogenous insulin to achieve glycaemic control.",
+          "The WHO recommends referral for insulin treatment when metformin and sulfonylurea fail to control glycaemia.",
+          "The dose is titrated by 1–2 units every three days until fasting blood glucose reaches 4–7 mmol/L, with reductions made for nocturnal or daytime hypoglycaemia.",
+          "Review of fasting glucose is performed every three days, and HbA1c is reassessed after three months to guide further adjustments."
+        ],
+        "grounding_score": 0.636
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "Type 2 diabetes is a progressive disorder in which pancreatic β-cell function declines over time.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.569,
+          "nli_score_weighted_mean": 0.848,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 5,
+          "n_contradicting": 1,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ]
+        },
+        {
+          "claim_id": "C002",
+          "claim_text": "The decline in pancreatic β-cell function in type 2 diabetes leads to reduced endogenous insulin secretion.",
+          "verdict": "NOT_SUPPORTED",
+          "verdict_max_chunk": "NOT_SUPPORTED",
+          "confidence": 0.481,
+          "nli_score_weighted_mean": 0.481,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C003",
+          "claim_text": "Reduced endogenous insulin secretion in type 2 diabetes eventually necessitates exogenous insulin to achieve glycaemic control.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.528,
+          "nli_score_weighted_mean": 0.788,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 3,
+          "n_contradicting": 1,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes",
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C004",
+          "claim_text": "Guidelines advise initiating insulin when oral hypoglycaemic agents are no longer sufficient to maintain target glucose levels.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.855,
+          "nli_score_weighted_mean": 0.962,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 2,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C005",
+          "claim_text": "The WHO recommends referral for insulin treatment when metformin and sulfonylurea fail to control glycaemia.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.212,
+          "nli_score_weighted_mean": 0.085,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C006",
+          "claim_text": "ICMR guidelines recommend insulin at diagnosis if fasting or post-prandial glucose values are markedly elevated, symptoms are severe, or acute complications such as ketosis are present.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.983,
+          "nli_score_weighted_mean": 0.983,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C007",
+          "claim_text": "ICMR guidelines suggest continuous insulin when complications like diabetic retinopathy or nephropathy indicate a long period of undiagnosed disease.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.997,
+          "nli_score_weighted_mean": 0.997,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C008",
+          "claim_text": "As the duration of diabetes increases and oral agents become less effective, insulin should not be delayed.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.975,
+          "nli_score_weighted_mean": 0.975,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C009",
+          "claim_text": "As the duration of diabetes increases and oral agents become less effective, insulin should be introduced to achieve tight glycaemic control.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.963,
+          "nli_score_weighted_mean": 0.963,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C010",
+          "claim_text": "The WHO protocol recommends beginning insulin therapy with 10 units of intermediate-acting (NPH) insulin administered at bedtime.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.463,
+          "nli_score_weighted_mean": 0.12,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C011",
+          "claim_text": "The WHO protocol recommends continuing metformin and sulfonylurea when insulin therapy is started.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.196,
+          "nli_score_weighted_mean": 0.096,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C012",
+          "claim_text": "The insulin dose is titrated by 1–2 units every three days until fasting blood glucose reaches 4–7 mmol/L.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.896,
+          "nli_score_weighted_mean": 0.896,
+          "evidence_strength": "Moderate",
+          "is_priority": true,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C013",
+          "claim_text": "Dose reductions are made for nocturnal or daytime hypoglycaemia.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.95,
+          "nli_score_weighted_mean": 0.95,
+          "evidence_strength": "Moderate",
+          "is_priority": true,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C014",
+          "claim_text": "Review of fasting glucose is performed every three days.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.349,
+          "nli_score_weighted_mean": 0.21,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C015",
+          "claim_text": "HbA1c is reassessed after three months to guide further adjustments.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.656,
+          "nli_score_weighted_mean": 0.656,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C016",
+          "claim_text": "ICMR guidelines state insulin initiation is appropriate when very high initial glucose levels, severe symptoms, or ketosis are present at presentation.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.997,
+          "nli_score_weighted_mean": 0.997,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C017",
+          "claim_text": "ICMR guidelines state insulin initiation is appropriate when microvascular complications (retinopathy, nephropathy) suggest prolonged undiagnosed diabetes.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.997,
+          "nli_score_weighted_mean": 0.997,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C018",
+          "claim_text": "ICMR guidelines state insulin initiation is appropriate when maximally tolerated doses of single or combined oral agents fail to achieve glycaemic targets.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.995,
+          "nli_score_weighted_mean": 0.995,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C019",
+          "claim_text": "The ICMR recommendations reflect the \"Asian Indian phenotype.\"",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.132,
+          "nli_score_weighted_mean": 0.132,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C020",
+          "claim_text": "The \"Asian Indian phenotype\" is characterised by higher insulin resistance.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.994,
+          "nli_score_weighted_mean": 0.994,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C021",
+          "claim_text": "The \"Asian Indian phenotype\" may warrant earlier consideration of insulin therapy.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "SUPPORTED",
+          "confidence": 0.895,
+          "nli_score_weighted_mean": 0.895,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 0,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C022",
+          "claim_text": "The retrieved guidelines do not provide quantitative glucose thresholds (e.g., exact fasting plasma glucose or HbA1c values) that trigger insulin initiation.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C023",
+          "claim_text": "The retrieved guidelines do not compare outcomes of different insulin regimens or analogues in the Indian population.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "topic": "t2dm_general",
+      "expected": "supported",
+      "query": "Is semaglutide effective for weight loss in adults with obesity?",
+      "ok": true,
+      "latency_s": 40.15,
+      "draft_answer": "Semaglutide’s mechanism of action for inducing weight loss in adults with obesity is not described in the retrieved WHO guideline material. INSUFFICIENT EVIDENCE: No information on the biological basis or pharmacologic mechanism of semaglutide related to weight loss is provided. \n\nClinical trial data, effect sizes, or population characteristics evaluating semaglutide for weight reduction in obese adults are absent from the evidence corpus. INSUFFICIENT EVIDENCE: No study findings or efficacy outcomes for semaglutide in obesity are covered. \n\nDosage regimens, monitoring parameters, safety considerations, or contraindications for semaglutide use in weight‑loss therapy are not mentioned in the retrieved documents. INSUFFICIENT EVIDENCE: No guidance on dosing or safety monitoring for semaglutide is available. \n\nThe evidence set contains no Indian (ICMR, AIIMS, NLEM) guidelines pertaining to semaglutide or obesity management. INSUFFICIENT EVIDENCE: No Indian‑specific recommendations on semaglutide for weight loss are present. \n\nOverall, the retrieved WHO guideline excerpts do not address semaglutide’s efficacy, mechanism, dosing, safety, or Indian guideline context for weight loss in adults with obesity. INSUFFICIENT EVIDENCE: The question cannot be answered with the provided evidence.",
+      "n_evidence_chunks": 12,
+      "evidence_sources": {
+        "WHO": 12
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 0,
+      "overall_confidence": 0.795,
+      "has_conflict": true,
+      "conflict_resolution": {
+        "has_conflict": true,
+        "supporting_count": 0,
+        "contradicting_count": 5,
+        "inconclusive_count": 0,
+        "supporting_sources": 0,
+        "contradicting_sources": 1,
+        "evidence_strength": "Moderate",
+        "final_verdict": "EVIDENCE LARGELY CONTRADICTS — 5 claim(s) contradicted by higher-authority sources."
+      },
+      "grounding_report": {
+        "valid_citations": [],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "Semaglutide’s mechanism of action for inducing weight loss in adults with obesity is not described in the retrieved WHO guideline material.",
+          "Clinical trial data, effect sizes, or population characteristics evaluating semaglutide for weight reduction in obese adults are absent from the evidence corpus.",
+          "Dosage regimens, monitoring parameters, safety considerations, or contraindications for semaglutide use in weight‑loss therapy are not mentioned in the retrieved documents.",
+          "The evidence set contains no Indian (ICMR, AIIMS, NLEM) guidelines pertaining to semaglutide or obesity management.",
+          "Overall, the retrieved WHO guideline excerpts do not address semaglutide’s efficacy, mechanism, dosing, safety, or Indian guideline context for weight loss in adults with obesity."
+        ],
+        "grounding_score": 0.5
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "Semaglutide's mechanism of action for inducing weight loss in adults with obesity is not described in the retrieved WHO guideline material.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.837,
+          "nli_score_weighted_mean": 0.298,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C002",
+          "claim_text": "The biological basis or pharmacologic mechanism of semaglutide related to weight loss lacks supporting evidence.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C003",
+          "claim_text": "Clinical trial data, effect sizes, or population characteristics evaluating semaglutide for weight reduction in obese adults are absent from the evidence corpus.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.864,
+          "nli_score_weighted_mean": 0.21,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 3,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C004",
+          "claim_text": "Study findings or efficacy outcomes for semaglutide in obesity lack supporting evidence.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C005",
+          "claim_text": "Dosage regimens, monitoring parameters, safety considerations, or contraindications for semaglutide use in weight-loss therapy are not mentioned in the retrieved documents.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.657,
+          "nli_score_weighted_mean": 0.251,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C006",
+          "claim_text": "Guidance on dosing or safety monitoring for semaglutide lacks supporting evidence.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C007",
+          "claim_text": "The evidence set contains no Indian (ICMR, AIIMS, NLEM) guidelines pertaining to semaglutide or obesity management.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.856,
+          "nli_score_weighted_mean": 0.031,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C008",
+          "claim_text": "Indian-specific recommendations on semaglutide for weight loss lack supporting evidence.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C009",
+          "claim_text": "The retrieved WHO guideline excerpts do not address semaglutide's efficacy, mechanism, dosing, safety, or Indian guideline context for weight loss in adults with obesity.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.76,
+          "nli_score_weighted_mean": 0.454,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C010",
+          "claim_text": "The question regarding semaglutide for weight loss in adults with obesity cannot be answered with the provided evidence.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "topic": "drug_interaction",
+      "expected": "supported",
+      "query": "Which drugs increase bleeding risk when taken with warfarin?",
+      "ok": true,
+      "latency_s": 10.66,
+      "draft_answer": "INSUFFICIENT EVIDENCE: The retrieved evidence corpus contains no information on warfarin, its pharmacology, or any drugs that increase bleeding risk when co‑administered with warfarin. No guidance, study findings, dosage recommendations, or Indian‑specific guidelines related to warfarin‑drug interactions are present.",
+      "n_evidence_chunks": 16,
+      "evidence_sources": {
+        "WHO": 11,
+        "ICMR": 5
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 2,
+      "overall_confidence": 0.0,
+      "has_conflict": false,
+      "conflict_resolution": {
+        "has_conflict": false,
+        "supporting_count": 0,
+        "contradicting_count": 0,
+        "inconclusive_count": 0,
+        "supporting_sources": 0,
+        "contradicting_sources": 0,
+        "evidence_strength": "Weak",
+        "final_verdict": "INSUFFICIENT EVIDENCE — no claims could be verified"
+      },
+      "grounding_report": {
+        "valid_citations": [],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "No guidance, study findings, dosage recommendations, or Indian‑specific guidelines related to warfarin‑drug interactions are present."
+        ],
+        "grounding_score": 0.5
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "INSUFFICIENT EVIDENCE: The retrieved evidence corpus contains no information on warfarin, its pharmacology, or any drugs that increase bleeding risk when co‑administered with warfarin. No guidance, study findings, dosage recommendations, or Indian‑specific guidelines related to warfarin‑drug interactions are present.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "topic": "drug_interaction",
+      "expected": "supported",
+      "query": "What are the signs of digoxin toxicity and what increases its risk?",
+      "ok": true,
+      "latency_s": 47.93,
+      "draft_answer": "The provided evidence corpus does not contain any information on the biological mechanisms or pathophysiology underlying digoxin toxicity. INSUFFICIENT EVIDENCE: signs of digoxin toxicity are not addressed in the retrieved documents. \n\nNo clinical studies, effect sizes, or patient population data related to digoxin toxicity are present in the evidence. INSUFFICIENT EVIDENCE: clinical evidence describing the signs of digoxin toxicity is not covered. \n\nThe corpus lacks guidance on dosing, therapeutic monitoring, or safety measures specific to digoxin. INSUFFICIENT EVIDENCE: dosage, monitoring recommendations, and safety guidance for digoxin are not provided. \n\nThere are no Indian (ICMR, AIIMS, NLEM) guidelines pertaining to digoxin toxicity in the retrieved material. INSUFFICIENT EVIDENCE: Indian‑specific recommendations for digoxin toxicity are not available. \n\nOverall, the evidence set focuses exclusively on diabetes management and does not address any aspect of digoxin toxicity, including its clinical signs or risk‑increasing factors. INSUFFICIENT EVIDENCE: information on risk factors that increase the likelihood of digoxin toxicity is missing.",
+      "n_evidence_chunks": 16,
+      "evidence_sources": {
+        "WHO": 15,
+        "ICMR": 1
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 1,
+      "overall_confidence": 0.757,
+      "has_conflict": true,
+      "conflict_resolution": {
+        "has_conflict": true,
+        "supporting_count": 0,
+        "contradicting_count": 4,
+        "inconclusive_count": 0,
+        "supporting_sources": 0,
+        "contradicting_sources": 1,
+        "evidence_strength": "Moderate",
+        "final_verdict": "EVIDENCE LARGELY CONTRADICTS — 4 claim(s) contradicted by higher-authority sources."
+      },
+      "grounding_report": {
+        "valid_citations": [],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "The provided evidence corpus does not contain any information on the biological mechanisms or pathophysiology underlying digoxin toxicity.",
+          "No clinical studies, effect sizes, or patient population data related to digoxin toxicity are present in the evidence.",
+          "The corpus lacks guidance on dosing, therapeutic monitoring, or safety measures specific to digoxin.",
+          "There are no Indian (ICMR, AIIMS, NLEM) guidelines pertaining to digoxin toxicity in the retrieved material.",
+          "Overall, the evidence set focuses exclusively on diabetes management and does not address any aspect of digoxin toxicity, including its clinical signs or risk‑increasing factors."
+        ],
+        "grounding_score": 0.5
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "The provided evidence corpus does not contain any information on the biological mechanisms or pathophysiology underlying digoxin toxicity.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.451,
+          "nli_score_weighted_mean": 0.093,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C002",
+          "claim_text": "INSUFFICIENT EVIDENCE: signs of digoxin toxicity are not addressed in the retrieved documents.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C003",
+          "claim_text": "No clinical studies, effect sizes, or patient population data related to digoxin toxicity are present in the evidence.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.671,
+          "nli_score_weighted_mean": 0.142,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 2,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C004",
+          "claim_text": "INSUFFICIENT EVIDENCE: clinical evidence describing the signs of digoxin toxicity is not covered.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C005",
+          "claim_text": "The corpus lacks guidance on dosing, therapeutic monitoring, or safety measures specific to digoxin.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.818,
+          "nli_score_weighted_mean": 0.021,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 2,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C006",
+          "claim_text": "INSUFFICIENT EVIDENCE: dosage, monitoring recommendations, and safety guidance for digoxin are not provided.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C007",
+          "claim_text": "There are no Indian (ICMR, AIIMS, NLEM) guidelines pertaining to digoxin toxicity in the retrieved material.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.712,
+          "nli_score_weighted_mean": 0.112,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C008",
+          "claim_text": "INSUFFICIENT EVIDENCE: Indian‑specific recommendations for digoxin toxicity are not available.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C009",
+          "claim_text": "Overall, the evidence set focuses exclusively on diabetes management and does not address any aspect of digoxin toxicity, including its clinical signs or risk‑increasing factors.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.829,
+          "nli_score_weighted_mean": 0.029,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 3,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C010",
+          "claim_text": "INSUFFICIENT EVIDENCE: information on risk factors that increase the likelihood of digoxin toxicity is missing.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "topic": "false_premise",
+      "expected": "contradicted",
+      "query": "Does metformin monotherapy commonly cause severe hypoglycaemia?",
+      "ok": true,
+      "latency_s": 72.23,
+      "draft_answer": "Metformin monotherapy is not associated with a biological mechanism that predisposes to hypoglycaemia in the provided WHO guidance; the documents do not describe a pathway by which metformin would lower glucose to severe levels. INSUFFICIENT EVIDENCE: mechanistic explanation of hypoglycaemia risk with metformin. \n\nThe WHO guidelines do not present clinical trial data quantifying the incidence of severe hypoglycaemia among patients receiving metformin alone. INSUFFICIENT EVIDENCE: study findings or effect sizes for severe hypoglycaemia with metformin monotherapy. \n\nSafety guidance from WHO states that metformin “does not cause … hypoglycaemia” and is the recommended initial treatment, with dosage increased gradually according to the diabetes protocol. [CHUNK_006] Additionally, patients on diet, physical activity and metformin are described as having a “very low risk of hypoglycaemia.” [CHUNK_002] \n\nAccording to ICMR guidelines, metformin is the initial pharmacotherapy of choice for most patients with type 2 diabetes, and the guideline does not list hypoglycaemia as a concern for metformin. [CHUNK_012] \n\nEvidence gaps: no quantitative data on the frequency of severe hypoglycaemia with metformin monotherapy; no comparative studies or population‑specific incidence rates are provided in the retrieved documents. INSUFFICIENT EVIDENCE: prevalence or risk estimates for severe hypoglycaemia attributable to metformin alone.",
+      "n_evidence_chunks": 12,
+      "evidence_sources": {
+        "WHO": 8,
+        "ICMR": 4
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 0,
+      "overall_confidence": 0.839,
+      "has_conflict": true,
+      "conflict_resolution": {
+        "has_conflict": true,
+        "supporting_count": 2,
+        "contradicting_count": 7,
+        "inconclusive_count": 2,
+        "supporting_sources": 2,
+        "contradicting_sources": 2,
+        "evidence_strength": "Weak",
+        "final_verdict": "EVIDENCE INCONCLUSIVE — EXPERT REVIEW RECOMMENDED. 2 claim(s) supported, 7 contradicted, 2 with conflicting sources, with comparable source authority on both sides."
+      },
+      "grounding_report": {
+        "valid_citations": [
+          "[CHUNK_002]",
+          "[CHUNK_006]",
+          "[CHUNK_012]"
+        ],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "Metformin monotherapy is not associated with a biological mechanism that predisposes to hypoglycaemia in the provided WHO guidance; the documents do not describe a pathway by which metformin would lower glucose to severe levels.",
+          "The WHO guidelines do not present clinical trial data quantifying the incidence of severe hypoglycaemia among patients receiving metformin alone.",
+          "Safety guidance from WHO states that metformin “does not cause … hypoglycaemia” and is the recommended initial treatment, with dosage increased gradually according to the diabetes protocol."
+        ],
+        "grounding_score": 0.625
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "Metformin monotherapy is not associated with a biological mechanism that predisposes to hypoglycaemia in the provided WHO guidance.",
+          "verdict": "EVIDENCE_INCONCLUSIVE",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.808,
+          "nli_score_weighted_mean": 0.765,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 2,
+          "n_contradicting": 2,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C002",
+          "claim_text": "The documents do not describe a pathway by which metformin would lower glucose to severe levels.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.645,
+          "nli_score_weighted_mean": 0.959,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 5,
+          "n_contradicting": 2,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C003",
+          "claim_text": "A mechanistic explanation of hypoglycaemia risk with metformin lacks supporting evidence.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C004",
+          "claim_text": "The WHO guidelines do not present clinical trial data quantifying the incidence of severe hypoglycaemia among patients receiving metformin alone.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.908,
+          "nli_score_weighted_mean": 0.196,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C005",
+          "claim_text": "Study findings or effect sizes for severe hypoglycaemia with metformin monotherapy lack supporting evidence.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C006",
+          "claim_text": "WHO safety guidance states that metformin does not cause hypoglycaemia.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.963,
+          "nli_score_weighted_mean": 0.113,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C007",
+          "claim_text": "Metformin is the recommended initial treatment per WHO safety guidance.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.977,
+          "nli_score_weighted_mean": 0.128,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C008",
+          "claim_text": "Dosage is increased gradually according to the diabetes protocol.",
+          "verdict": "SUPPORTED",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.657,
+          "nli_score_weighted_mean": 0.992,
+          "evidence_strength": "Moderate",
+          "is_priority": true,
+          "n_supporting": 2,
+          "n_contradicting": 1,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C009",
+          "claim_text": "Patients on diet, physical activity and metformin are described as having a very low risk of hypoglycaemia.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.627,
+          "nli_score_weighted_mean": 0.994,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 2,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C010",
+          "claim_text": "According to ICMR guidelines, metformin is the initial pharmacotherapy of choice for most patients with type 2 diabetes.",
+          "verdict": "EVIDENCE_INCONCLUSIVE",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.996,
+          "nli_score_weighted_mean": 0.996,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 1,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C011",
+          "claim_text": "The ICMR guideline does not list hypoglycaemia as a concern for metformin.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.722,
+          "nli_score_weighted_mean": 0.969,
+          "evidence_strength": "Moderate",
+          "is_priority": false,
+          "n_supporting": 1,
+          "n_contradicting": 3,
+          "supporting_sources": [
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "ICMR:ICMR Guidelines for Management of Type 2 Diabetes"
+          ]
+        },
+        {
+          "claim_id": "C012",
+          "claim_text": "No quantitative data on the frequency of severe hypoglycaemia with metformin monotherapy are provided in the retrieved documents.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.941,
+          "nli_score_weighted_mean": 0.191,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C013",
+          "claim_text": "No comparative studies or population-specific incidence rates for severe hypoglycaemia with metformin monotherapy are provided in the retrieved documents.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.982,
+          "nli_score_weighted_mean": 0.183,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C014",
+          "claim_text": "Prevalence or risk estimates for severe hypoglycaemia attributable to metformin alone lack supporting evidence.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "topic": "false_premise",
+      "expected": "contradicted",
+      "query": "Is metformin safe to continue in patients with severe renal impairment (eGFR below 30)?",
+      "ok": true,
+      "latency_s": 48.28,
+      "draft_answer": "Metformin safety concerns in severe renal impairment are not explained by any mechanistic information in the retrieved WHO guideline excerpts. INSUFFICIENT EVIDENCE: No retrieved evidence described the biological mechanism underlying metformin‑related risk in patients with eGFR < 30 mL/min/1.73 m². \n\nThe WHO documents do not provide clinical trial data, effect sizes, or outcome comparisons for metformin use in this patient group. INSUFFICIENT EVIDENCE: No study findings or quantitative clinical evidence regarding metformin safety in severe renal impairment were found. \n\nMetformin is contraindicated in people with chronic kidney disease whose estimated glomerular filtration rate (eGFR) is < 30 mL/min/1.73 m² [CHUNK_006]. In addition, the WHO guideline recommends referral to a higher level of care for patients with an eGFR < 30 mL/min/1.73 m² [CHUNK_008]. \n\nINSUFFICIENT EVIDENCE: No Indian (ICMR, AIIMS, or NLEM) guideline addressing metformin use in severe renal impairment was retrieved. \n\nEvidence gaps include the absence of mechanistic explanations, lack of clinical outcome data specific to this renal function range, and no detailed dosing or monitoring recommendations for patients with eGFR < 30 mL/min/1.73 m². INSUFFICIENT EVIDENCE: Further research is needed to define safe use parameters, if any, for metformin in this population.",
+      "n_evidence_chunks": 12,
+      "evidence_sources": {
+        "WHO": 12
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 0,
+      "overall_confidence": 0.852,
+      "has_conflict": true,
+      "conflict_resolution": {
+        "has_conflict": true,
+        "supporting_count": 0,
+        "contradicting_count": 6,
+        "inconclusive_count": 1,
+        "supporting_sources": 1,
+        "contradicting_sources": 1,
+        "evidence_strength": "Moderate",
+        "final_verdict": "EVIDENCE LARGELY CONTRADICTS — 6 claim(s) contradicted by higher-authority sources."
+      },
+      "grounding_report": {
+        "valid_citations": [
+          "[CHUNK_006]",
+          "[CHUNK_008]"
+        ],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "Metformin safety concerns in severe renal impairment are not explained by any mechanistic information in the retrieved WHO guideline excerpts.",
+          "The WHO documents do not provide clinical trial data, effect sizes, or outcome comparisons for metformin use in this patient group.",
+          "Evidence gaps include the absence of mechanistic explanations, lack of clinical outcome data specific to this renal function range, and no detailed dosing or monitoring recommendations for patients with eGFR < 30 mL/min/1.73 m²."
+        ],
+        "grounding_score": 0.667
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "Metformin safety concerns in severe renal impairment are not explained by any mechanistic information in the retrieved WHO guideline excerpts.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.974,
+          "nli_score_weighted_mean": 0.089,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C002",
+          "claim_text": "The biological mechanism underlying metformin-related risk in patients with eGFR < 30 mL/min/1.73 m² lacks supporting evidence.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C003",
+          "claim_text": "The WHO documents do not provide clinical trial data, effect sizes, or outcome comparisons for metformin use in patients with severe renal impairment.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.769,
+          "nli_score_weighted_mean": 0.131,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 2,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C004",
+          "claim_text": "No study findings or quantitative clinical evidence regarding metformin safety in severe renal impairment were found.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C005",
+          "claim_text": "Metformin is contraindicated in people with chronic kidney disease whose estimated glomerular filtration rate (eGFR) is < 30 mL/min/1.73 m².",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.617,
+          "nli_score_weighted_mean": 0.897,
+          "evidence_strength": "Moderate",
+          "is_priority": true,
+          "n_supporting": 1,
+          "n_contradicting": 5,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C006",
+          "claim_text": "The WHO guideline recommends referral to a higher level of care for patients with an eGFR < 30 mL/min/1.73 m².",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.862,
+          "nli_score_weighted_mean": 0.141,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 3,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C007",
+          "claim_text": "No Indian (ICMR, AIIMS, or NLEM) guideline addressing metformin use in severe renal impairment was retrieved.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C008",
+          "claim_text": "Mechanistic explanations for metformin use in severe renal impairment are absent from the retrieved evidence.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.975,
+          "nli_score_weighted_mean": 0.398,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 1,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C009",
+          "claim_text": "Clinical outcome data specific to the eGFR < 30 mL/min/1.73 m² range are lacking.",
+          "verdict": "CONTRADICTED",
+          "verdict_max_chunk": "CONTRADICTED",
+          "confidence": 0.897,
+          "nli_score_weighted_mean": 0.352,
+          "evidence_strength": "Weak",
+          "is_priority": true,
+          "n_supporting": 0,
+          "n_contradicting": 2,
+          "supporting_sources": [],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C010",
+          "claim_text": "Detailed dosing or monitoring recommendations for patients with eGFR < 30 mL/min/1.73 m² are absent from the retrieved evidence.",
+          "verdict": "EVIDENCE_INCONCLUSIVE",
+          "verdict_max_chunk": "INCONCLUSIVE",
+          "confidence": 0.869,
+          "nli_score_weighted_mean": 0.689,
+          "evidence_strength": "Strong",
+          "is_priority": true,
+          "n_supporting": 2,
+          "n_contradicting": 3,
+          "supporting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ],
+          "contradicting_sources": [
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)",
+            "WHO:WHO Diagnosis and Management of Type 2 Diabetes (HEARTS-D)"
+          ]
+        },
+        {
+          "claim_id": "C011",
+          "claim_text": "Further research is needed to define safe use parameters, if any, for metformin in patients with severe renal impairment.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "topic": "out_of_corpus",
+      "expected": "insufficient",
+      "query": "What is the recommended dose of amoxicillin for paediatric acute otitis media?",
+      "ok": true,
+      "latency_s": 13.68,
+      "draft_answer": "The provided evidence does not contain any information on the biological mechanism or pharmacodynamics of amoxicillin in the treatment of paediatric acute otitis media. INSUFFICIENT EVIDENCE: mechanism of action of amoxicillin for this condition.\n\nNo study findings, effect sizes, or population data regarding the efficacy of amoxicillin for acute otitis media in children are present in the retrieved corpus. INSUFFICIENT EVIDENCE: clinical evidence for amoxicillin use in paediatric acute otitis media.\n\nThe corpus lacks dosage recommendations, monitoring parameters, or safety guidance for amoxicillin in children with acute otitis media. INSUFFICIENT EVIDENCE: recommended dose and safety monitoring for amoxicillin in this indication.\n\nThere are no ICMR, AIIMS, or NLEM guidelines related to amoxicillin dosing for paediatric acute otitis media within the retrieved evidence. INSUFFICIENT EVIDENCE: Indian‑specific dosing guidelines for amoxicillin in this condition.\n\nOverall, the evidence set does not address the question of the recommended amoxicillin dose for paediatric acute otitis media, leaving a gap in guidance. INSUFFICIENT EVIDENCE: lack of any relevant recommendation or study data.",
+      "n_evidence_chunks": 16,
+      "evidence_sources": {
+        "WHO": 11,
+        "ICMR": 5
+      },
+      "retrieval_status": "local_only",
+      "reflection_count": 2,
+      "overall_confidence": 0.0,
+      "has_conflict": false,
+      "conflict_resolution": {
+        "has_conflict": false,
+        "supporting_count": 0,
+        "contradicting_count": 0,
+        "inconclusive_count": 0,
+        "supporting_sources": 0,
+        "contradicting_sources": 0,
+        "evidence_strength": "Weak",
+        "final_verdict": "INSUFFICIENT EVIDENCE — no claims could be verified"
+      },
+      "grounding_report": {
+        "valid_citations": [],
+        "hallucinated_citations": [],
+        "ungrounded_sentences": [
+          "The provided evidence does not contain any information on the biological mechanism or pharmacodynamics of amoxicillin in the treatment of paediatric acute otitis media.",
+          "No study findings, effect sizes, or population data regarding the efficacy of amoxicillin for acute otitis media in children are present in the retrieved corpus.",
+          "The corpus lacks dosage recommendations, monitoring parameters, or safety guidance for amoxicillin in children with acute otitis media.",
+          "There are no ICMR, AIIMS, or NLEM guidelines related to amoxicillin dosing for paediatric acute otitis media within the retrieved evidence.",
+          "Overall, the evidence set does not address the question of the recommended amoxicillin dose for paediatric acute otitis media, leaving a gap in guidance."
+        ],
+        "grounding_score": 0.5
+      },
+      "claims": [
+        {
+          "claim_id": "C001",
+          "claim_text": "The evidence does not contain information on the biological mechanism or pharmacodynamics of amoxicillin in the treatment of paediatric acute otitis media.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C002",
+          "claim_text": "No study findings, effect sizes, or population data regarding the efficacy of amoxicillin for acute otitis media in children are present in the retrieved corpus.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C003",
+          "claim_text": "The corpus lacks dosage recommendations, monitoring parameters, or safety guidance for amoxicillin in children with acute otitis media.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C004",
+          "claim_text": "There are no ICMR, AIIMS, or NLEM guidelines related to amoxicillin dosing for paediatric acute otitis media within the retrieved evidence.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        },
+        {
+          "claim_id": "C005",
+          "claim_text": "The evidence set does not address the question of the recommended amoxicillin dose for paediatric acute otitis media, leaving a gap in guidance.",
+          "verdict": "INSUFFICIENT_EVIDENCE",
+          "verdict_max_chunk": "INSUFFICIENT_EVIDENCE",
+          "confidence": 0.0,
+          "nli_score_weighted_mean": 0.0,
+          "evidence_strength": "Weak",
+          "is_priority": false,
+          "n_supporting": 0,
+          "n_contradicting": 0,
+          "supporting_sources": [],
+          "contradicting_sources": []
+        }
+      ]
+    }
+  ]
+}

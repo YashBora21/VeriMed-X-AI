@@ -45,6 +45,11 @@ export function ClaimCard({ claim, index, defaultOpen = false }: Props) {
             <span className="text-xs text-slate-500">
               {STRENGTH_ICON[claim.evidence_strength] ?? "⚪"} {claim.evidence_strength} evidence
             </span>
+            {claim.is_priority && (
+              <span className="text-[10px] font-bold uppercase tracking-wide text-red-700 bg-red-50 border border-red-200 rounded px-1.5 py-0.5">
+                Safety-critical
+              </span>
+            )}
           </div>
           <button
             onClick={() => setOpen((v) => !v)}
@@ -70,6 +75,28 @@ export function ClaimCard({ claim, index, defaultOpen = false }: Props) {
             <span className="font-semibold text-slate-800">Reasoning: </span>
             {claim.reasoning}
           </p>
+
+          {typeof claim.nli_score === "number" && (
+            <p className="text-xs text-slate-500">
+              <span className="font-semibold text-slate-700">NLI entailment (best chunk): </span>
+              {(claim.nli_score * 100).toFixed(1)}%
+            </p>
+          )}
+
+          {[...claim.supporting_evidence.map((s) => ({ s, role: "supporting" as const })),
+            ...claim.contradicting_evidence.map((s) => ({ s, role: "contradicting" as const }))]
+            .filter(({ s }) => s.excerpt)
+            .slice(0, 3)
+            .map(({ s, role }, i) => (
+              <blockquote
+                key={i}
+                className="text-xs text-slate-600 border-l-2 pl-3 italic"
+                style={{ borderColor: role === "supporting" ? "#16a34a" : "#dc2626" }}
+              >
+                “{s.excerpt}{(s.excerpt?.length ?? 0) >= 300 ? "…" : ""}”
+                <span className="not-italic text-slate-400"> — {s.source_name}{s.year ? ` (${s.year})` : ""}</span>
+              </blockquote>
+            ))}
 
           {claim.supporting_evidence.length > 0 && (
             <div>

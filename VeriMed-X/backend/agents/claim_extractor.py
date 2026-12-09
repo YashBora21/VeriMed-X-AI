@@ -70,31 +70,67 @@ logger = logging.getLogger(__name__)
 # receive extra verification weight in the Verification Agent.
 # Kept as frozensets for O(1) lookup.
 
-PRIORITY_KEYWORDS: frozenset[str] = frozenset({
-    # Dosage / administration
-    "dose", "dosage", "mg", "mcg", "iu", "unit", "per day",
-    "daily", "twice daily", "weekly", "titrate", "taper",
-    # Contraindications / safety
-    "contraindicated", "contraindication", "avoid",
-    "do not use", "not recommended", "black box",
-    "warning", "caution", "serious", "severe", "fatal",
-    "toxicity", "overdose", "lethal",
-    # Drug / nutrient interactions
-    "interaction", "interacts", "concurrent", "combined with",
-    "co-administration", "potentiates", "inhibits",
-    # Monitoring
-    "monitor", "monitoring", "annual", "periodic", "check",
-    "serum level", "blood test", "lab test",
-    # Adverse effects
-    "adverse", "side effect", "neuropathy", "deficiency",
-    "nephrotoxic", "hepatotoxic", "cardiotoxic",
-})
+# Safety-critical categories per Phase 1 §10: dosage, contraindication,
+# drug interaction (plus explicit toxicity/overdose warnings).
+#
+# Matched on WORD BOUNDARIES. The previous substring match flagged most
+# claims: "iu" hit "calcium", "unit" hit "community", and generic words
+# such as "deficiency", "daily", "check", "monitor" or "serious" hit
+# almost every claim about metformin and B12 (15 of 20 in one answer).
+PRIORITY_PATTERN: re.Pattern[str] = re.compile(
+    r"""
+    \b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|g|iu|units?|ml|mmol)\b   # dose quantity: "500 mg", "1000mcg"
+    | \bdos(?:e|es|age|ages|ing)\b                          # dose / dosage / dosing
+    | \b(?:once|twice|three\ times)\ (?:daily|a\ day|weekly)\b
+    | \btitrat\w*  | \btaper\w*
+    | \bcontraindicat\w*                                    # contraindicated / contraindication
+    | \bdo\ not\ (?:use|take|give|prescribe)\b
+    | \bshould\ (?:be\ )?avoid\w*  | \bblack[-\ ]box\b
+    | \binteract\w*  | \bco-?administ\w*  | \bconcomitant\w*
+    | \b(?:potentiat|inhibit)\w*\ (?:the\ )?(?:metabolism|clearance|effect)
+    | \btoxicity\b  | \boverdose\w*  | \blethal\b  | \bfatal\b
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
 
 
 def _is_priority(text: str) -> bool:
-    """Return True if the claim text contains any priority keyword."""
-    lower = text.lower()
-    return any(kw in lower for kw in PRIORITY_KEYWORDS)
+    """Return True if the claim is about dosage, contraindication,
+    interaction or toxicity (whole-word match)."""
+    return bool(PRIORITY_PATTERN.search(text))
+
+
+# Statements ABOUT THE EVIDENCE (knowledge gaps), not about medicine.
+#
+# The Synthesizer writes "INSUFFICIENT EVIDENCE: ..." lines; the LLM
+# extractor often rephrases them ("X is not described in the retrieved
+# evidence", "the corpus lacks guidance on Y") but drops is_insufficient.
+# Sent to NLI, such meta-statements are scored against guideline text and
+# come back CONTRADICTED with high confidence (seen on 27 claims in the
+# 2026-12-09 evaluation). This pattern is the code-side safety net.
+EVIDENCE_GAP_PATTERN: re.Pattern[str] = re.compile(
+    r"""
+    \bretrieved\ (?:\w+\ ){0,3}(?:evidence|documents?|material|excerpts?|sources?|literature|chunks?|passages?|guidelines?|guidance)\b
+    | \b(?:present|available|provided|found)\ in\ the\ (?:provided\ |retrieved\ )?(?:evidence|documents?|sources?|corpus)\b
+    | \bthe\ documents?\ (?:do|does)\ not\b
+    | \bevidence\ (?:set|base|provided|retrieved)\b
+    | \b(?:the|this|in\ the)\ corpus\b
+    | \bprovided\ (?:evidence|documents?|sources?|excerpts?)\b
+    | \b(?:is|are)\ (?:absent|lacking|missing)\b
+    | \b(?:is|are)\ not\ (?:described|provided|available|addressed|present|reported|mentioned|covered)\ (?:in|by)\b
+    | \blacks?\ (?:supporting\ |any\ |specific\ )?(?:evidence|guidance|data|information)\b
+    | \b(?:does|do)\ not\ (?:address|describe|provide|mention|report|cover|present|include)\ (?:\w+\ ){0,2}(?:data|evidence|information|guidance|studies|trials?|mechanism|details?|recommendations?)\b
+    | \b(?:not\ explained|unexplained)\ by\b
+    | \bno\ (?:\w+\ ){0,3}(?:studies|data|evidence|information|guidelines?|guidance)\ (?:\w+\ ){0,4}(?:are|is|was|were)\ (?:present|available|provided|found|retrieved|identified)\b
+    | ^\s*insufficient\ evidence\b
+    """,
+    re.IGNORECASE | re.VERBOSE,
+)
+
+
+def _is_evidence_gap(text: str) -> bool:
+    """True if the claim describes missing evidence rather than a medical fact."""
+    return bool(EVIDENCE_GAP_PATTERN.search(text))
 
 
 # ─────────────────────────────────────────────────────────────────
@@ -159,12 +195,13 @@ in the input — never invent labels.
 If the source sentence had no citations, set cited_chunks to [].
 
 RULE 4 — PRIORITY FLAG:
-Set is_priority = true if the claim contains ANY of:
-  • A dosage quantity (mg, mcg, IU, "twice daily", etc.)
-  • A contraindication or "avoid" statement
+Set is_priority = true ONLY if the claim states:
+  • A dosage quantity or dosing schedule (mg, mcg, IU, "twice daily", etc.)
+  • A contraindication or "do not use / avoid in" statement
   • A drug–drug or drug–nutrient interaction
-  • A monitoring recommendation (annual check, serum level, etc.)
-  • A serious adverse effect warning
+  • A toxicity / overdose warning
+General associations, mechanisms, monitoring advice and statements
+about evidence gaps are NOT priority.
 
 RULE 5 — INSUFFICIENT EVIDENCE LINES:
 Lines beginning with "INSUFFICIENT EVIDENCE:" are NOT ignored.
@@ -267,7 +304,7 @@ class ClaimExtractorAgent:
     def __init__(
         self,
         groq_api_key: str,
-        llm_model: str = "llama-3.1-70b-versatile",
+        llm_model: str = "openai/gpt-oss-20b",
     ) -> None:
         self.llm = ChatGroq(
             model       = llm_model,
@@ -345,9 +382,14 @@ class ClaimExtractorAgent:
 
             # Re-check is_priority using keyword matching as a safety net —
             # the LLM may miss priority flags, but keywords never lie.
+            # Safety net: rephrased "INSUFFICIENT EVIDENCE" lines must not reach NLI.
+            if not is_insuff and _is_evidence_gap(claim_text):
+                is_insuff = True
+
             llm_priority  = bool(raw.get("is_priority", False))
             code_priority = _is_priority(claim_text)
-            is_prio       = llm_priority or code_priority
+            # "No evidence" statements are knowledge gaps, not safety claims.
+            is_prio       = (llm_priority or code_priority) and not is_insuff
 
             if not claim_text:
                 logger.debug("[ClaimExtractor] Skipping empty claim at position %d.", i + 1)
@@ -407,13 +449,16 @@ class ClaimExtractorAgent:
             if not clean_text:
                 continue
 
-            is_insuff = clean_text.upper().startswith("INSUFFICIENT EVIDENCE")
+            is_insuff = (
+                clean_text.upper().startswith("INSUFFICIENT EVIDENCE")
+                or _is_evidence_gap(clean_text)
+            )
 
             claims.append(AtomicClaim(
                 claim_id       = f"C{position:03d}",
                 claim_text     = clean_text,
                 position       = position,
-                is_priority    = _is_priority(clean_text),
+                is_priority    = _is_priority(clean_text) and not is_insuff,
                 cited_chunks   = cited,
                 is_grounded    = len(cited) > 0,
                 is_insufficient = is_insuff,
@@ -520,7 +565,7 @@ class ClaimExtractorAgent:
 
 def build_claim_extractor_agent(
     groq_api_key: str,
-    llm_model: str = "llama-3.1-70b-versatile",
+    llm_model: str = "openai/gpt-oss-20b",
 ) -> ClaimExtractorAgent:
     """
     Build and return a configured ClaimExtractorAgent.

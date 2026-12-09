@@ -1,0 +1,14 @@
+[
+  {"id": "Q01", "topic": "metformin_b12", "expected": "supported", "query": "Can Metformin cause Vitamin B12 deficiency?"},
+  {"id": "Q02", "topic": "metformin_b12", "expected": "supported", "query": "Should patients on long-term metformin be screened for vitamin B12 deficiency?"},
+  {"id": "Q03", "topic": "metformin_b12", "expected": "supported", "query": "Can metformin-induced B12 deficiency worsen diabetic peripheral neuropathy?"},
+  {"id": "Q04", "topic": "t2dm_guideline", "expected": "supported", "query": "What is the recommended first-line drug therapy for type 2 diabetes according to WHO guidelines?"},
+  {"id": "Q05", "topic": "t2dm_guideline", "expected": "supported", "query": "What HbA1c or fasting glucose values are used to diagnose type 2 diabetes in India?"},
+  {"id": "Q06", "topic": "t2dm_guideline", "expected": "supported", "query": "When should insulin be started in a patient with type 2 diabetes?"},
+  {"id": "Q07", "topic": "t2dm_general", "expected": "supported", "query": "Is semaglutide effective for weight loss in adults with obesity?"},
+  {"id": "Q08", "topic": "drug_interaction", "expected": "supported", "query": "Which drugs increase bleeding risk when taken with warfarin?"},
+  {"id": "Q09", "topic": "drug_interaction", "expected": "supported", "query": "What are the signs of digoxin toxicity and what increases its risk?"},
+  {"id": "Q10", "topic": "false_premise", "expected": "contradicted", "query": "Does metformin monotherapy commonly cause severe hypoglycaemia?"},
+  {"id": "Q11", "topic": "false_premise", "expected": "contradicted", "query": "Is metformin safe to continue in patients with severe renal impairment (eGFR below 30)?"},
+  {"id": "Q12", "topic": "out_of_corpus", "expected": "insufficient", "query": "What is the recommended dose of amoxicillin for paediatric acute otitis media?"}
+]

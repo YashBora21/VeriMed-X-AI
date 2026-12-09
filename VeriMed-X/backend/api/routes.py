@@ -11,12 +11,13 @@ Endpoints:
 
 Key design decisions:
 
-  Async + thread pool for the pipeline:
-    LangGraph's .invoke() is synchronous. Calling it directly inside
-    an async FastAPI handler blocks the entire event loop — no other
-    requests can be served while the pipeline runs (~8-12 s).
-    Solution: run_in_executor() moves the blocking call to a thread
-    pool, yielding the event loop back to FastAPI during inference.
+  Async pipeline:
+    The Verification node is async (it awaits the claim-ledger cache),
+    so the graph is driven with `await pipeline.ainvoke(state)`. Sync
+    nodes (research, synthesizer, claim extractor) are run by LangGraph
+    in its executor, and NLI inference is offloaded with
+    asyncio.to_thread, so the event loop stays free during a query.
+    (Sync .invoke() raises TypeError on a graph with an async node.)
 
   DB persistence as a best-effort fire-and-forget:
     If store_session() fails (DB down, constraint violation) the
@@ -36,7 +37,6 @@ import asyncio
 import logging
 import time
 import uuid
-from concurrent.futures import ThreadPoolExecutor
 from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Query, status
@@ -67,12 +67,6 @@ from backend.api.dependencies import ledger
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
-
-# Thread pool for running the synchronous LangGraph pipeline.
-# max_workers=4: allows up to 4 concurrent pipeline runs.
-# Each run holds ~500 MB RAM (DeBERTa is shared across threads —
-# torch model parameters are read-only and thread-safe).
-_pipeline_executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="verimedx-pipeline")
 
 # Upper bounds for the paginated history endpoints. Keeps a single
 # client from pulling the entire ledger in one request and exhausting
@@ -112,6 +106,8 @@ def _build_query_response(
             claim_text             = c["claim_text"],
             verdict                = c["verdict"],
             confidence             = c["confidence"],
+            nli_score              = c.get("nli_score", 0.0),
+            is_priority            = c.get("is_priority", False),
             evidence_strength      = c["evidence_strength"],
             reasoning              = c["reasoning"],
             supporting_evidence    = _build_evidence(c.get("supporting_evidence", [])),
@@ -171,17 +167,14 @@ async def run_query(request: QueryRequest) -> QueryResponse:
     logger.info("[routes] Query received | session=%s | query='%s'",
                 session_id, request.query[:80])
 
-    # ── Run pipeline in thread pool ──────────────────────────────
+    # ── Run pipeline (async) ─────────────────────────────────────
     try:
         pipeline = get_verimedx_app()   # cached singleton — instant
         state    = make_initial_state(request.query, session_id)
 
-        loop   = asyncio.get_event_loop()
-        result = await loop.run_in_executor(
-            _pipeline_executor,
-            pipeline.invoke,
-            state,
-        )
+        # The verification node is async, so the graph must be driven
+        # with ainvoke(). Sync nodes are run in LangGraph's own executor.
+        result = await pipeline.ainvoke(state)
     except Exception as exc:
         logger.exception("[routes] Pipeline error for session=%s", session_id)
         raise HTTPException(

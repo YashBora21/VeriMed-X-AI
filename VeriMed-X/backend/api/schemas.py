@@ -62,9 +62,9 @@ class EvidenceSourceResponse(BaseModel):
     Simplified source metadata attached to each supporting or
     contradicting evidence entry.
 
-    Raw chunk text is intentionally excluded — the frontend links
-    to the original source via url or pmid rather than reproducing
-    corpus content in the response payload.
+    Full chunk text is not sent. `excerpt` carries a short span of the
+    matched passage (Explainability NFR: every verdict shows the
+    evidence it was judged against).
     """
     source_name:     str
     source_type:     str
@@ -73,6 +73,7 @@ class EvidenceSourceResponse(BaseModel):
     url:             Optional[str] = None
     title:           Optional[str] = None
     year:            Optional[int] = None
+    excerpt:         Optional[str] = None   # first ~300 chars of the matched chunk
 
 
 class ClaimVerdictResponse(BaseModel):
@@ -84,10 +85,13 @@ class ClaimVerdictResponse(BaseModel):
         "SUPPORTED",
         "NOT_SUPPORTED",
         "CONTRADICTED",
+        "EVIDENCE_INCONCLUSIVE",
         "INSUFFICIENT_EVIDENCE",
     ]
 
     confidence:             float = Field(..., ge=0.0, le=1.0)
+    nli_score:              float = Field(0.0, ge=0.0, le=1.0)   # best-chunk DeBERTa entailment
+    is_priority:            bool  = False                         # dosage / contraindication / interaction
     evidence_strength:      Literal["Weak", "Moderate", "Strong"]
     reasoning:              str
     supporting_evidence:    List[EvidenceSourceResponse] = []
@@ -99,10 +103,13 @@ class ConflictResolutionResponse(BaseModel):
     Summary of evidence conflicts across all claims in a response.
     Present only when has_conflict is True.
     """
-    has_conflict:        bool
-    supporting_count:    int
-    contradicting_count: int
-    evidence_strength:   str
+    has_conflict:          bool
+    supporting_count:      int        # claims SUPPORTED
+    contradicting_count:   int        # claims CONTRADICTED
+    inconclusive_count:    int = 0    # claims EVIDENCE_INCONCLUSIVE
+    supporting_sources:    int = 0    # distinct supporting studies/guidelines (FR8a)
+    contradicting_sources: int = 0    # distinct contradicting studies/guidelines (FR8a)
+    evidence_strength:     str
     final_verdict:       str
 
 

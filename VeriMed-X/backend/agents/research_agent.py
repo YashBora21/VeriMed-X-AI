@@ -11,9 +11,9 @@ Responsibility:
 Pipeline inside this agent:
   1. Query expansion  — LLM generates 4–6 targeted sub-queries
   2. Hybrid retrieval — FAISS (dense) + BM25 (sparse) via RRF fusion
-  3. Deduplication    — remove identical chunks by content hash
+  3. Fusion + dedup   — reciprocal-rank fusion across sub-queries
   4. Authority scoring — attach tier-based confidence weight per chunk
-  5. Ranking          — sort by authority_score, return top-k
+  5. Ranking          — fused relevance × (0.5 + 0.5·authority), top-k
 
 Design decisions documented inline. Read the comments — they are
 written for your viva and your research paper Methods section.
@@ -24,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import os
 import pickle
 import uuid
 from pathlib import Path
@@ -95,6 +96,10 @@ AUTHORITY_SCORES: dict[tuple[str, str], float] = {
     # ── Fallback ────────────────────────────────────────────────────
     ("other", "other"):                  0.50,
 }
+
+
+# Reciprocal-rank-fusion constant (standard value from Cormack et al., 2009).
+RRF_K = 60
 
 
 def get_authority_score(source: str, pub_type: str) -> float:
@@ -513,7 +518,7 @@ class ResearchAgent:
         self,
         retriever: EnsembleRetriever,
         groq_api_key: str,
-        llm_model: str = "llama-3.1-70b-versatile",
+        llm_model: str = "openai/gpt-oss-20b",
         top_k: int = 12,
         reflection_top_k: int = 16,   # broader retrieval on reflection passes
         enable_live_fetch: Optional[bool] = None,
@@ -618,15 +623,36 @@ class ResearchAgent:
             return [{"text": query, "focus": "general", "preferred_source": "pubmed"}]
 
     def _retrieve_all(self, sub_queries: List[dict]) -> List[Document]:
-        """Run hybrid retrieval for every sub-query and combine results."""
-        all_docs: List[Document] = []
+        """
+        Run hybrid retrieval for every sub-query and FUSE the rankings.
+
+        Each sub-query's EnsembleRetriever result is already relevance-
+        ordered (dense + BM25 RRF). Across sub-queries we apply reciprocal
+        rank fusion again: a chunk scores sum(1 / (RRF_K + rank)) over the
+        sub-queries that returned it, so chunks relevant to several facets
+        of the question rise to the top.
+
+        Returns deduplicated Documents in fused-relevance order. Each is a
+        COPY with metadata["_fused_score"] set (the originals belong to
+        the FAISS docstore and must not be mutated).
+        """
+        fused: dict[str, list] = {}   # md5 → [doc, score]
         for sq in sub_queries:
             try:
                 docs = self.retriever.invoke(sq["text"])
-                all_docs.extend(docs)
             except Exception as exc:
                 logger.warning("Retrieval failed for sub-query '%s': %s", sq["text"], exc)
-        return all_docs
+                continue
+            for rank, doc in enumerate(docs):
+                key = hashlib.md5(doc.page_content.encode("utf-8")).hexdigest()
+                entry = fused.setdefault(key, [doc, 0.0])
+                entry[1] += 1.0 / (RRF_K + rank + 1)
+
+        ranked = sorted(fused.values(), key=lambda e: e[1], reverse=True)
+        return [
+            Document(page_content=d.page_content, metadata={**d.metadata, "_fused_score": sc})
+            for d, sc in ranked
+        ]
 
     def _deduplicate(self, docs: List[Document]) -> List[Document]:
         """
@@ -651,7 +677,7 @@ class ResearchAgent:
     ) -> List[EvidenceChunk]:
         """
         Convert Documents → EvidenceChunks, compute authority scores,
-        sort by authority_score descending, and return top-k.
+        rank by fused relevance × authority boost, and return top-k.
 
         The authority_score on each EvidenceChunk is the primary signal
         the Verification Agent uses to weight NLI verdicts. Getting this
@@ -679,13 +705,26 @@ class ResearchAgent:
             )
             chunks.append(chunk)
 
-        # Primary sort: authority_score DESC
-        # Secondary sort: length DESC (longer passages carry more context)
-        chunks.sort(
-            key=lambda c: (c["authority_score"], len(c["text"])),
-            reverse=True,
-        )
-        return chunks[:effective_top_k]
+        # Rank by RELEVANCE first, with authority as a mild boost.
+        #
+        # The previous sort was authority DESC, then length DESC. That
+        # discarded the retriever's relevance order entirely: every WHO /
+        # ICMR guideline chunk (authority 0.90–0.98) outranked every
+        # PubMed chunk (0.80), so a warfarin or digoxin question was
+        # answered from diabetes guidelines and the matching papers never
+        # reached the verifier. Authority still matters, but it is applied
+        # to verdict weighting in the Verification Agent, not used here to
+        # override relevance.
+        #   score = fused_relevance × (0.5 + 0.5 × authority)
+        def _rank_score(c: EvidenceChunk, rel: float) -> float:
+            return rel * (0.5 + 0.5 * c["authority_score"])
+
+        scored = [
+            (_rank_score(c, d.metadata.get("_fused_score", 0.0)), c)
+            for c, d in zip(chunks, docs)
+        ]
+        scored.sort(key=lambda t: (t[0], t[1]["authority_score"]), reverse=True)
+        return [c for _, c in scored[:effective_top_k]]
 
     # ── LangGraph node ───────────────────────────────────────────
 
@@ -766,7 +805,7 @@ class ResearchAgent:
                                 source_name="PubMed",
                                 source_type="paper",
                                 publication_type=p["publication_type"],
-                                authority_score=AUTHORITY_SCORES.get(p["publication_type"], 0.65),
+                                authority_score=get_authority_score("pubmed", p["publication_type"]),
                                 pmid=p["pmid"],
                                 url=p["url"],
                                 title=p["title"],
@@ -854,8 +893,8 @@ def build_research_agent(
 # Prerequisites:
 #   data/raw/pubmed_diabetes.json   (PubMed records as JSON array)
 #   data/raw/pubmed_biguanide.json
-#   data/raw/icmr_diabetes_2023.pdf
-#   data/raw/who_diabetes_2023.pdf
+#   data/raw/icmr_diabetes_management_2018.pdf
+#   data/raw/who_diabetes_2020.pdf
 #
 
 if __name__ == "__main__":
@@ -883,20 +922,20 @@ if __name__ == "__main__":
     # ── Guidelines ──────────────────────────────────────────────
     guideline_sources = [
         {
-            "filepath":    "data/raw/icmr_diabetes_management_2023.pdf",
+            "filepath":    "data/raw/icmr_diabetes_management_2018.pdf",
             "source":      "icmr",
             "source_name": "ICMR",
             "pub_type":    "guideline",
             "url":         "https://www.icmr.gov.in/",
-            "year":        2023,
+            "year":        2018,
         },
         {
-            "filepath":    "data/raw/who_diabetes_2023.pdf",
+            "filepath":    "data/raw/who_diabetes_2020.pdf",
             "source":      "who",
             "source_name": "WHO",
             "pub_type":    "guideline",
             "url":         "https://www.who.int/",
-            "year":        2023,
+            "year":        2020,
         },
     ]
     for g in guideline_sources:

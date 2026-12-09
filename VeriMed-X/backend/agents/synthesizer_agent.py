@@ -252,7 +252,7 @@ class SynthesizerAgent:
     def __init__(
         self,
         groq_api_key: str,
-        llm_model: str = "llama-3.1-70b-versatile",
+        llm_model: str = "openai/gpt-oss-20b",
         temperature: float = 0.1,
         max_tokens: int = 2048,
         max_chars_per_chunk: int = 1200,
@@ -449,7 +449,7 @@ class SynthesizerAgent:
 
 def build_synthesizer_agent(
     groq_api_key: str,
-    llm_model: str = "llama-3.1-70b-versatile",
+    llm_model: str = "openai/gpt-oss-20b",
     max_chars_per_chunk: int = 1200,
 ) -> SynthesizerAgent:
     """

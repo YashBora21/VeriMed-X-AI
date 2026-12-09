@@ -5,6 +5,7 @@ export type Verdict =
   | "SUPPORTED"
   | "NOT_SUPPORTED"
   | "CONTRADICTED"
+  | "EVIDENCE_INCONCLUSIVE"
   | "INSUFFICIENT_EVIDENCE";
 
 export type EvidenceStrength = "Strong" | "Moderate" | "Weak";
@@ -17,6 +18,7 @@ export interface EvidenceSource {
   url?: string | null;
   title?: string | null;
   year?: number | null;
+  excerpt?: string | null; // short span of the matched passage
 }
 
 export interface ClaimVerdictResponse {
@@ -24,6 +26,8 @@ export interface ClaimVerdictResponse {
   claim_text: string;
   verdict: Verdict;
   confidence: number;
+  nli_score?: number;      // best-chunk DeBERTa entailment
+  is_priority?: boolean;   // dosage / contraindication / interaction
   evidence_strength: EvidenceStrength;
   reasoning: string;
   supporting_evidence: EvidenceSource[];
@@ -32,8 +36,11 @@ export interface ClaimVerdictResponse {
 
 export interface ConflictResolution {
   has_conflict: boolean;
-  supporting_count: number;
-  contradicting_count: number;
+  supporting_count: number;        // claims supported
+  contradicting_count: number;     // claims contradicted
+  inconclusive_count?: number;     // claims whose sources disagree
+  supporting_sources?: number;     // distinct supporting studies (FR8a)
+  contradicting_sources?: number;  // distinct contradicting studies (FR8a)
   evidence_strength: string;
   final_verdict: string;
 }

@@ -28,7 +28,7 @@ class VeriMedXConfig:
       Research + Synthesizer need strong multi-step reasoning (70b).
       Claim Extractor is structured extraction — a smaller/faster
       model works equally well. Swap claim_extractor_model to
-      "gemma2-9b-it" or a Gemini Flash variant after benchmarking.
+      "openai/gpt-oss-20b" or a Gemini Flash variant after benchmarking.
     """
 
     # ── Required ─────────────────────────────────────────────────
@@ -39,9 +39,9 @@ class VeriMedXConfig:
     device:    str = "cpu"             # "cpu" or "cuda" for DeBERTa NLI
 
     # ── Per-Agent LLM Models ─────────────────────────────────────
-    research_model:        str = "llama-3.1-70b-versatile"
-    synthesizer_model:     str = "llama-3.1-70b-versatile"
-    claim_extractor_model: str = "llama-3.1-70b-versatile"
+    research_model:        str = "openai/gpt-oss-20b"
+    synthesizer_model:     str = "openai/gpt-oss-120b"
+    claim_extractor_model: str = "openai/gpt-oss-20b"
 
     # ── Retrieval ────────────────────────────────────────────────
     top_k_retrieval: int = 12
