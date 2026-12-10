@@ -33,29 +33,29 @@ export function ClaimExplorerPage() {
   const { data, isFetching, isError, error } = useClaimSearch(query, verdict || undefined);
 
   return (
-    <div className="space-y-4">
-      <div className="card p-4 flex flex-col md:flex-row gap-3">
+    <div className="space-y-8">
+      <div className="border-2 border-[#3F3F46] bg-[#09090B] p-6 md:p-8 flex flex-col md:flex-row gap-4 items-stretch md:items-center">
         <div className="flex-1 relative">
-          <SearchIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <SearchIcon size={18} className="absolute left-0 top-1/2 -translate-y-1/2 text-[#A1A1AA]" />
           <input
             type="text"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Search claims (e.g. 'metformin', 'aspirin dengue')…"
-            className="input pl-9"
+            className="input pl-8 text-xl md:text-2xl font-bold"
           />
           {draft && (
             <button
               onClick={() => setDraft("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+              className="absolute right-0 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center text-[#A1A1AA] hover:text-[#DFE104]"
               aria-label="Clear"
             >
-              <X size={14} />
+              <X size={16} />
             </button>
           )}
         </div>
         <select
-          className="input md:w-56"
+          className="input-box md:w-64 h-14"
           value={verdict}
           onChange={(e) => setVerdict(e.target.value as "" | Verdict)}
         >
@@ -64,24 +64,24 @@ export function ClaimExplorerPage() {
       </div>
 
       {/* Results meta */}
-      <div className="text-sm text-slate-500">
+      <div className="text-sm font-bold uppercase tracking-widest text-[#A1A1AA]">
         {isFetching ? (
           <>Searching…</>
         ) : isError ? (
-          <span className="text-red-600">Search failed: {(error as Error)?.message}</span>
+          <span className="text-[#ef4444]">Search failed: {(error as Error)?.message}</span>
         ) : query.length === 0 ? (
           <>Type a query to search the claim ledger (text + semantic).</>
         ) : data ? (
           <>
-            <span className="font-semibold text-slate-700">{data.total}</span> claim{data.total === 1 ? "" : "s"} found
-            {data.query && <> for <span className="font-semibold text-slate-700">"{data.query}"</span></>}
-            {verdict && <> · verdict: <span className="font-semibold text-slate-700">{verdict}</span></>}
+            <span className="text-[#DFE104]">{data.total}</span> claim{data.total === 1 ? "" : "s"} found
+            {data.query && <> for <span className="text-[#FAFAFA]">"{data.query}"</span></>}
+            {verdict && <> · verdict: <span className="text-[#FAFAFA]">{verdict}</span></>}
           </>
         ) : null}
       </div>
 
       {/* Results list */}
-      <div className="space-y-2">
+      <div className="space-y-3">
         {data?.claims.map((c) => <ClaimRow key={c.claim_id} item={c} />)}
       </div>
     </div>
@@ -92,46 +92,50 @@ function ClaimRow({ item }: { item: ClaimSearchItem }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="card overflow-hidden">
+    <div className="border-2 border-[#3F3F46] bg-[#09090B] transition-colors duration-300 hover:border-[#DFE104]">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-full px-4 py-3 text-left flex items-start gap-3 hover:bg-slate-50"
+        className="w-full p-6 md:p-8 text-left flex items-start gap-4 group transition-colors duration-300 hover:bg-[#DFE104]"
       >
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-bold text-slate-400">{item.claim_id}</span>
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA] group-hover:text-black">
+              {item.claim_id}
+            </span>
             <VerdictBadge verdict={item.verdict} size="sm" />
-            <span className="text-xs text-slate-400">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#A1A1AA] group-hover:text-black">
               Confidence: {pct(item.confidence)}
-              {item.is_priority && <span className="ml-1.5 text-rose-600 font-semibold">· priority</span>}
+              {item.is_priority && <span className="ml-1.5 text-[#DFE104] group-hover:text-black">· priority</span>}
             </span>
             {item.similarity != null && (
-              <span className="text-[10px] text-slate-400">sim {item.similarity.toFixed(2)}</span>
+              <span className="text-xs font-bold uppercase text-[#A1A1AA] group-hover:text-black">sim {item.similarity.toFixed(2)}</span>
             )}
           </div>
-          <p className="mt-1.5 text-sm text-slate-700">{item.claim_text}</p>
-          <p className="mt-1 text-[11px] text-slate-400">
+          <p className="mt-3 text-lg md:text-xl font-bold text-[#FAFAFA] group-hover:text-black group-hover:translate-x-2 transition-all duration-300">
+            {item.claim_text}
+          </p>
+          <p className="mt-2 text-xs font-bold uppercase tracking-wider text-[#A1A1AA] group-hover:text-black/75">
             From session: {item.session_id.slice(0, 8)}… — "{item.query.length > 80 ? item.query.slice(0, 80) + "…" : item.query}"
           </p>
-          <div className="mt-2 max-w-xs">
+          <div className="mt-3 max-w-xs">
             <ConfidenceBar score={item.confidence} showLabel={false} />
           </div>
         </div>
-        <div className="text-slate-400 shrink-0 mt-1">
-          {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+        <div className="text-[#A1A1AA] group-hover:text-black shrink-0 mt-1">
+          {open ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
         </div>
       </button>
 
       {open && (
-        <div className="border-t border-slate-100 bg-slate-50 px-4 py-3 space-y-2">
-          <p className="text-sm text-slate-600">
-            <span className="font-semibold text-slate-800">Reasoning: </span>
+        <div className="border-t-2 border-[#3F3F46] bg-[#27272A]/40 p-6 md:p-8 space-y-4">
+          <p className="text-base text-[#A1A1AA] leading-tight">
+            <span className="font-bold uppercase text-xs tracking-widest text-[#DFE104] mr-2">Reasoning:</span>
             {item.reasoning}
           </p>
           {item.supporting_evidence.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-slate-500 mb-1">Supporting sources</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA] mb-2">Supporting sources</p>
               <div className="flex flex-wrap">
                 {item.supporting_evidence.map((s, i) => <SourceChip key={i} source={s} role="supporting" />)}
               </div>
@@ -139,7 +143,7 @@ function ClaimRow({ item }: { item: ClaimSearchItem }) {
           )}
           {item.contradicting_evidence.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-slate-500 mb-1">Contradicting sources</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA] mb-2">Contradicting sources</p>
               <div className="flex flex-wrap">
                 {item.contradicting_evidence.map((s, i) => <SourceChip key={i} source={s} role="contradicting" />)}
               </div>

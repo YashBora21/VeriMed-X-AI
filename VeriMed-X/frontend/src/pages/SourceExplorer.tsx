@@ -45,48 +45,64 @@ export function SourceExplorerPage() {
   }, [data]);
 
   return (
-    <div className="space-y-6">
-      <div className="card p-5">
-        <h3 className="text-sm font-semibold text-slate-800 mb-3">Knowledge sources in VeriMed-X corpus</h3>
-        <p className="text-sm text-slate-600 max-w-3xl">
+    <div className="space-y-12">
+      <div className="border-2 border-[#3F3F46] bg-[#09090B] p-8 md:p-12">
+        <h3 className="text-2xl md:text-3xl font-bold uppercase tracking-tighter text-[#FAFAFA] mb-3">
+          Knowledge sources in VeriMed-X corpus
+        </h3>
+        <p className="text-lg md:text-xl text-[#A1A1AA] max-w-3xl leading-tight">
           VeriMed-X retrieves evidence from four authority tiers. Higher tiers
           carry more weight in the conflict resolver; the brief specifies the
           bands below.
         </p>
       </div>
 
-      {isError && <div className="card p-4 text-sm text-red-700">Failed: {(error as Error).message}</div>}
-      {isLoading && <div className="card p-6 text-sm text-slate-500">Loading metrics…</div>}
+      {isError && <div className="border-2 border-[#ef4444] p-6 text-sm text-[#ef4444]">Failed: {(error as Error).message}</div>}
+      {isLoading && <div className="border-2 border-[#3F3F46] p-8 text-sm font-bold uppercase tracking-widest text-[#A1A1AA]">Loading metrics…</div>}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {(Object.keys(AUTHORITY_TIERS) as AuthorityTierKey[]).map((k) => {
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#3F3F46] border-2 border-[#3F3F46]">
+        {(Object.keys(AUTHORITY_TIERS) as AuthorityTierKey[]).map((k, idx) => {
           const tier = AUTHORITY_TIERS[k];
           const desc = TIER_DESCRIPTIONS[k];
           const live = tierCounts[k];
           return (
-            <div key={k} className="card p-5">
-              <div className="flex items-start gap-3">
+            <div
+              key={k}
+              className="bg-[#09090B] p-8 md:p-12 group hover:bg-[#DFE104] transition-colors duration-300"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <span
+                  aria-hidden="true"
+                  className="text-[5rem] font-bold leading-none text-[#27272A] group-hover:text-black/25 transition-colors duration-300"
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
                 <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shrink-0"
-                  style={{ background: tier.color }}
-                  aria-hidden
+                  className="w-12 h-12 border-2 border-[#3F3F46] group-hover:border-black flex items-center justify-center text-xl shrink-0"
+                  style={{ background: tier.color, color: "#09090B" }}
+                  aria-hidden="true"
                 >
                   {desc.emoji}
                 </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-base font-semibold text-slate-900">{desc.name}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{tier.label}</p>
-                  <p className="text-sm text-slate-600 mt-2">{desc.description}</p>
-                  <div className="mt-3 flex items-center gap-3 text-xs text-slate-500">
-                    <span>
-                      <span className="font-semibold text-slate-700">{live.retrievals.toLocaleString()}</span> retrievals
-                    </span>
-                    <span>·</span>
-                    <span>
-                      <span className="font-semibold text-slate-700">{pct(live.meanAuthority || tier.min, 2)}</span> mean authority
-                    </span>
-                  </div>
-                </div>
+              </div>
+
+              <p className="mt-6 text-2xl md:text-3xl font-bold uppercase tracking-tighter text-[#FAFAFA] group-hover:text-black transition-colors duration-300">
+                {desc.name}
+              </p>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#DFE104] group-hover:text-black mt-1 transition-colors duration-300">
+                {tier.label}
+              </p>
+              <p className="text-lg text-[#A1A1AA] group-hover:text-black/80 mt-3 leading-tight transition-colors duration-300">
+                {desc.description}
+              </p>
+              <div className="mt-6 pt-4 border-t-2 border-[#3F3F46] group-hover:border-black/20 flex items-center gap-4 text-xs font-bold uppercase tracking-wider text-[#A1A1AA] group-hover:text-black transition-colors duration-300">
+                <span>
+                  <span className="text-[#FAFAFA] group-hover:text-black">{live.retrievals.toLocaleString()}</span> retrievals
+                </span>
+                <span>·</span>
+                <span>
+                  <span className="text-[#DFE104] group-hover:text-black">{pct(live.meanAuthority || tier.min, 2)}</span> mean authority
+                </span>
               </div>
             </div>
           );
@@ -94,9 +110,11 @@ export function SourceExplorerPage() {
       </div>
 
       {/* Tier explanation */}
-      <div className="card p-5">
-        <h3 className="text-sm font-semibold text-slate-800 mb-3">Authority tier explanation</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <div className="border-2 border-[#3F3F46] bg-[#09090B] p-8 md:p-12">
+        <h3 className="text-2xl font-bold uppercase tracking-tighter text-[#FAFAFA] mb-6">
+          Authority tier explanation
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#3F3F46] border-2 border-[#3F3F46]">
           {([
             { tier: "tier1" as const, text: "Peer-reviewed papers (RCTs, systematic reviews)" },
             { tier: "tier2" as const, text: "Global guidelines (WHO)" },
@@ -105,11 +123,11 @@ export function SourceExplorerPage() {
           ]).map(({ tier, text }) => {
             const t = AUTHORITY_TIERS[tier];
             return (
-              <div key={tier} className="flex items-start gap-3 rounded-lg border border-slate-200 p-3">
-                <span className="w-3 h-3 rounded-full mt-1" style={{ background: t.color }} />
+              <div key={tier} className="flex items-start gap-4 bg-[#09090B] p-6">
+                <span className="w-3 h-3 mt-1 shrink-0" style={{ background: t.color }} />
                 <div>
-                  <p className="text-sm font-semibold text-slate-800">{t.label}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{text}</p>
+                  <p className="text-sm font-bold uppercase tracking-wider text-[#FAFAFA]">{t.label}</p>
+                  <p className="text-base text-[#A1A1AA] mt-1">{text}</p>
                 </div>
               </div>
             );

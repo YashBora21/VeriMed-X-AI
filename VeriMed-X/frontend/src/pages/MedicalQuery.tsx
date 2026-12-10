@@ -69,30 +69,30 @@ export function MedicalQueryPage() {
   const summary = useVerdictSummary(response?.claims ?? []);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-12">
       {/* Query box */}
-      <div className="card p-5">
-        <label htmlFor="query" className="label mb-2">Ask a medical question</label>
+      <div className="border-2 border-[#3F3F46] bg-[#09090B] p-8 md:p-12">
+        <label htmlFor="query" className="label mb-4">Ask a medical question</label>
         <textarea
           id="query"
-          rows={3}
+          rows={2}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="e.g. Can Metformin cause Vitamin B12 deficiency?"
-          className="input resize-none"
+          className="input resize-none text-2xl md:text-3xl font-bold tracking-tight min-h-[96px]"
         />
-        <div className="mt-3 flex flex-wrap items-center gap-3 justify-between">
-          <div className="flex items-center gap-2 flex-wrap">
+        <div className="mt-8 flex flex-wrap items-center gap-4 justify-between">
+          <div className="flex items-center gap-4 flex-wrap">
             <button
               onClick={() => mutation.mutate({ query })}
               disabled={loading || query.trim().length < 5}
               className="btn-primary"
             >
-              {loading ? <Loader2 size={16} className="animate-spin" /> : <SearchIcon size={16} />}
+              {loading ? <Loader2 size={18} className="animate-spin" /> : <SearchIcon size={18} />}
               Verify
             </button>
             <select
-              className="input max-w-xs py-1.5"
+              className="input-box max-w-sm h-14"
               defaultValue=""
               onChange={(e) => { if (e.target.value) setQuery(e.target.value); }}
               aria-label="Sample queries"
@@ -101,7 +101,7 @@ export function MedicalQueryPage() {
               {SAMPLE_QUERIES.map((q) => <option key={q} value={q}>{q}</option>)}
             </select>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs md:text-sm font-bold uppercase tracking-wider text-[#A1A1AA]">
             Pipeline takes ~8-14 s · DeBERTa-v3-base-mnli-fever-anli verifier
           </p>
         </div>
@@ -112,15 +112,15 @@ export function MedicalQueryPage() {
 
       {/* Error */}
       {error && (
-        <div className="card border-red-200 bg-red-50 p-4 text-sm text-red-800">
-          <p className="font-semibold">Verification failed</p>
-          <p className="mt-1">{error.message}</p>
+        <div className="border-2 border-[#ef4444] bg-[#09090B] p-8 text-[#FAFAFA]">
+          <p className="text-sm font-bold uppercase tracking-widest text-[#ef4444]">Verification failed</p>
+          <p className="mt-2 text-lg text-[#A1A1AA]">{error.message}</p>
         </div>
       )}
 
       {/* Results */}
       {response && !loading && (
-        <div className="space-y-5">
+        <div className="space-y-8">
           <StatsRow response={response} />
 
           {response.conflict_resolution?.has_conflict && (
@@ -132,7 +132,7 @@ export function MedicalQueryPage() {
           )}
 
           <div>
-            <h3 className="text-sm font-semibold text-slate-700 mb-2">
+            <h3 className="text-2xl md:text-3xl font-bold uppercase tracking-tighter text-[#FAFAFA] mb-6">
               Claims ({response.claims.length})
             </h3>
             {response.claims.map((c, i) => (
@@ -145,7 +145,7 @@ export function MedicalQueryPage() {
             open={showDraft}
             onToggle={() => setShowDraft((v) => !v)}
           >
-            <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+            <p className="text-lg text-[#A1A1AA] leading-tight whitespace-pre-wrap">
               {response.draft_answer}
             </p>
           </Accordion>
@@ -171,12 +171,12 @@ export function MedicalQueryPage() {
 
 function LoadingState({ step }: { step: number }) {
   return (
-    <div className="card p-6">
-      <div className="flex items-center gap-2 mb-4">
-        <Loader2 className="animate-spin text-blue-600" size={18} />
-        <h3 className="text-sm font-semibold text-slate-800">Pipeline running…</h3>
+    <div className="border-2 border-[#3F3F46] bg-[#09090B] p-8 md:p-12">
+      <div className="flex items-center gap-3 mb-6">
+        <Loader2 className="animate-spin text-[#DFE104]" size={20} />
+        <h3 className="text-lg font-bold uppercase tracking-wider text-[#FAFAFA]">Pipeline running…</h3>
       </div>
-      <ol className="space-y-2.5">
+      <ol className="space-y-2">
         {PIPELINE_STEPS.map((s, i) => {
           const done   = i < step;
           const active = i === step;
@@ -184,23 +184,23 @@ function LoadingState({ step }: { step: number }) {
             <li
               key={i}
               className={cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition",
-                done   && "text-slate-500 line-through",
-                active && "bg-blue-50 text-blue-900 font-semibold",
-                !done && !active && "text-slate-300",
+                "flex items-center gap-4 px-4 py-3 text-base border-2 transition-colors duration-300",
+                done   && "border-[#3F3F46] text-[#A1A1AA] line-through",
+                active && "border-[#DFE104] bg-[#DFE104] text-black font-bold",
+                !done && !active && "border-[#27272A] text-[#A1A1AA]/40",
               )}
             >
               <span className="text-lg">{s.icon}</span>
               <span className="flex-1">{s.label}</span>
-              {active && <Loader2 className="animate-spin text-blue-500" size={14} />}
-              {done   && <span className="text-emerald-600 text-xs font-bold">✓</span>}
+              {active && <Loader2 className="animate-spin text-black" size={16} />}
+              {done   && <span className="text-[#DFE104] text-xs font-bold uppercase">✓</span>}
             </li>
           );
         })}
       </ol>
-      <div className="mt-4 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+      <div className="mt-6 h-2 w-full bg-[#27272A] overflow-hidden">
         <div
-          className="h-full bg-blue-500 transition-all duration-700"
+          className="h-full bg-[#DFE104] transition-all duration-300"
           style={{ width: `${((step + 1) / PIPELINE_STEPS.length) * 100}%` }}
         />
       </div>
@@ -217,11 +217,15 @@ function StatsRow({ response }: { response: QueryResponse }) {
       value: response.conflict_resolution?.has_conflict ? "⚠️ Detected" : "✓ Clean" },
   ];
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#3F3F46] border-2 border-[#3F3F46]">
       {stats.map((s) => (
-        <div key={s.label} className="card p-3">
-          <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">{s.label}</p>
-          <p className="text-lg font-bold text-slate-900 mt-0.5">{s.value}</p>
+        <div key={s.label} className="bg-[#09090B] p-6 group hover:bg-[#DFE104] transition-colors duration-300">
+          <p className="text-xs font-bold text-[#A1A1AA] group-hover:text-black uppercase tracking-widest transition-colors duration-300">
+            {s.label}
+          </p>
+          <p className="text-2xl md:text-3xl font-bold tracking-tighter text-[#FAFAFA] group-hover:text-black mt-2 transition-colors duration-300">
+            {s.value}
+          </p>
         </div>
       ))}
     </div>
@@ -230,21 +234,21 @@ function StatsRow({ response }: { response: QueryResponse }) {
 
 function ConflictBanner({ cr }: { cr: NonNullable<QueryResponse["conflict_resolution"]> }) {
   return (
-    <div className="border border-amber-300 border-l-4 border-l-amber-500 rounded-lg p-4 bg-amber-50">
-      <p className="font-semibold text-amber-800 flex items-center gap-2">
+    <div className="border-2 border-[#DFE104] border-l-8 p-6 bg-[#09090B]">
+      <p className="text-sm font-bold uppercase tracking-widest text-[#DFE104] flex items-center gap-2">
         <AlertTriangle size={16} /> Evidence Conflict Detected
       </p>
-      <p className="text-sm text-amber-700 mt-1">
+      <p className="text-lg text-[#A1A1AA] mt-2">
         {cr.supporting_count} claim{cr.supporting_count === 1 ? "" : "s"} supported ·{" "}
         {cr.contradicting_count} contradicted
         {cr.inconclusive_count ? <> · {cr.inconclusive_count} inconclusive</> : null}
       </p>
       {(cr.supporting_sources != null || cr.contradicting_sources != null) && (
-        <p className="text-xs text-amber-700 mt-0.5">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#A1A1AA] mt-1">
           Sources: {cr.supporting_sources ?? 0} supporting · {cr.contradicting_sources ?? 0} contradicting
         </p>
       )}
-      <p className="text-sm font-semibold text-amber-900 mt-1">{cr.final_verdict}</p>
+      <p className="text-lg font-bold text-[#FAFAFA] mt-3">{cr.final_verdict}</p>
     </div>
   );
 }
@@ -252,13 +256,13 @@ function ConflictBanner({ cr }: { cr: NonNullable<QueryResponse["conflict_resolu
 function VerdictSummaryBar({ summary }: { summary: Record<Verdict, number> }) {
   const order: Verdict[] = ["SUPPORTED", "CONTRADICTED", "EVIDENCE_INCONCLUSIVE", "NOT_SUPPORTED", "INSUFFICIENT_EVIDENCE"];
   return (
-    <div className="card p-3 flex flex-wrap items-center gap-2">
-      <span className="text-xs font-semibold text-slate-500 mr-1">Verdicts:</span>
+    <div className="border-2 border-[#3F3F46] bg-[#09090B] p-6 flex flex-wrap items-center gap-3">
+      <span className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA] mr-2">Verdicts:</span>
       {order.map((v) =>
         summary[v] > 0 ? (
-          <div key={v} className="flex items-center gap-1.5">
+          <div key={v} className="flex items-center gap-2">
             <VerdictBadge verdict={v} size="sm" />
-            <span className="text-sm font-semibold text-slate-700">{summary[v]}</span>
+            <span className="text-base font-bold text-[#FAFAFA]">{summary[v]}</span>
           </div>
         ) : null,
       )}
@@ -268,30 +272,30 @@ function VerdictSummaryBar({ summary }: { summary: Record<Verdict, number> }) {
 
 function GroundingReport({ gr }: { gr: NonNullable<QueryResponse["grounding_report"]> }) {
   return (
-    <div className="space-y-3 text-sm">
+    <div className="space-y-4 text-sm">
       <ConfidenceBar score={gr.grounding_score} />
       <div>
-        <p className="font-semibold text-slate-700 mb-1">Valid citations ({gr.valid_citations.length})</p>
-        <div className="flex flex-wrap gap-1">
+        <p className="text-xs font-bold uppercase tracking-widest text-[#FAFAFA] mb-2">Valid citations ({gr.valid_citations.length})</p>
+        <div className="flex flex-wrap gap-2">
           {gr.valid_citations.map((c) => (
-            <span key={c} className="rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-xs text-emerald-800 font-mono">{c}</span>
+            <span key={c} className="border-2 border-[#22c55e] px-2.5 py-1 text-xs text-[#22c55e] font-bold">{c}</span>
           ))}
         </div>
       </div>
       {gr.hallucinated_citations.length > 0 && (
         <div>
-          <p className="font-semibold text-slate-700 mb-1">Hallucinated citations ({gr.hallucinated_citations.length})</p>
-          <div className="flex flex-wrap gap-1">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#FAFAFA] mb-2">Hallucinated citations ({gr.hallucinated_citations.length})</p>
+          <div className="flex flex-wrap gap-2">
             {gr.hallucinated_citations.map((c) => (
-              <span key={c} className="rounded-md bg-red-50 border border-red-200 px-2 py-0.5 text-xs text-red-800 font-mono">{c}</span>
+              <span key={c} className="border-2 border-[#ef4444] px-2.5 py-1 text-xs text-[#ef4444] font-bold">{c}</span>
             ))}
           </div>
         </div>
       )}
       {gr.ungrounded_sentences.length > 0 && (
         <div>
-          <p className="font-semibold text-slate-700 mb-1">Ungrounded sentences</p>
-          <ul className="list-disc pl-5 text-slate-600 space-y-1">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#FAFAFA] mb-2">Ungrounded sentences</p>
+          <ul className="list-disc pl-5 text-[#A1A1AA] space-y-1">
             {gr.ungrounded_sentences.map((s, i) => <li key={i}>{s}</li>)}
           </ul>
         </div>
@@ -304,16 +308,22 @@ function Accordion({
   title, open, onToggle, children,
 }: { title: string; open: boolean; onToggle: () => void; children: React.ReactNode }) {
   return (
-    <div className="card overflow-hidden">
+    <div className="border-2 border-[#3F3F46] bg-[#09090B]">
       <button
         type="button"
         onClick={onToggle}
-        className="w-full px-5 py-3 flex items-center justify-between text-left hover:bg-slate-50"
+        className="w-full px-8 py-5 flex items-center justify-between text-left group transition-colors duration-300 hover:bg-[#DFE104]"
       >
-        <span className="text-sm font-semibold text-slate-800">{title}</span>
-        {open ? <ChevronUp size={16} className="text-slate-400" /> : <ChevronDown size={16} className="text-slate-400" />}
+        <span className="text-base md:text-lg font-bold uppercase tracking-tighter text-[#FAFAFA] group-hover:text-black">
+          {title}
+        </span>
+        {open ? (
+          <ChevronUp size={18} className="text-[#A1A1AA] group-hover:text-black" />
+        ) : (
+          <ChevronDown size={18} className="text-[#A1A1AA] group-hover:text-black" />
+        )}
       </button>
-      {open && <div className="border-t border-slate-100 px-5 py-4 bg-slate-50">{children}</div>}
+      {open && <div className="border-t-2 border-[#3F3F46] px-8 py-6 bg-[#27272A]/30">{children}</div>}
     </div>
   );
 }
@@ -321,7 +331,7 @@ function Accordion({
 function HealthFooter({ response }: { response: QueryResponse }) {
   const { data: health } = useHealth();
   return (
-    <div className="text-[11px] text-slate-400 flex flex-wrap items-center gap-3">
+    <div className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA] flex flex-wrap items-center gap-3 pt-4 border-t-2 border-[#3F3F46]">
       <span>Session: {response.query_id}</span>
       <span>·</span>
       <span>Processed in {formatMs(response.processing_time_ms)}</span>

@@ -17,51 +17,51 @@ export const VERDICT_COLORS: Record<
   { badge: string; bg: string; border: string; text: string; icon: string; label: string }
 > = {
   SUPPORTED: {
-    badge:  "#16a34a",   // green-600
-    bg:     "#f0fdf4",   // green-50
-    border: "#86efac",   // green-300
-    text:   "#14532d",   // green-900
+    badge:  "#22c55e",
+    bg:     "#09090B",
+    border: "#22c55e",
+    text:   "#FAFAFA",
     icon:   "✅",
     label:  "SUPPORTED",
   },
   NOT_SUPPORTED: {
-    badge:  "#c2410c",   // orange-700
-    bg:     "#fff7ed",   // orange-50
-    border: "#fdba74",   // orange-300
-    text:   "#7c2d12",   // orange-900
+    badge:  "#f97316",
+    bg:     "#09090B",
+    border: "#f97316",
+    text:   "#FAFAFA",
     icon:   "⚠️",
     label:  "NOT SUPPORTED",
   },
   CONTRADICTED: {
-    badge:  "#dc2626",   // red-600
-    bg:     "#fef2f2",   // red-50
-    border: "#fca5a5",   // red-300
-    text:   "#7f1d1d",   // red-900
+    badge:  "#ef4444",
+    bg:     "#09090B",
+    border: "#ef4444",
+    text:   "#FAFAFA",
     icon:   "❌",
     label:  "CONTRADICTED",
   },
   EVIDENCE_INCONCLUSIVE: {
-    badge:  "#7c3aed",   // violet-600
-    bg:     "#f5f3ff",   // violet-50
-    border: "#c4b5fd",   // violet-300
-    text:   "#4c1d95",   // violet-900
+    badge:  "#DFE104",
+    bg:     "#09090B",
+    border: "#DFE104",
+    text:   "#000000",
     icon:   "⚖️",
     label:  "INCONCLUSIVE",
   },
   INSUFFICIENT_EVIDENCE: {
-    badge:  "#475569",   // slate-600
-    bg:     "#f8fafc",   // slate-50
-    border: "#cbd5e1",   // slate-300
-    text:   "#1e293b",   // slate-800
+    badge:  "#A1A1AA",
+    bg:     "#09090B",
+    border: "#3F3F46",
+    text:   "#FAFAFA",
     icon:   "❓",
     label:  "INSUFFICIENT",
   },
 };
 
 export function confidenceColor(score: number): string {
-  if (score >= 0.80) return "#16a34a";   // strong — green
-  if (score >= 0.60) return "#d97706";   // moderate — amber
-  return "#dc2626";                       // weak — red
+  if (score >= 0.80) return "#22c55e";
+  if (score >= 0.60) return "#DFE104";
+  return "#ef4444";
 }
 
 export type AuthorityTierKey = "tier1" | "tier2" | "tier3" | "tier4";
@@ -73,28 +73,28 @@ export const AUTHORITY_TIERS: Record<
   tier1: {
     label: "Tier 1 · Primary Evidence",
     min: 0.88,
-    color: "#1d4ed8", // blue-700
+    color: "#DFE104",
     description: "Peer-reviewed research papers, RCTs, systematic reviews",
     emoji: "📄",
   },
   tier2: {
     label: "Tier 2 · Global Guideline",
     min: 0.75,
-    color: "#7c3aed", // violet-600
+    color: "#FAFAFA",
     description: "Global clinical guidelines and disease reports (e.g. WHO)",
     emoji: "🏥",
   },
   tier3: {
     label: "Tier 3 · India-Specific Guideline",
     min: 0.60,
-    color: "#0f766e", // teal-700
+    color: "#A1A1AA",
     description: "India-specific guidelines (ICMR, AIIMS, national bodies)",
     emoji: "🇮🇳",
   },
   tier4: {
     label: "Tier 4 · Review / Secondary",
     min: 0.0,
-    color: "#6b7280", // gray-500
+    color: "#3F3F46",
     description: "Review articles, secondary literature, expert opinion",
     emoji: "📚",
   },
@@ -108,11 +108,11 @@ export function authorityTier(authorityScore: number): AuthorityTierKey {
 }
 
 export const APP_COLORS = {
-  primary:    "#1e3a5f",
-  secondary:  "#2563eb",
-  surface:    "#ffffff",
-  background: "#f8fafc",
-  border:     "#e2e8f0",
-  text:       "#1e293b",
-  muted:      "#64748b",
+  primary:    "#09090B",
+  secondary:  "#DFE104",
+  surface:    "#27272A",
+  background: "#09090B",
+  border:     "#3F3F46",
+  text:       "#FAFAFA",
+  muted:      "#A1A1AA",
 };

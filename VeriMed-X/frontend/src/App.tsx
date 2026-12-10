@@ -39,7 +39,23 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <div className="min-h-screen flex">
+        <div className="min-h-screen flex flex-col bg-[#09090B] text-[#FAFAFA] relative">
+          {/* Subtle SVG feTurbulence print/poster noise overlay */}
+          <svg
+            className="pointer-events-none fixed inset-0 z-[60] h-full w-full opacity-[0.03] mix-blend-overlay"
+            aria-hidden="true"
+          >
+            <title>Poster noise texture</title>
+            <filter id="kinetic-noise">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.8"
+                numOctaves="4"
+                stitchTiles="stitch"
+              />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#kinetic-noise)" />
+          </svg>
           <Sidebar />
           <Routes>
             <Route element={<AppShell />}>

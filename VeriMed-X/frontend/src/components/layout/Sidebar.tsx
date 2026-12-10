@@ -1,21 +1,21 @@
-// Sidebar — left-rail navigation for all 6 modules + dashboard home.
-// Status dot + counts in the footer come from useHealth / useMetrics
-// and auto-refresh every 30 s.
+// Sidebar — Kinetic Typography brutalist top navigation bar.
+// Status dot + counts come from useHealth / useMetrics and auto-refresh every 30 s.
 
+import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   Activity,
   BarChart3,
-  Clock,
   Database,
   History,
   Home,
+  Menu,
   Search,
   Stethoscope,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useHealth, useMetrics } from "@/hooks/useApi";
-import { APP_COLORS } from "@/constants/colors";
 
 const NAV = [
   { to: "/",            label: "Dashboard",        icon: Home        },
@@ -28,87 +28,116 @@ const NAV = [
 ] as const;
 
 const STATUS_DOT: Record<string, string> = {
-  ok:       "#16a34a",
-  degraded: "#d97706",
-  error:    "#dc2626",
+  ok:       "#DFE104",
+  degraded: "#f97316",
+  error:    "#ef4444",
 };
 
 export function Sidebar() {
   const { data: health }  = useHealth();
   const { data: metrics } = useMetrics();
   const location          = useLocation();
-  const dotColor          = STATUS_DOT[health?.status ?? "error"] ?? "#dc2626";
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const dotColor          = STATUS_DOT[health?.status ?? "error"] ?? "#ef4444";
   const statusLabel       =
     health?.status === "ok"        ? "All OK" :
     health?.status === "degraded"  ? "Degraded" :
                                      "Offline";
 
   return (
-    <aside
-      className="hidden md:flex md:flex-col w-64 shrink-0 text-slate-100"
-      style={{
-        background: `linear-gradient(180deg, ${APP_COLORS.primary} 0%, #14253d 100%)`,
-      }}
-    >
-      <div className="px-5 py-5 border-b border-white/10">
-        <div className="flex items-center gap-2.5">
-          <div
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-white font-bold"
-            style={{ background: APP_COLORS.secondary }}
-            aria-hidden
-          >
-            V
-          </div>
-          <div>
-            <p className="font-semibold tracking-tight text-base leading-none">
-              VeriMed-X
-            </p>
-            <p className="text-[11px] text-slate-300/80 mt-1">v1.0.0 · Trust through Verification</p>
-          </div>
+    <header className="sticky top-0 z-50 bg-[#09090B] border-b-2 border-[#3F3F46]">
+      <div className="max-w-[95vw] mx-auto min-h-[68px] py-2 flex items-center justify-between gap-4">
+        {/* Left: Brand lockup */}
+        <NavLink
+          to="/"
+          className="flex items-center gap-3 shrink-0 group"
+          onClick={() => setMobileOpen(false)}
+        >
+          <span className="bg-[#DFE104] text-black px-2 py-1 text-xs font-bold uppercase tracking-tighter">
+            V-X
+          </span>
+          <span className="text-lg md:text-xl font-bold uppercase tracking-tighter text-[#FAFAFA] group-hover:text-[#DFE104] transition-colors duration-300">
+            VeriMed-X
+          </span>
+          <span className="hidden xl:inline text-xs font-bold uppercase tracking-widest text-[#A1A1AA]">
+            v1.0.0
+          </span>
+        </NavLink>
+
+        {/* Center/Right: Desktop uppercase nav + live status */}
+        <nav className="hidden lg:flex items-center gap-1">
+          {NAV.map(({ to, label }) => {
+            const active = to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
+            return (
+              <NavLink
+                key={to}
+                to={to}
+                className={cn(
+                  "px-3 py-2.5 text-xs xl:text-sm font-bold uppercase tracking-tighter whitespace-nowrap transition-colors duration-300",
+                  active
+                    ? "bg-[#DFE104] text-black"
+                    : "text-[#FAFAFA] hover:bg-[#DFE104] hover:text-black",
+                )}
+              >
+                {label}
+              </NavLink>
+            );
+          })}
+        </nav>
+
+        <div className="hidden xl:flex items-center gap-3 border-l-2 border-[#3F3F46] pl-4 text-xs font-bold uppercase tracking-wider shrink-0">
+          <span className="w-2.5 h-2.5 shrink-0" style={{ background: dotColor }} aria-hidden />
+          <span className="text-[#FAFAFA]">System: {statusLabel}</span>
+          <span className="text-[#3F3F46]">/</span>
+          <span className="text-[#A1A1AA]">
+            {metrics ? `${metrics.total_claims} claims · ${metrics.total_sessions} sessions` : "Loading metrics…"}
+          </span>
         </div>
+
+        {/* Mobile menu toggle (44px+ target) */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((v) => !v)}
+          className="lg:hidden h-11 w-11 border-2 border-[#3F3F46] flex items-center justify-center text-[#FAFAFA] hover:bg-[#DFE104] hover:text-black hover:border-[#DFE104] transition-colors duration-300"
+          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+        >
+          {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+        </button>
       </div>
 
-      <nav className="flex-1 px-3 py-4 space-y-0.5 thin-scroll overflow-y-auto">
-        {NAV.map(({ to, label, icon: Icon }) => {
-          // Active = exact match for "/", prefix match for everything else.
-          const active = to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
-          return (
-            <NavLink
-              key={to}
-              to={to}
-              className={cn(
-                "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition",
-                active
-                  ? "bg-white/10 text-white"
-                  : "text-slate-300/90 hover:bg-white/5 hover:text-white",
-              )}
-            >
-              <Icon size={16} className="shrink-0" />
-              <span className="truncate">{label}</span>
-            </NavLink>
-          );
-        })}
-      </nav>
-
-      <div className="px-4 py-4 border-t border-white/10 text-xs">
-        <div className="flex items-center gap-2 mb-2">
-          <span
-            className="w-2 h-2 rounded-full"
-            style={{ background: dotColor }}
-            aria-hidden
-          />
-          <span className="font-semibold text-slate-200">System: {statusLabel}</span>
+      {/* Mobile navigation drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-[#09090B] border-t-2 border-[#3F3F46] px-4 py-4 space-y-2">
+          {NAV.map(({ to, label, icon: Icon }) => {
+            const active = to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
+            return (
+              <NavLink
+                key={to}
+                to={to}
+                onClick={() => setMobileOpen(false)}
+                className={cn(
+                  "flex items-center gap-3 px-4 min-h-[44px] text-sm font-bold uppercase tracking-tighter border-2 transition-colors duration-300",
+                  active
+                    ? "bg-[#DFE104] border-[#DFE104] text-black"
+                    : "border-[#3F3F46] text-[#FAFAFA] hover:bg-[#DFE104] hover:text-black hover:border-[#DFE104]",
+                )}
+              >
+                <Icon size={16} className="shrink-0" />
+                <span>{label}</span>
+              </NavLink>
+            );
+          })}
+          <div className="pt-3 mt-2 border-t-2 border-[#3F3F46] flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+            <span className="flex items-center gap-2 text-[#FAFAFA]">
+              <span className="w-2.5 h-2.5" style={{ background: dotColor }} aria-hidden />
+              System: {statusLabel}
+            </span>
+            <span>
+              {metrics ? `${metrics.total_claims} claims · ${metrics.total_sessions} sessions` : "Loading metrics…"}
+            </span>
+          </div>
         </div>
-        <p className="text-slate-400">
-          {metrics ? (
-            <>
-              {metrics.total_claims} claims · {metrics.total_sessions} sessions
-            </>
-          ) : (
-            <>Loading metrics…</>
-          )}
-        </p>
-      </div>
-    </aside>
+      )}
+    </header>
   );
 }

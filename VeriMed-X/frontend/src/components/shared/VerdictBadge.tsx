@@ -17,11 +17,15 @@ export function VerdictBadge({ verdict, size = "md", className }: Props) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full font-semibold whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-none font-bold uppercase tracking-wider whitespace-nowrap border-2",
         size === "sm" ? "px-2 py-0.5 text-xs" : "px-3 py-1 text-sm",
         className,
       )}
-      style={{ background: cfg.badge, color: "white" }}
+      style={{
+        background: "#09090B",
+        color: cfg.badge,
+        borderColor: cfg.border,
+      }}
     >
       <span aria-hidden>{cfg.icon}</span>
       {cfg.label}
