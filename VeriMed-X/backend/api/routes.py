@@ -284,12 +284,28 @@ async def get_metrics() -> MetricsResponse:
             detail      = f"Metrics query failed: {exc}",
         )
 
+    sm = stats.get("safety_miss") or {}
+    safety_miss = SafetyMissStat(
+        total_priority_claims=sm.get("total_priority_claims") or 0,
+        safety_misses=sm.get("safety_misses") or 0,
+        miss_rate_pct=sm.get("miss_rate_pct"),
+    )
+
     return MetricsResponse(
         total_claims  = stats["total_claims"],
         total_sessions = stats["total_sessions"],
         verdict_distribution  = [VerdictDistributionItem(**r) for r in stats["verdict_distribution"]],
-        safety_miss           = SafetyMissStat(**stats["safety_miss"]) if stats["safety_miss"] else SafetyMissStat(total_priority_claims=0, safety_misses=0),
-        confidence_by_verdict = [ConfidenceByVerdict(**r) for r in stats["confidence_by_verdict"]],
+        safety_miss           = safety_miss,
+        confidence_by_verdict = [
+            ConfidenceByVerdict(
+                verdict=r["verdict"],
+                mean_confidence=float(r["mean_confidence"]),
+                min_confidence=float(r.get("min_confidence", r["mean_confidence"])),
+                max_confidence=float(r.get("max_confidence", r["mean_confidence"])),
+                n=int(r["n"]),
+            )
+            for r in stats["confidence_by_verdict"]
+        ],
         top_sources           = [SourceStat(**r) for r in stats["top_sources"]],
     )
 

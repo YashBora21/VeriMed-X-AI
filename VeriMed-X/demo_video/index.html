@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VeriMed-X Interactive Product Walkthrough</title>
+  <style>
+    html, body {
+      margin: 0; padding: 0;
+      width: 1920px; height: 1080px;
+      overflow: hidden; background: #f8fafc;
+    }
+    #root { position: relative; width: 1920px; height: 1080px; }
+    .clip { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="root" data-width="1920" data-height="1080" data-fps="30" data-duration="179.5">
+    <div id="walkthrough" class="clip" data-start="0" data-duration="179.5" data-track-index="0" data-track-kind="graphics" data-composition-id="ui_walkthrough" data-composition-src="compositions/ui_walkthrough.html"></div>
+
+    <audio id="vo-01" class="clip" data-start="0.4" data-duration="31.56" data-track-index="1" src="assets/audio/01_problem.wav"></audio>
+    <audio id="vo-02" class="clip" data-start="32.5" data-duration="39.16" data-track-index="1" src="assets/audio/02_implemented.wav"></audio>
+    <audio id="vo-03" class="clip" data-start="72.2" data-duration="59.38" data-track-index="1" src="assets/audio/03_architecture.wav"></audio>
+    <audio id="vo-04" class="clip" data-start="132.1" data-duration="46.82" data-track-index="1" src="assets/audio/04_walkthrough.wav"></audio>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["root"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

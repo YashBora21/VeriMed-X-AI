@@ -580,7 +580,7 @@ class ClaimLedger:
                 ),
                 # asyncpg returns datetime; serialise to ISO 8601 for the
                 # Pydantic response. Trailing 'Z' for clarity in the UI.
-                "created_at":         r["created_at"].isoformat() + "Z",
+                "created_at":         r["created_at"].isoformat(),
             }
             for r in rows
         ]

@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; overflow: hidden; background: #0f172a; }
+    #shot-2 { width: 1920px; height: 1080px; display: block; transform-origin: center center; }
+  </style>
+  <div id="root" data-composition-id="scene_02_implemented">
+    <img id="shot-2" src="assets/screens/02_query.png" alt="Medical Query Tab" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Full view -> zoom into query & synthesized answer -> zoom into verified claims & NLI scores -> zoom out
+    tl.to("#shot-2", { scale: 1.0, x: 0, y: 0, duration: 2.0 })
+      .to("#shot-2", { scale: 1.32, x: -100, y: 180, duration: 2.4, ease: "power2.inOut" }, 3.0)
+      .to("#shot-2", { scale: 1.42, x: -120, y: -160, duration: 2.4, ease: "power2.inOut" }, 14.0)
+      .to("#shot-2", { scale: 1.0, x: 0, y: 0, duration: 2.0, ease: "power2.inOut" }, 28.0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene_02_implemented"] = tl;
+  </script>
+</template>

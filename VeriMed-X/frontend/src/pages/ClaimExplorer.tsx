@@ -112,7 +112,7 @@ function ClaimRow({ item }: { item: ClaimSearchItem }) {
           </div>
           <p className="mt-1.5 text-sm text-slate-700">{item.claim_text}</p>
           <p className="mt-1 text-[11px] text-slate-400">
-            From session: {item.session_id.slice(0, 8)}… — "{item.query.length > 80 ? item.query.slice(0, 80) + "…" : item.query}"
+            From session: {item.session_id.slice(0, 8)}… — "{((item as any).source_query ?? item.query ?? "").length > 80 ? ((item as any).source_query ?? item.query ?? "").slice(0, 80) + "…" : ((item as any).source_query ?? item.query ?? "")}"
           </p>
           <div className="mt-2 max-w-xs">
             <ConfidenceBar score={item.confidence} showLabel={false} />

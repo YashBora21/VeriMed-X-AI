@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; overflow: hidden; background: #0f172a; }
+    #shot-3 { width: 1920px; height: 1080px; display: block; transform-origin: center center; }
+  </style>
+  <div id="root" data-composition-id="scene_03_architecture">
+    <img id="shot-3" src="assets/screens/03_claims.png" alt="Claim Explorer Tab" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Full view -> zoom into search bar & 13 results -> zoom into claim cards & verdicts -> zoom out
+    tl.to("#shot-3", { scale: 1.0, x: 0, y: 0, duration: 2.0 })
+      .to("#shot-3", { scale: 1.35, x: -100, y: 170, duration: 2.2, ease: "power2.inOut" }, 3.0)
+      .to("#shot-3", { scale: 1.40, x: -120, y: -120, duration: 2.4, ease: "power2.inOut" }, 12.0)
+      .to("#shot-3", { scale: 1.0, x: 0, y: 0, duration: 2.0, ease: "power2.inOut" }, 25.0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene_03_architecture"] = tl;
+  </script>
+</template>
