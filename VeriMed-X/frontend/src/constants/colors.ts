@@ -1,9 +1,6 @@
-// Verdict colors, confidence colors, and authority tier colors.
-// Kept as plain constants (not CSS-in-JS) so they're trivially
-// importable from any component, in any context.
-//
-// Color palette follows the FRONTEND_BRIEF.md spec — slightly tweaked
-// for a touch more contrast on slate backgrounds.
+// Verdict, confidence and authority-tier colours.
+// Values are CSS custom properties so the whole palette flips with the
+// active theme (dark / light) while staying inside the locked brand hues.
 
 export type VerdictKey =
   | "SUPPORTED"
@@ -17,51 +14,65 @@ export const VERDICT_COLORS: Record<
   { badge: string; bg: string; border: string; text: string; icon: string; label: string }
 > = {
   SUPPORTED: {
-    badge:  "#22c55e",
-    bg:     "#09090B",
-    border: "#22c55e",
-    text:   "#FAFAFA",
-    icon:   "✅",
-    label:  "SUPPORTED",
+    badge:  "var(--success)",
+    bg:     "var(--surface)",
+    border: "var(--success)",
+    text:   "var(--text)",
+    icon:   "●",
+    label:  "Supported",
   },
   NOT_SUPPORTED: {
-    badge:  "#f97316",
-    bg:     "#09090B",
-    border: "#f97316",
-    text:   "#FAFAFA",
-    icon:   "⚠️",
-    label:  "NOT SUPPORTED",
+    badge:  "var(--warn)",
+    bg:     "var(--surface)",
+    border: "var(--warn)",
+    text:   "var(--text)",
+    icon:   "●",
+    label:  "Not supported",
   },
   CONTRADICTED: {
-    badge:  "#ef4444",
-    bg:     "#09090B",
-    border: "#ef4444",
-    text:   "#FAFAFA",
-    icon:   "❌",
-    label:  "CONTRADICTED",
+    badge:  "var(--danger)",
+    bg:     "var(--surface)",
+    border: "var(--danger)",
+    text:   "var(--text)",
+    icon:   "●",
+    label:  "Contradicted",
   },
   EVIDENCE_INCONCLUSIVE: {
-    badge:  "#DFE104",
-    bg:     "#09090B",
-    border: "#DFE104",
-    text:   "#000000",
-    icon:   "⚖️",
-    label:  "INCONCLUSIVE",
+    badge:  "var(--accent)",
+    bg:     "var(--surface)",
+    border: "var(--accent)",
+    text:   "var(--text)",
+    icon:   "●",
+    label:  "Inconclusive",
   },
   INSUFFICIENT_EVIDENCE: {
-    badge:  "#A1A1AA",
-    bg:     "#09090B",
-    border: "#3F3F46",
-    text:   "#FAFAFA",
-    icon:   "❓",
-    label:  "INSUFFICIENT",
+    badge:  "var(--text-muted)",
+    bg:     "var(--surface)",
+    border: "var(--border)",
+    text:   "var(--text)",
+    icon:   "●",
+    label:  "Insufficient",
   },
 };
 
+// Maps a verdict to the v-chip status modifier used across the UI.
+export function verdictChipClass(verdict: string): string {
+  switch (verdict) {
+    case "SUPPORTED":
+      return "is-pass";
+    case "CONTRADICTED":
+      return "is-fail";
+    case "EVIDENCE_INCONCLUSIVE":
+      return "is-accent";
+    default:
+      return "is-warn";
+  }
+}
+
 export function confidenceColor(score: number): string {
-  if (score >= 0.80) return "#22c55e";
-  if (score >= 0.60) return "#DFE104";
-  return "#ef4444";
+  if (score >= 0.80) return "var(--success)";
+  if (score >= 0.60) return "var(--accent)";
+  return "var(--danger)";
 }
 
 export type AuthorityTierKey = "tier1" | "tier2" | "tier3" | "tier4";
@@ -73,28 +84,28 @@ export const AUTHORITY_TIERS: Record<
   tier1: {
     label: "Tier 1 · Primary Evidence",
     min: 0.88,
-    color: "#DFE104",
+    color: "var(--accent)",
     description: "Peer-reviewed research papers, RCTs, systematic reviews",
     emoji: "📄",
   },
   tier2: {
     label: "Tier 2 · Global Guideline",
     min: 0.75,
-    color: "#FAFAFA",
+    color: "var(--success)",
     description: "Global clinical guidelines and disease reports (e.g. WHO)",
     emoji: "🏥",
   },
   tier3: {
     label: "Tier 3 · India-Specific Guideline",
     min: 0.60,
-    color: "#A1A1AA",
+    color: "var(--text-muted)",
     description: "India-specific guidelines (ICMR, AIIMS, national bodies)",
     emoji: "🇮🇳",
   },
   tier4: {
     label: "Tier 4 · Review / Secondary",
     min: 0.0,
-    color: "#3F3F46",
+    color: "var(--text-faint)",
     description: "Review articles, secondary literature, expert opinion",
     emoji: "📚",
   },
@@ -108,11 +119,11 @@ export function authorityTier(authorityScore: number): AuthorityTierKey {
 }
 
 export const APP_COLORS = {
-  primary:    "#09090B",
-  secondary:  "#DFE104",
-  surface:    "#27272A",
-  background: "#09090B",
-  border:     "#3F3F46",
-  text:       "#FAFAFA",
-  muted:      "#A1A1AA",
+  primary:    "var(--bg)",
+  secondary:  "var(--accent)",
+  surface:    "var(--surface-2)",
+  background: "var(--bg)",
+  border:     "var(--border)",
+  text:       "var(--text)",
+  muted:      "var(--text-muted)",
 };

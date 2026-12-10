@@ -1,11 +1,10 @@
-// ClaimCard — one claim with its verdict, evidence strength, confidence,
-// and (expandable) reasoning + supporting/contradicting sources.
+// ClaimCard — one claim with verdict, evidence strength, confidence and
+// (expandable) reasoning + supporting / contradicting sources.
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { VERDICT_COLORS, type VerdictKey } from "@/constants/colors";
 import type { ClaimVerdictResponse } from "@/types/api";
-import { cn } from "@/lib/utils";
 import { VerdictBadge } from "./VerdictBadge";
 import { ConfidenceBar } from "./ConfidenceBar";
 import { SourceChip } from "./SourceChip";
@@ -16,10 +15,10 @@ interface Props {
   defaultOpen?: boolean;
 }
 
-const STRENGTH_ICON: Record<string, string> = {
-  Strong:   "🟢",
-  Moderate: "🟡",
-  Weak:     "🔴",
+const STRENGTH_CHIP: Record<string, string> = {
+  Strong:   "is-pass",
+  Moderate: "is-accent",
+  Weak:     "is-fail",
 };
 
 export function ClaimCard({ claim, index, defaultOpen = false }: Props) {
@@ -28,38 +27,38 @@ export function ClaimCard({ claim, index, defaultOpen = false }: Props) {
 
   return (
     <div
-      className={cn(
-        "bg-[#09090B] border-2 border-[#3F3F46] rounded-none mb-4 transition-colors duration-300 hover:border-[#DFE104]",
-      )}
-      style={{ borderLeft: `6px solid ${cfg.badge}` }}
+      className="card mb-4"
+      style={{ borderLeft: `2px solid ${cfg.badge}` }}
     >
-      <div className="p-6 md:p-8">
+      <div className="p-5 md:p-6">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-[#A1A1AA] shrink-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
               {claim.claim_id}
               {typeof index === "number" && ` · #${index + 1}`}
             </span>
             <VerdictBadge verdict={claim.verdict} size="sm" />
-            <span className="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
-              {STRENGTH_ICON[claim.evidence_strength] ?? "⚪"} {claim.evidence_strength} evidence
+            <span className={`v-chip ${STRENGTH_CHIP[claim.evidence_strength] ?? "is-warn"}`}>
+              <span className="dot" />
+              {claim.evidence_strength}
             </span>
             {claim.is_priority && (
-              <span className="text-xs font-bold uppercase tracking-wider text-black bg-[#DFE104] px-2 py-0.5">
+              <span className="v-chip is-accent">
+                <span className="dot" />
                 Safety-critical
               </span>
             )}
           </div>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="h-11 w-11 border-2 border-[#3F3F46] flex items-center justify-center text-[#FAFAFA] hover:bg-[#DFE104] hover:text-black hover:border-[#DFE104] shrink-0 transition-colors duration-300"
+            className="icon-btn shrink-0"
             aria-label={open ? "Collapse details" : "Expand details"}
           >
-            {open ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+            {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
           </button>
         </div>
 
-        <p className="mt-4 text-lg md:text-xl font-medium text-[#FAFAFA] leading-tight">
+        <p className="mt-4 text-[17px] font-medium leading-snug text-[var(--text-strong)]">
           {claim.claim_text}
         </p>
 
@@ -69,16 +68,23 @@ export function ClaimCard({ claim, index, defaultOpen = false }: Props) {
       </div>
 
       {open && (
-        <div className="border-t-2 border-[#3F3F46] bg-[#27272A]/40 p-6 md:p-8 space-y-4">
-          <p className="text-base text-[#A1A1AA] leading-tight">
-            <span className="font-bold uppercase text-xs tracking-widest text-[#DFE104] mr-2">Reasoning:</span>
+        <div
+          className="space-y-4 border-t p-5 md:p-6"
+          style={{ borderColor: "var(--border)", background: "var(--surface-2)" }}
+        >
+          <p className="text-[14px] leading-relaxed text-[var(--text-muted)]">
+            <span className="mono mr-2 text-[11px] uppercase tracking-[0.08em] text-[var(--accent-ink)]">
+              Reasoning
+            </span>
             {claim.reasoning}
           </p>
 
           {typeof claim.nli_score === "number" && (
-            <p className="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
-              <span className="text-[#FAFAFA]">NLI entailment (best chunk): </span>
-              {(claim.nli_score * 100).toFixed(1)}%
+            <p className="mono text-[12px] text-[var(--text-muted)]">
+              NLI entailment (best chunk):{" "}
+              <span className="text-[var(--text-strong)]">
+                {(claim.nli_score * 100).toFixed(1)}%
+              </span>
             </p>
           )}
 
@@ -89,19 +95,21 @@ export function ClaimCard({ claim, index, defaultOpen = false }: Props) {
             .map(({ s, role }, i) => (
               <blockquote
                 key={i}
-                className="text-sm text-[#A1A1AA] border-l-4 pl-4 italic"
-                style={{ borderColor: role === "supporting" ? "#22c55e" : "#ef4444" }}
+                className="border-l-2 pl-4 text-[13px] italic text-[var(--text-muted)]"
+                style={{
+                  borderColor: role === "supporting" ? "var(--success)" : "var(--danger)",
+                }}
               >
                 “{s.excerpt}{(s.excerpt?.length ?? 0) >= 300 ? "…" : ""}”
-                <span className="not-italic text-[#FAFAFA] font-bold"> — {s.source_name}{s.year ? ` (${s.year})` : ""}</span>
+                <span className="font-medium not-italic text-[var(--text)]">
+                  {" "}— {s.source_name}{s.year ? ` (${s.year})` : ""}
+                </span>
               </blockquote>
             ))}
 
           {claim.supporting_evidence.length > 0 && (
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA] mb-2">
-                Supporting sources ({claim.supporting_evidence.length})
-              </p>
+              <p className="eyebrow mb-2">Supporting sources ({claim.supporting_evidence.length})</p>
               <div className="flex flex-wrap gap-1">
                 {claim.supporting_evidence.map((s, i) => (
                   <SourceChip key={i} source={s} role="supporting" />
@@ -112,7 +120,7 @@ export function ClaimCard({ claim, index, defaultOpen = false }: Props) {
 
           {claim.contradicting_evidence.length > 0 && (
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA] mb-2">
+              <p className="eyebrow mb-2">
                 Contradicting sources ({claim.contradicting_evidence.length})
               </p>
               <div className="flex flex-wrap gap-1">

@@ -1,8 +1,6 @@
-// VerdictBadge — small coloured pill showing a verdict.
-// The label and icon are looked up from VERDICT_COLORS so the brief's
-// colour palette stays in one place.
+// VerdictBadge — pill status indicator for a claim verdict.
 
-import { VERDICT_COLORS, type VerdictKey } from "@/constants/colors";
+import { VERDICT_COLORS, verdictChipClass, type VerdictKey } from "@/constants/colors";
 import type { Verdict } from "@/types/api";
 import { cn } from "@/lib/utils";
 
@@ -17,17 +15,13 @@ export function VerdictBadge({ verdict, size = "md", className }: Props) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-none font-bold uppercase tracking-wider whitespace-nowrap border-2",
-        size === "sm" ? "px-2 py-0.5 text-xs" : "px-3 py-1 text-sm",
+        "v-chip",
+        verdictChipClass(verdict),
+        size === "sm" ? "text-[11px]" : "",
         className,
       )}
-      style={{
-        background: "#09090B",
-        color: cfg.badge,
-        borderColor: cfg.border,
-      }}
     >
-      <span aria-hidden>{cfg.icon}</span>
+      <span className="dot" style={{ background: cfg.badge }} />
       {cfg.label}
     </span>
   );

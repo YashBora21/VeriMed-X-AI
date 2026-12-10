@@ -1,10 +1,10 @@
-// SessionHistory — list past sessions, click "Open" to re-load a result.
+// SessionHistory — list past sessions in a dense, monospaced table.
 
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, Beaker, ChevronRight, Search as SearchIcon, X } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, Search as SearchIcon, X } from "lucide-react";
 import { useSessions } from "@/hooks/useApi";
-import { pct, formatMs, timeAgo, shortSessionId } from "@/lib/utils";
+import { cn, pct, formatMs, timeAgo, shortSessionId } from "@/lib/utils";
 
 export function SessionHistoryPage() {
   const [filter, setFilter] = useState("");
@@ -19,107 +19,116 @@ export function SessionHistoryPage() {
 
   return (
     <div className="space-y-8">
-      <div className="border-2 border-[#3F3F46] bg-[#09090B] p-6 md:p-8">
+      <div className="card p-5 md:p-6">
         <div className="relative">
-          <SearchIcon size={18} className="absolute left-0 top-1/2 -translate-y-1/2 text-[#A1A1AA]" />
+          <SearchIcon size={16} className="absolute left-0 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="text"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
             placeholder="Filter sessions by query…"
-            className="input pl-8 text-xl md:text-2xl font-bold"
+            className="input pl-7 text-[20px] font-medium md:text-[22px]"
           />
           {filter && (
             <button
               onClick={() => setFilter("")}
-              className="absolute right-0 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center text-[#A1A1AA] hover:text-[#DFE104]"
+              className="absolute right-0 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center text-[var(--text-muted)] hover:text-[var(--accent-ink)]"
               aria-label="Clear"
             >
-              <X size={16} />
+              <X size={15} />
             </button>
           )}
         </div>
-        <p className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA] mt-4">
+        <p className="mono mt-4 text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
           {data ? `${filtered.length} of ${data.total} session${data.total === 1 ? "" : "s"}` : "Loading…"}
         </p>
       </div>
 
       {isError && (
-        <div className="border-2 border-[#ef4444] p-6 text-sm text-[#ef4444]">
+        <div className="card p-5 text-[13px]" style={{ borderColor: "var(--danger)", color: "var(--danger)" }}>
           Failed: {(error as Error).message}
         </div>
       )}
 
       {isLoading && (
-        <div className="border-2 border-[#3F3F46] p-8 text-sm font-bold uppercase tracking-widest text-[#A1A1AA]">
-          Loading sessions…
-        </div>
+        <div className="card p-6 text-[13px] text-[var(--text-muted)]">Loading sessions…</div>
       )}
 
-      <div className="grid grid-cols-1 gap-px bg-[#3F3F46] border-2 border-[#3F3F46]">
-        {filtered.map((s, idx) => (
-          <article
+      <div className="card overflow-hidden">
+        <div
+          className="hidden grid-cols-[90px_1fr_110px_110px_120px] gap-4 border-b px-5 py-3 md:grid"
+          style={{ borderColor: "var(--border)" }}
+        >
+          <span className="eyebrow">Status</span>
+          <span className="eyebrow">Query</span>
+          <span className="eyebrow">Claims</span>
+          <span className="eyebrow">Latency</span>
+          <span className="eyebrow text-right">Session</span>
+        </div>
+
+        {filtered.map((s) => (
+          <div
             key={s.session_id}
-            className="bg-[#09090B] p-6 md:p-8 group hover:bg-[#DFE104] transition-colors duration-300"
+            className="grid grid-cols-1 gap-3 border-b px-5 py-4 transition-colors last:border-b-0 hover:bg-[var(--row-hover)] md:grid-cols-[90px_1fr_110px_110px_120px] md:items-center md:gap-4"
+            style={{ borderColor: "var(--border)" }}
           >
-            <div className="flex flex-col sm:flex-row sm:items-center gap-6">
-              <div className="flex items-start gap-5 flex-1 min-w-0">
-                <span
-                  aria-hidden="true"
-                  className="text-4xl md:text-5xl font-bold leading-none text-[#27272A] group-hover:text-black/30 shrink-0 transition-colors duration-300"
-                >
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <div className="w-11 h-11 border-2 border-[#3F3F46] group-hover:border-black text-[#DFE104] group-hover:text-black flex items-center justify-center shrink-0 transition-colors duration-300">
-                  <Beaker size={18} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-lg md:text-2xl font-bold tracking-tight text-[#FAFAFA] group-hover:text-black group-hover:translate-x-2 transition-all duration-300 truncate">
-                    "{s.query}"
-                  </p>
-                  <p className="text-xs md:text-sm font-bold uppercase tracking-wider text-[#A1A1AA] group-hover:text-black/80 mt-2 flex flex-wrap items-center gap-2 transition-colors duration-300">
-                    <span>{s.claim_count} claim{s.claim_count === 1 ? "" : "s"}</span>
-                    <span>·</span>
-                    <span>{pct(s.overall_confidence)} confidence</span>
-                    <span>·</span>
-                    {s.has_conflict ? (
-                      <span className="text-[#DFE104] group-hover:text-black inline-flex items-center gap-1">
-                        <AlertTriangle size={12} /> Conflict detected
-                      </span>
-                    ) : (
-                      <span className="text-[#22c55e] group-hover:text-black">No conflict</span>
-                    )}
-                    {s.reflection_count > 0 && (
-                      <>
-                        <span>·</span>
-                        <span className="text-[#DFE104] group-hover:text-black">{s.reflection_count} reflection{s.reflection_count === 1 ? "" : "s"}</span>
-                      </>
-                    )}
-                  </p>
-                  <p className="text-xs font-bold uppercase tracking-widest text-[#A1A1AA] group-hover:text-black/70 mt-1.5 transition-colors duration-300">
-                    {timeAgo(s.created_at)} · Session: <span>{shortSessionId(s.session_id)}</span> · {formatMs(s.processing_time_ms)}
-                  </p>
-                </div>
-              </div>
+            <div className="flex items-center gap-2">
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ background: s.has_conflict ? "var(--warn)" : "var(--success)" }}
+              />
+              <span className={cn("v-chip", s.has_conflict ? "is-warn" : "is-pass")}>
+                <span className="dot" />
+                {s.has_conflict ? "Conflict" : "Clean"}
+              </span>
+            </div>
+
+            <div className="min-w-0">
               <Link
                 to={`/query?session_id=${encodeURIComponent(s.session_id)}`}
-                className="inline-flex items-center justify-center gap-2 border-2 border-[#3F3F46] group-hover:border-black group-hover:bg-black group-hover:text-[#DFE104] px-6 h-12 text-xs md:text-sm font-bold uppercase tracking-tighter text-[#FAFAFA] shrink-0 transition-colors duration-300 self-start sm:self-center"
+                className="block truncate text-[15px] font-medium text-[var(--text-strong)] hover:text-[var(--accent-ink)]"
+              >
+                "{s.query}"
+              </Link>
+              <p className="mono mt-1 text-[10px] uppercase tracking-[0.05em] text-[var(--text-muted)]">
+                {timeAgo(s.created_at)} · {pct(s.overall_confidence)} confidence
+                {s.reflection_count > 0 && <> · {s.reflection_count} reflection{s.reflection_count === 1 ? "" : "s"}</>}
+              </p>
+            </div>
+
+            <div className="mono text-[12px] text-[var(--text)]">
+              <span className="md:hidden text-[var(--text-muted)]">Claims: </span>{s.claim_count}
+            </div>
+            <div className="mono text-[12px] text-[var(--text-muted)]">
+              <span className="md:hidden">Latency: </span>{formatMs(s.processing_time_ms)}
+            </div>
+            <div className="flex items-center justify-between gap-2 md:justify-end">
+              <span className="mono text-[11px] text-[var(--text-muted)]">{shortSessionId(s.session_id)}</span>
+              <Link
+                to={`/query?session_id=${encodeURIComponent(s.session_id)}`}
+                className="icon-btn h-8 w-8"
                 title="Open this session"
               >
-                Open <ChevronRight size={16} />
+                <ArrowUpRight size={14} />
               </Link>
             </div>
-          </article>
+          </div>
         ))}
 
         {!isLoading && filtered.length === 0 && (
-          <div className="bg-[#09090B] p-12 text-center text-sm font-bold uppercase tracking-widest text-[#A1A1AA]">
+          <div className="p-12 text-center text-[13px] text-[var(--text-muted)]">
             {data?.total === 0
               ? "No sessions yet. Run a query to populate the history."
               : "No sessions match this filter."}
           </div>
         )}
       </div>
+
+      {filtered.some((s) => s.has_conflict) && (
+        <p className="mono flex items-center gap-2 text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
+          <AlertTriangle size={12} style={{ color: "var(--warn)" }} /> Sessions flagged for evidence conflict
+        </p>
+      )}
     </div>
   );
 }

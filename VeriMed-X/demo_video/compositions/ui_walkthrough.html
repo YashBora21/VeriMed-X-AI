@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VeriMed-X Interactive UI Walkthrough</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1920px; height: 1080px; overflow: hidden;
+      background: #f8fafc;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #root {
+      position: relative; width: 1920px; height: 1080px; overflow: hidden;
+      background: #f8fafc;
+    }
+    .camera {
+      position: relative; width: 1920px; height: 1080px;
+      transform-origin: 35% 30%;
+      will-change: transform;
+    }
+    .screen {
+      position: absolute; inset: 0;
+      width: 1920px; height: 1080px;
+      object-fit: cover; object-position: top left;
+      opacity: 0;
+    }
+    .cursor {
+      position: absolute; left: 0; top: 0;
+      width: 26px; height: 26px; margin-left: -13px; margin-top: -13px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.25); border: 2.5px solid #2563eb;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
+      pointer-events: none; z-index: 30;
+      opacity: 0;
+    }
+    .ripple {
+      position: absolute; left: 0; top: 0;
+      width: 46px; height: 46px; margin-left: -23px; margin-top: -23px;
+      border-radius: 50%;
+      border: 3px solid #2563eb; pointer-events: none; z-index: 29;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="ui_walkthrough" data-width="1920" data-height="1080" data-fps="30" data-duration="179.5">
+    <div id="camera" class="camera">
+      <img id="s_dash" class="screen" src="../assets/ui_live/01_dashboard.png" alt="Dashboard" />
+      <img id="s_q_empty" class="screen" src="../assets/ui_live/02_query_empty.png" alt="Medical Query" />
+      <img id="s_q_typing" class="screen" src="../assets/ui_live/03a_query_typing.png" alt="Typing Query" />
+      <img id="s_q_typed" class="screen" src="../assets/ui_live/03_query_typed.png" alt="Query Typed" />
+      <img id="s_q_res" class="screen" src="../assets/ui_live/04_query_result.png" alt="Query Result" />
+      <img id="s_q_exp" class="screen" src="../assets/ui_live/05_query_claim_expanded.png" alt="Expanded Claim Evidence" />
+      <img id="s_claims" class="screen" src="../assets/ui_live/06_claim_explorer.png" alt="Claim Explorer" />
+      <img id="s_eval" class="screen" src="../assets/ui_live/07_evaluation.png" alt="Evaluation" />
+      <img id="s_hist" class="screen" src="../assets/ui_live/08_session_history.png" alt="Session History" />
+      <img id="s_src" class="screen" src="../assets/ui_live/09_source_explorer.png" alt="Source Explorer" />
+      <img id="s_mon" class="screen" src="../assets/ui_live/10_system_monitor.png" alt="System Monitor" />
+      <div id="cursor" class="cursor"></div>
+      <div id="ripple" class="ripple"></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    function clickAt(t, x, y) {
+      tl.to("#cursor", { x, y, duration: 0.9, ease: "power2.inOut" }, t - 0.95)
+        .set("#ripple", { x, y, opacity: 1, scale: 0.3 }, t)
+        .to("#ripple", { scale: 1.5, opacity: 0, duration: 0.45, ease: "power1.out" }, t);
+    }
+
+    function zoomIn(t, ox, oy, scale = 1.26, dur = 1.6) {
+      tl.set("#camera", { transformOrigin: `${ox}% ${oy}%` }, t - 0.05)
+        .to("#camera", { scale, duration: dur, ease: "power2.inOut" }, t);
+    }
+
+    function zoomOut(t, dur = 1.4) {
+      tl.to("#camera", { scale: 1.0, duration: dur, ease: "power2.inOut" }, t);
+    }
+
+    function showOnly(t, id) {
+      tl.set(".screen", { opacity: 0 }, t)
+        .set(id, { opacity: 1 }, t);
+    }
+
+    // 0.0 - 32.0s: 01_problem -> Dashboard overview
+    tl.set("#s_dash", { opacity: 1 })
+      .set("#cursor", { x: 420, y: 220 })
+      .to("#cursor", { opacity: 1, duration: 0.4 }, 0.5);
+    zoomIn(4.0, 35, 22, 1.24, 1.8);
+    zoomOut(15.5, 1.4);
+    zoomIn(18.5, 38, 56, 1.24, 1.8);
+    zoomOut(29.8, 1.4);
+
+    // 32.0 - 72.0s: 02_implemented -> Source Explorer, System Monitor, Claim Explorer
+    clickAt(32.5, 120, 294);
+    showOnly(32.7, "#s_src");
+    zoomIn(34.5, 35, 30, 1.28, 1.6);
+    zoomOut(41.5, 1.3);
+
+    clickAt(43.5, 120, 328);
+    showOnly(43.7, "#s_mon");
+    zoomIn(45.5, 32, 32, 1.28, 1.6);
+    zoomOut(54.0, 1.3);
+
+    clickAt(56.0, 120, 190);
+    showOnly(56.2, "#s_claims");
+    zoomIn(58.0, 38, 34, 1.26, 1.6);
+    zoomOut(70.0, 1.3);
+
+    // 72.0 - 132.0s: 03_architecture -> Source Tiers -> Medical Query Results -> Expanded C001 Evidence
+    clickAt(72.2, 120, 294);
+    showOnly(72.4, "#s_src");
+    zoomIn(74.2, 35, 55, 1.26, 1.6);
+    zoomOut(85.5, 1.3);
+
+    clickAt(87.5, 120, 155);
+    showOnly(87.7, "#s_q_res");
+    zoomIn(89.5, 38, 40, 1.28, 1.6);
+    zoomOut(105.5, 1.3);
+
+    clickAt(107.8, 770, 495);
+    showOnly(108.0, "#s_q_exp");
+    zoomIn(109.5, 40, 58, 1.28, 1.6);
+    zoomOut(129.8, 1.3);
+
+    // 132.0 - 179.5s: 04_walkthrough -> Live Typing -> Verify -> Results & Expanded -> Claim Explorer -> Evaluation -> Session History
+    clickAt(132.1, 120, 155);
+    showOnly(132.3, "#s_q_empty");
+    tl.to("#cursor", { x: 450, y: 170, duration: 0.9, ease: "power2.inOut" }, 132.8);
+    zoomIn(133.5, 30, 18, 1.26, 1.2);
+    showOnly(134.8, "#s_q_typing");
+    showOnly(135.8, "#s_q_typed");
+    clickAt(137.0, 182, 244);
+    zoomOut(138.2, 1.2);
+
+    showOnly(140.0, "#s_q_res");
+    zoomIn(141.5, 38, 38, 1.24, 1.4);
+    zoomOut(145.5, 1.1);
+
+    clickAt(147.0, 770, 495);
+    showOnly(147.2, "#s_q_exp");
+    zoomIn(148.5, 40, 58, 1.26, 1.4);
+    zoomOut(153.0, 1.1);
+
+    clickAt(154.5, 120, 190);
+    showOnly(154.7, "#s_claims");
+    zoomIn(156.2, 38, 35, 1.26, 1.4);
+    zoomOut(163.5, 1.1);
+
+    clickAt(165.0, 120, 224);
+    showOnly(165.2, "#s_eval");
+    zoomIn(166.8, 40, 42, 1.24, 1.4);
+    zoomOut(172.0, 1.1);
+
+    clickAt(173.5, 120, 258);
+    showOnly(173.7, "#s_hist");
+    zoomIn(175.0, 28, 30, 1.22, 1.2);
+    zoomOut(178.0, 1.0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["ui_walkthrough"] = tl;
+  </script>
+</body>
+</html>

@@ -1,0 +1,658 @@
+{
+  "version": 1,
+  "historyId": "a21a832f-1605-4de2-98c9-4472e0d6487d",
+  "currentRevision": "a8552ef5-28ac-4db4-9fac-bb95b42ec312",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\97\\97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "CLAUDE.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\97\\97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "compositions/scene_01_problem.html": {
+      "hash": "31a80bd35dc30d0311fd47e6a01c537a75364b5bec6837769bea5ccef12c26a8",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\31\\31a80bd35dc30d0311fd47e6a01c537a75364b5bec6837769bea5ccef12c26a8"
+    },
+    "compositions/scene_02_implemented.html": {
+      "hash": "c1b728106dfdb35634aeeac2d292551fe7734c12fc8223822c2d1112e94170ca",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\c1\\c1b728106dfdb35634aeeac2d292551fe7734c12fc8223822c2d1112e94170ca"
+    },
+    "compositions/scene_03_architecture.html": {
+      "hash": "2ec77a618fae5b3fa9205957a97da9d77de7c55c499fd0c60ffd6118cd0e9a83",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\2e\\2ec77a618fae5b3fa9205957a97da9d77de7c55c499fd0c60ffd6118cd0e9a83"
+    },
+    "compositions/scene_04_walkthrough.html": {
+      "hash": "7140fc9fae1e015dba0da25f640aded387e163e7bede1f071062c42ea468a38c",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\71\\7140fc9fae1e015dba0da25f640aded387e163e7bede1f071062c42ea468a38c"
+    },
+    "compositions/scene_05_closing.html": {
+      "hash": "e5575cbca13b136cac122b4986784c20d5bb8f6f0cec6bd3e15982a02b5ae78c",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\e5\\e5575cbca13b136cac122b4986784c20d5bb8f6f0cec6bd3e15982a02b5ae78c"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "0954709644d08faa49444526f06c1260c9d198f9cc679181188aa23e858cc0c7",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\09\\0954709644d08faa49444526f06c1260c9d198f9cc679181188aa23e858cc0c7"
+    },
+    "meta.json": {
+      "hash": "a9a49b106271fdeeb5408da7b29f770995c2f2130715c75ffe06e7ff9caa5196",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\a9\\a9a49b106271fdeeb5408da7b29f770995c2f2130715c75ffe06e7ff9caa5196"
+    },
+    "package.json": {
+      "hash": "40667550f3a597ab50f3c2546a603003efd9035d2406c17f68bdd79c241e5f88",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\40\\40667550f3a597ab50f3c2546a603003efd9035d2406c17f68bdd79c241e5f88"
+    },
+    "assets/audio/01_problem.wav": {
+      "hash": "97120de7e257f12047644c9bed77e8aaf73c8636d489897961c73adf76c3f5ca",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\97\\97120de7e257f12047644c9bed77e8aaf73c8636d489897961c73adf76c3f5ca"
+    },
+    "assets/audio/02_implemented.wav": {
+      "hash": "affa968c7395b16e2a7107e09d233cd4e8dbe5b33b5619eb7d18b3e770cdab81",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\af\\affa968c7395b16e2a7107e09d233cd4e8dbe5b33b5619eb7d18b3e770cdab81"
+    },
+    "assets/audio/03_architecture.wav": {
+      "hash": "7ae109d8a89dc2f30cae342696491e1633ff24c67558b727828d1c4993e2af44",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\7a\\7ae109d8a89dc2f30cae342696491e1633ff24c67558b727828d1c4993e2af44"
+    },
+    "assets/audio/04_walkthrough.wav": {
+      "hash": "4ef3f654a15f1df1c03fb0328f3446c5c75b7d3f23a32466c0e43e6af4e415fb",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\4e\\4ef3f654a15f1df1c03fb0328f3446c5c75b7d3f23a32466c0e43e6af4e415fb"
+    },
+    "assets/ui/ui_01_home.png": {
+      "hash": "e82765a22745b84ebf545674df471e735230fab6850605be457dfa5e17899455",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\e8\\e82765a22745b84ebf545674df471e735230fab6850605be457dfa5e17899455"
+    },
+    "assets/ui/ui_04_dashboard.png": {
+      "hash": "7a8a027024fd5d7714234eeec18f3941ad610a425617faaf6547e8553b308c5f",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\7a\\7a8a027024fd5d7714234eeec18f3941ad610a425617faaf6547e8553b308c5f"
+    },
+    "assets/ui/ui_05_medical_query.png": {
+      "hash": "59772eb4d274f8cfe9f003310a077999ca521031d0d210cae5fd02cda42fd994",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\59\\59772eb4d274f8cfe9f003310a077999ca521031d0d210cae5fd02cda42fd994"
+    },
+    "assets/ui/ui_06_claim_explorer.png": {
+      "hash": "44e3a166ab8e7f2a1a681bd3f8ea1dae459a3b5d17e11c3e8c5777d43bbed64a",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\44\\44e3a166ab8e7f2a1a681bd3f8ea1dae459a3b5d17e11c3e8c5777d43bbed64a"
+    },
+    "assets/ui/ui_07_evaluation.png": {
+      "hash": "9c1885eeb3cf53bc63c93f322774ecce15bd33b7b097077f6cc12ad2be8b0259",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\9c\\9c1885eeb3cf53bc63c93f322774ecce15bd33b7b097077f6cc12ad2be8b0259"
+    },
+    "assets/ui/ui_08_session_history.png": {
+      "hash": "a2421f9a9a07c93af2980098124b08188757f7538e3af33e9e92cdc47f28b358",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\a2\\a2421f9a9a07c93af2980098124b08188757f7538e3af33e9e92cdc47f28b358"
+    },
+    "assets/ui/ui_query_empty.png": {
+      "hash": "c94836e7e0aca4b0430132c463e6f89f3afe8ee07190f739038232333289814b",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\c9\\c94836e7e0aca4b0430132c463e6f89f3afe8ee07190f739038232333289814b"
+    },
+    "assets/ui/ui_query_result.png": {
+      "hash": "54536bde0612972acfb246d7c3942181832bc50ea088525a2579688adb59799e",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\54\\54536bde0612972acfb246d7c3942181832bc50ea088525a2579688adb59799e"
+    },
+    "assets/ui/ui_query_typed.png": {
+      "hash": "a3dea550954d6682f812fdc4556ede7c1fb4dcb918da71a8f2eda175261a0099",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\a3\\a3dea550954d6682f812fdc4556ede7c1fb4dcb918da71a8f2eda175261a0099"
+    },
+    "capture_ui.mjs": {
+      "hash": "3b3cd2844a694437248713d717048a67f6857c21dafd29259daf9f201087592b",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\3b\\3b3cd2844a694437248713d717048a67f6857c21dafd29259daf9f201087592b"
+    },
+    "assets/ui/ui_query_claims.png": {
+      "hash": "253ff4cd28b05c7f414f8857e096e57fa50feb57916402928d2eed1dd52d83f0",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\25\\253ff4cd28b05c7f414f8857e096e57fa50feb57916402928d2eed1dd52d83f0"
+    },
+    "assets/audio/01_dashboard.mp3": {
+      "hash": "405a85f0815870ec5fb6af3cbc0ce127d9ead3e20c9eb1bc4983b13aaf780e92",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\40\\405a85f0815870ec5fb6af3cbc0ce127d9ead3e20c9eb1bc4983b13aaf780e92"
+    },
+    "assets/audio/02_query.mp3": {
+      "hash": "fc9abae5dbba3242edb98a6141737e57e6c14b1a7e6c14f6458b26bc33dd5b1f",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\fc\\fc9abae5dbba3242edb98a6141737e57e6c14b1a7e6c14f6458b26bc33dd5b1f"
+    },
+    "assets/audio/03_claims.mp3": {
+      "hash": "454af128fe60fbcaa50c08b56fc13ddc7b5e4fb3b0990a64d38a3b450c982d3d",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\45\\454af128fe60fbcaa50c08b56fc13ddc7b5e4fb3b0990a64d38a3b450c982d3d"
+    },
+    "assets/audio/04_history.mp3": {
+      "hash": "9fbf3088fe71f7f887aaed7668ff5be7fee165ae520607c7a41536fb1d0d2670",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\9f\\9fbf3088fe71f7f887aaed7668ff5be7fee165ae520607c7a41536fb1d0d2670"
+    },
+    "assets/audio/05_evaluation.mp3": {
+      "hash": "43e703dd143ae8ee4bc35c71a9d76739f7575010c66ed78baf788840c6477f28",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\43\\43e703dd143ae8ee4bc35c71a9d76739f7575010c66ed78baf788840c6477f28"
+    },
+    "assets/screens/01_dashboard.png": {
+      "hash": "d0039145e694e5acec1f6e622e0dab1ec57fd22754f7fce042f636eb92fbfef7",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\d0\\d0039145e694e5acec1f6e622e0dab1ec57fd22754f7fce042f636eb92fbfef7"
+    },
+    "assets/screens/02_query.png": {
+      "hash": "14d5ac773bbc40b8e4c850d575e589898e5603a77c9a734098807416515ac7d1",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\14\\14d5ac773bbc40b8e4c850d575e589898e5603a77c9a734098807416515ac7d1"
+    },
+    "assets/screens/03_claims.png": {
+      "hash": "01943ee35c88bc696abb14ad920c4b3ee7af61e813b6a5e65e8d7f64a9e6b993",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\01\\01943ee35c88bc696abb14ad920c4b3ee7af61e813b6a5e65e8d7f64a9e6b993"
+    },
+    "assets/screens/04_history.png": {
+      "hash": "70bb78b12a147e016ea0c7beb9c0226fb2e4e62039b5e99aae155984b70ae168",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\70\\70bb78b12a147e016ea0c7beb9c0226fb2e4e62039b5e99aae155984b70ae168"
+    },
+    "assets/screens/05_evaluation.png": {
+      "hash": "942784373f27a80f0d60f4df7431eb9ebda10ccd27b693f05ec1fbac14900bdc",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\94\\942784373f27a80f0d60f4df7431eb9ebda10ccd27b693f05ec1fbac14900bdc"
+    },
+    "assets/audio_human/01_dashboard.mp3": {
+      "hash": "af58b7c374021ab71818f5da5d75a3f164fee08c91e8f5b709f40ed078d54c4f",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\af\\af58b7c374021ab71818f5da5d75a3f164fee08c91e8f5b709f40ed078d54c4f"
+    },
+    "assets/audio_human/02_query_input.mp3": {
+      "hash": "95e59e7e07e3c73832c3ba87fe7a9e8e8ca2ed2672bd29deab3ac4108d584e16",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\95\\95e59e7e07e3c73832c3ba87fe7a9e8e8ca2ed2672bd29deab3ac4108d584e16"
+    },
+    "assets/audio_human/03_query_results.mp3": {
+      "hash": "81ab4080d1f8c908914621bfaffbdfc740cd6a42e90c0b6ada7115219a807d83",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\81\\81ab4080d1f8c908914621bfaffbdfc740cd6a42e90c0b6ada7115219a807d83"
+    },
+    "assets/audio_human/04_claim_explorer.mp3": {
+      "hash": "dbfc1b2054c574f050139c3417a2a3d3e2f3264cde34323702babdec9c90ca88",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\db\\dbfc1b2054c574f050139c3417a2a3d3e2f3264cde34323702babdec9c90ca88"
+    },
+    "assets/audio_human/05_evaluation.mp3": {
+      "hash": "9537c70b86870738c12e794e3c373f1a902a0e1ffbe7821b028594d51b58e082",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\95\\9537c70b86870738c12e794e3c373f1a902a0e1ffbe7821b028594d51b58e082"
+    },
+    "assets/audio_human/06_history_closing.mp3": {
+      "hash": "b0faa9e2804f46e98c559487379dba0c6f3421af62f957ea26e904f4bbbb7634",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\b0\\b0faa9e2804f46e98c559487379dba0c6f3421af62f957ea26e904f4bbbb7634"
+    },
+    "compositions/ui_walkthrough.html": {
+      "hash": "34ad66f65e672f5014cd6f1965e4d164be7dd5652f6ebd28ec7e2d1d918bd252",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\34\\34ad66f65e672f5014cd6f1965e4d164be7dd5652f6ebd28ec7e2d1d918bd252"
+    },
+    "generate_narration.py": {
+      "hash": "1bb534eff0b75a159d260fb9de93ad7f4c9539b8be74807081264d45b715c11c",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\1b\\1bb534eff0b75a159d260fb9de93ad7f4c9539b8be74807081264d45b715c11c"
+    },
+    "clone_voice_narration.py": {
+      "hash": "1b80eeea57c284dc11bc183207880215aa03db03fe1c8dc7c85e1abfe4cc1b6e",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\1b\\1b80eeea57c284dc11bc183207880215aa03db03fe1c8dc7c85e1abfe4cc1b6e"
+    },
+    "assets/ui_live/02_query_empty.png": {
+      "hash": "592d3626ae912e8926d82b3de582a12a4fae95c6b3e9a1a6881915b50e38ff27",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\59\\592d3626ae912e8926d82b3de582a12a4fae95c6b3e9a1a6881915b50e38ff27"
+    },
+    "assets/ui_live/03a_query_typing.png": {
+      "hash": "6d9a51f998a2d5799da465616f8454527874a819095b31f5fffb3911aeba37b6",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\6d\\6d9a51f998a2d5799da465616f8454527874a819095b31f5fffb3911aeba37b6"
+    },
+    "assets/ui_live/03_query_typed.png": {
+      "hash": "9a61dbda218e2d4b573aeb8091af3682340f3f0059de361971ab769d8503d89f",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\9a\\9a61dbda218e2d4b573aeb8091af3682340f3f0059de361971ab769d8503d89f"
+    },
+    "assets/ui_live/04_query_result.png": {
+      "hash": "dd20afde075f64297dda2d9e9467cd0f310d470d799b2b2a08c1bb90c19a35e7",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\dd\\dd20afde075f64297dda2d9e9467cd0f310d470d799b2b2a08c1bb90c19a35e7"
+    },
+    "assets/ui_live/05_query_claim_expanded.png": {
+      "hash": "2296309926c0b7b6d8ff54814167b7f50dac632256ebe7f18b75969f8d02c1f7",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\22\\2296309926c0b7b6d8ff54814167b7f50dac632256ebe7f18b75969f8d02c1f7"
+    },
+    "assets/ui_live/01_dashboard.png": {
+      "hash": "d8779bea56df94e62716f4237e80bb487a9ce88b136929d975a25d8f4a41f8fb",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\d8\\d8779bea56df94e62716f4237e80bb487a9ce88b136929d975a25d8f4a41f8fb"
+    },
+    "assets/ui_live/06_claim_explorer.png": {
+      "hash": "3aafb2210f758a6a7a1effd9bb6f9bd0499056b91141e1317cd1a46860dc404d",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\3a\\3aafb2210f758a6a7a1effd9bb6f9bd0499056b91141e1317cd1a46860dc404d"
+    },
+    "assets/ui_live/07_evaluation.png": {
+      "hash": "98fea0f6580f859cbe077409bfc5a9e857cbd46a3124b06537024e39fb8a8d9a",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\98\\98fea0f6580f859cbe077409bfc5a9e857cbd46a3124b06537024e39fb8a8d9a"
+    },
+    "assets/ui_live/08_session_history.png": {
+      "hash": "fbad46d62cbf281d6f49e26c1210f96c707b8879757effc9cf6a1218c8f795d9",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\fb\\fbad46d62cbf281d6f49e26c1210f96c707b8879757effc9cf6a1218c8f795d9"
+    },
+    "assets/ui_live/09_source_explorer.png": {
+      "hash": "231f264d297cf29b5201756c0b1b729e21d5534f22335678bb11115cf7bdbdb3",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\23\\231f264d297cf29b5201756c0b1b729e21d5534f22335678bb11115cf7bdbdb3"
+    },
+    "assets/ui_live/10_system_monitor.png": {
+      "hash": "c428db8003630f7d19dd5d45a0774c8987276855fc423d6135b259b490a62b07",
+      "content": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\c4\\c428db8003630f7d19dd5d45a0774c8987276855fc423d6135b259b490a62b07"
+    }
+  },
+  "revisions": {
+    "e04c4448-3191-4c21-9e36-fdcb4a6581e1": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796817802526,
+      "endedAt": 1796817802530,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\d2\\d26265cd4413e45b20435ccbe56780cbe84a0e991792eaeea81b6669f5c59622",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\f0\\f09df005a726499d55ea8cf6133949296ec121ff91b68be28fc42ac1d471065e"
+        }
+      }
+    },
+    "30a5ee06-2821-4452-9e1e-a6ad9a518471": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796817823744,
+      "endedAt": 1796817823775,
+      "files": {
+        "compositions/scene_01_problem.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\a7\\a73e209217c794c20cac228e8831d8589fd35aa69392a858b78d9dfba00e3600",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\69\\690583bc0d631f889182e9b36f07859115490149b566806045f528b23707143c"
+        },
+        "compositions/scene_02_implemented.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\7d\\7d7bcf3398d4eebb608927426f8ce1a85b9626e3f0b94b7a0c4818bb950d924a",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\8a\\8a1faa5ad9f1309b84bfcc986f26416889c971e084459e4c9ea618f23154ff43"
+        },
+        "compositions/scene_03_architecture.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\f5\\f539f6f1039fd6e77b53812ec6fbfd27dfcc4765ce7b7fc1d0286d98255c3e13",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\9f\\9f42b0a83be05b369f808b762fdad172902f1d7acd54b960dab1f5f946a51763"
+        },
+        "compositions/scene_04_walkthrough.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\0e\\0ecfcb794bfdd6e96851609674a853d8eb24e373c6b8575f6f93935632024c62",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\26\\26b5b89e0427954f99d2150a01402a43999b1078e0afeb2c91c68a8009481aaa"
+        },
+        "compositions/scene_05_closing.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\f1\\f12f2089fc3c3a1a6f8fd3cb6eec818311c1e0fb959c79996d38285dba864c5e",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\3d\\3db7c809ed8f6a159d670ec7421f79f0637a91df18509641c15835f15666423a"
+        }
+      }
+    },
+    "651b704d-b962-4540-bdc9-aaa1db31b5c8": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796823560870,
+      "endedAt": 1796823560971,
+      "files": {
+        "assets/ui/ui_01_home.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\e8\\e82765a22745b84ebf545674df471e735230fab6850605be457dfa5e17899455"
+        },
+        "assets/ui/ui_04_dashboard.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\e8\\e82765a22745b84ebf545674df471e735230fab6850605be457dfa5e17899455"
+        },
+        "assets/ui/ui_05_medical_query.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\59\\59772eb4d274f8cfe9f003310a077999ca521031d0d210cae5fd02cda42fd994"
+        },
+        "assets/ui/ui_06_claim_explorer.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\bf\\bfea6bd880d39cba28273b256de5a901dfa09db7644e4e4c6b2050b26061eb1e"
+        },
+        "assets/ui/ui_07_evaluation.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\91\\9131b9f79da8b967e3591cdc658c7bc1e32fae095c557d644304525eff6c8c65"
+        },
+        "assets/ui/ui_08_session_history.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\a2\\a2421f9a9a07c93af2980098124b08188757f7538e3af33e9e92cdc47f28b358"
+        },
+        "assets/ui/ui_query_empty.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\59\\59772eb4d274f8cfe9f003310a077999ca521031d0d210cae5fd02cda42fd994"
+        },
+        "assets/ui/ui_query_result.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\d7\\d73d7297414f451fa849399fb5db141eed90a834cdb5a8d8e3ee104df762b837"
+        },
+        "assets/ui/ui_query_typed.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\19\\196be62544ab7f16e7ae39079709a71bab735798df07f703c1f460980021b314"
+        },
+        "capture_ui.mjs": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\fa\\fa5393891fc963a72d33cb47ea9f3ebe24ca2df73a7712f67194f8c90bc322bb"
+        },
+        "compositions/scene_01_problem.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\69\\690583bc0d631f889182e9b36f07859115490149b566806045f528b23707143c",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\fe\\fe1ba297265c126a8b6bfeb986f971ed6c081246672ad0931edac2802dae899e"
+        },
+        "compositions/scene_02_implemented.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\8a\\8a1faa5ad9f1309b84bfcc986f26416889c971e084459e4c9ea618f23154ff43",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\3a\\3afe7036ab95c140051e4f3c3861cd0ee2d81e94629382a46d711ef6b09bf9cb"
+        },
+        "compositions/scene_03_architecture.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\9f\\9f42b0a83be05b369f808b762fdad172902f1d7acd54b960dab1f5f946a51763",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\34\\34b912d867ed75093db438e5991193c936ba754ecc5bc10401e5dec4dfb661b7"
+        },
+        "compositions/scene_04_walkthrough.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\26\\26b5b89e0427954f99d2150a01402a43999b1078e0afeb2c91c68a8009481aaa",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\c1\\c1d2527e1953d8440a7d387eaf50fe1f9b0a1b1a57dda4cbb0f65b824a8652fa"
+        },
+        "compositions/scene_05_closing.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\3d\\3db7c809ed8f6a159d670ec7421f79f0637a91df18509641c15835f15666423a",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\d6\\d631a41df160747ff13b666cc5b4444693e2047691683933f3b09f020d5c5ae1"
+        },
+        "index.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\f0\\f09df005a726499d55ea8cf6133949296ec121ff91b68be28fc42ac1d471065e",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\df\\dfc88dacd012730076d88c1d3dc292365d7d64d826a348ca63bc8e96d31e7ee5"
+        }
+      }
+    },
+    "4c4fa936-087e-4a2b-94d6-eee1bd4fe075": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796825350118,
+      "endedAt": 1796825350203,
+      "files": {
+        "assets/ui/ui_04_dashboard.png": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\e8\\e82765a22745b84ebf545674df471e735230fab6850605be457dfa5e17899455",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\7a\\7a8a027024fd5d7714234eeec18f3941ad610a425617faaf6547e8553b308c5f"
+        },
+        "assets/ui/ui_06_claim_explorer.png": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\bf\\bfea6bd880d39cba28273b256de5a901dfa09db7644e4e4c6b2050b26061eb1e",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\44\\44e3a166ab8e7f2a1a681bd3f8ea1dae459a3b5d17e11c3e8c5777d43bbed64a"
+        },
+        "assets/ui/ui_07_evaluation.png": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\91\\9131b9f79da8b967e3591cdc658c7bc1e32fae095c557d644304525eff6c8c65",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\9c\\9c1885eeb3cf53bc63c93f322774ecce15bd33b7b097077f6cc12ad2be8b0259"
+        },
+        "assets/ui/ui_query_claims.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\25\\253ff4cd28b05c7f414f8857e096e57fa50feb57916402928d2eed1dd52d83f0"
+        },
+        "assets/ui/ui_query_empty.png": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\59\\59772eb4d274f8cfe9f003310a077999ca521031d0d210cae5fd02cda42fd994",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\c9\\c94836e7e0aca4b0430132c463e6f89f3afe8ee07190f739038232333289814b"
+        },
+        "assets/ui/ui_query_result.png": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\d7\\d73d7297414f451fa849399fb5db141eed90a834cdb5a8d8e3ee104df762b837",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\54\\54536bde0612972acfb246d7c3942181832bc50ea088525a2579688adb59799e"
+        },
+        "assets/ui/ui_query_typed.png": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\19\\196be62544ab7f16e7ae39079709a71bab735798df07f703c1f460980021b314",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\a3\\a3dea550954d6682f812fdc4556ede7c1fb4dcb918da71a8f2eda175261a0099"
+        },
+        "capture_ui.mjs": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\fa\\fa5393891fc963a72d33cb47ea9f3ebe24ca2df73a7712f67194f8c90bc322bb",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\98\\98bc27eece65efbb0e6b51a857e87140b31a134b70e18f7556c34d98887258a1"
+        },
+        "compositions/scene_04_walkthrough.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\c1\\c1d2527e1953d8440a7d387eaf50fe1f9b0a1b1a57dda4cbb0f65b824a8652fa",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\c3\\c3bdea1a94a91e76a85df14e5b1375700df0427b7adb87a221777b2aba9bcaaf"
+        }
+      }
+    },
+    "8e3db3be-9d62-41e2-9c89-4fbffe1a3c97": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796827983534,
+      "endedAt": 1796827983642,
+      "files": {
+        "assets/audio/01_dashboard.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\40\\405a85f0815870ec5fb6af3cbc0ce127d9ead3e20c9eb1bc4983b13aaf780e92"
+        },
+        "assets/audio/02_query.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\fc\\fc9abae5dbba3242edb98a6141737e57e6c14b1a7e6c14f6458b26bc33dd5b1f"
+        },
+        "assets/audio/03_claims.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\45\\454af128fe60fbcaa50c08b56fc13ddc7b5e4fb3b0990a64d38a3b450c982d3d"
+        },
+        "assets/audio/04_history.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\9f\\9fbf3088fe71f7f887aaed7668ff5be7fee165ae520607c7a41536fb1d0d2670"
+        },
+        "assets/audio/05_evaluation.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\43\\43e703dd143ae8ee4bc35c71a9d76739f7575010c66ed78baf788840c6477f28"
+        },
+        "assets/screens/01_dashboard.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\d0\\d0039145e694e5acec1f6e622e0dab1ec57fd22754f7fce042f636eb92fbfef7"
+        },
+        "assets/screens/02_query.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\14\\14d5ac773bbc40b8e4c850d575e589898e5603a77c9a734098807416515ac7d1"
+        },
+        "assets/screens/03_claims.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\01\\01943ee35c88bc696abb14ad920c4b3ee7af61e813b6a5e65e8d7f64a9e6b993"
+        },
+        "assets/screens/04_history.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\70\\70bb78b12a147e016ea0c7beb9c0226fb2e4e62039b5e99aae155984b70ae168"
+        },
+        "assets/screens/05_evaluation.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\94\\942784373f27a80f0d60f4df7431eb9ebda10ccd27b693f05ec1fbac14900bdc"
+        },
+        "compositions/scene_01_problem.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\fe\\fe1ba297265c126a8b6bfeb986f971ed6c081246672ad0931edac2802dae899e",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\31\\31a80bd35dc30d0311fd47e6a01c537a75364b5bec6837769bea5ccef12c26a8"
+        },
+        "compositions/scene_02_implemented.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\3a\\3afe7036ab95c140051e4f3c3861cd0ee2d81e94629382a46d711ef6b09bf9cb",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\c1\\c1b728106dfdb35634aeeac2d292551fe7734c12fc8223822c2d1112e94170ca"
+        },
+        "compositions/scene_03_architecture.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\34\\34b912d867ed75093db438e5991193c936ba754ecc5bc10401e5dec4dfb661b7",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\2e\\2ec77a618fae5b3fa9205957a97da9d77de7c55c499fd0c60ffd6118cd0e9a83"
+        },
+        "compositions/scene_04_walkthrough.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\c3\\c3bdea1a94a91e76a85df14e5b1375700df0427b7adb87a221777b2aba9bcaaf",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\71\\7140fc9fae1e015dba0da25f640aded387e163e7bede1f071062c42ea468a38c"
+        },
+        "compositions/scene_05_closing.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\d6\\d631a41df160747ff13b666cc5b4444693e2047691683933f3b09f020d5c5ae1",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\e5\\e5575cbca13b136cac122b4986784c20d5bb8f6f0cec6bd3e15982a02b5ae78c"
+        },
+        "index.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\df\\dfc88dacd012730076d88c1d3dc292365d7d64d826a348ca63bc8e96d31e7ee5",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\ab\\ab2fe8cac975b199c54ed6658df6af9882b0128c7d1fd46930ee14940a10636f"
+        }
+      }
+    },
+    "ea59c782-8275-41b6-b14d-25f20d45b7ae": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796828662406,
+      "endedAt": 1796828662439,
+      "files": {
+        "assets/audio_human/01_dashboard.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\af\\af58b7c374021ab71818f5da5d75a3f164fee08c91e8f5b709f40ed078d54c4f"
+        },
+        "assets/audio_human/02_query_input.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\95\\95e59e7e07e3c73832c3ba87fe7a9e8e8ca2ed2672bd29deab3ac4108d584e16"
+        },
+        "assets/audio_human/03_query_results.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\81\\81ab4080d1f8c908914621bfaffbdfc740cd6a42e90c0b6ada7115219a807d83"
+        },
+        "assets/audio_human/04_claim_explorer.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\db\\dbfc1b2054c574f050139c3417a2a3d3e2f3264cde34323702babdec9c90ca88"
+        },
+        "assets/audio_human/05_evaluation.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\95\\9537c70b86870738c12e794e3c373f1a902a0e1ffbe7821b028594d51b58e082"
+        },
+        "assets/audio_human/06_history_closing.mp3": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\b0\\b0faa9e2804f46e98c559487379dba0c6f3421af62f957ea26e904f4bbbb7634"
+        },
+        "compositions/ui_walkthrough.html": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\7b\\7b7182b615e647ca3a2de986e3c0148da09d4f284207cf6fd98742681e8db029"
+        },
+        "generate_narration.py": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\1b\\1bb534eff0b75a159d260fb9de93ad7f4c9539b8be74807081264d45b715c11c"
+        },
+        "index.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\ab\\ab2fe8cac975b199c54ed6658df6af9882b0128c7d1fd46930ee14940a10636f",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\74\\744c75ed7c4f572e5e6460f95ed2a3c5713706173fb5994b30c2c37aa3a85c71"
+        }
+      }
+    },
+    "a8552ef5-28ac-4db4-9fac-bb95b42ec312": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796829481629,
+      "endedAt": 1796829481855,
+      "files": {
+        "assets/ui_live/01_dashboard.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\d8\\d8779bea56df94e62716f4237e80bb487a9ce88b136929d975a25d8f4a41f8fb"
+        },
+        "assets/ui_live/02_query_empty.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\59\\592d3626ae912e8926d82b3de582a12a4fae95c6b3e9a1a6881915b50e38ff27"
+        },
+        "assets/ui_live/03_query_typed.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\9a\\9a61dbda218e2d4b573aeb8091af3682340f3f0059de361971ab769d8503d89f"
+        },
+        "assets/ui_live/03a_query_typing.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\6d\\6d9a51f998a2d5799da465616f8454527874a819095b31f5fffb3911aeba37b6"
+        },
+        "assets/ui_live/04_query_result.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\dd\\dd20afde075f64297dda2d9e9467cd0f310d470d799b2b2a08c1bb90c19a35e7"
+        },
+        "assets/ui_live/05_query_claim_expanded.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\22\\2296309926c0b7b6d8ff54814167b7f50dac632256ebe7f18b75969f8d02c1f7"
+        },
+        "assets/ui_live/06_claim_explorer.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\3a\\3aafb2210f758a6a7a1effd9bb6f9bd0499056b91141e1317cd1a46860dc404d"
+        },
+        "assets/ui_live/07_evaluation.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\98\\98fea0f6580f859cbe077409bfc5a9e857cbd46a3124b06537024e39fb8a8d9a"
+        },
+        "assets/ui_live/08_session_history.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\fb\\fbad46d62cbf281d6f49e26c1210f96c707b8879757effc9cf6a1218c8f795d9"
+        },
+        "assets/ui_live/09_source_explorer.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\23\\231f264d297cf29b5201756c0b1b729e21d5534f22335678bb11115cf7bdbdb3"
+        },
+        "assets/ui_live/10_system_monitor.png": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\c4\\c428db8003630f7d19dd5d45a0774c8987276855fc423d6135b259b490a62b07"
+        },
+        "capture_ui.mjs": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\98\\98bc27eece65efbb0e6b51a857e87140b31a134b70e18f7556c34d98887258a1",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\3b\\3b3cd2844a694437248713d717048a67f6857c21dafd29259daf9f201087592b"
+        },
+        "clone_voice_narration.py": {
+          "before": null,
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\1b\\1b80eeea57c284dc11bc183207880215aa03db03fe1c8dc7c85e1abfe4cc1b6e"
+        },
+        "compositions/ui_walkthrough.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\7b\\7b7182b615e647ca3a2de986e3c0148da09d4f284207cf6fd98742681e8db029",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\34\\34ad66f65e672f5014cd6f1965e4d164be7dd5652f6ebd28ec7e2d1d918bd252"
+        },
+        "index.html": {
+          "before": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\74\\744c75ed7c4f572e5e6460f95ed2a3c5713706173fb5994b30c2c37aa3a85c71",
+          "after": "C:\\Users\\Lenovo\\.cache\\hyperframes\\history\\a21a832f-1605-4de2-98c9-4472e0d6487d\\blobs\\09\\0954709644d08faa49444526f06c1260c9d198f9cc679181188aa23e858cc0c7"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "94238083-8ade-4d5e-9045-a90db24259df"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "94238083-8ade-4d5e-9045-a90db24259df",
+        "scope": "project",
+        "report": "D:\\VerMed-X_PRO\\VeriMed-X\\demo_video\\.hyperframes\\artifacts\\checks\\94238083-8ade-4d5e-9045-a90db24259df.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796817768589,
+        "contentHash": "b00396987394fb1bf2cfcf7504a8597f46a76b872ef507114635bca58d423d06",
+        "revision": null,
+        "inputFingerprint": "9fabb1af2533c0aad9dd82374602a89d4708e446243e75ca3b5ce69f2cd97368",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "db14c75a-d375-4a87-8b21-65f5ea1b2028",
+      "completedAt": 1796829821324,
+      "output": "D:\\VerMed-X_PRO\\VeriMed-X\\demo_video\\out\\verimedx_demo.mp4",
+      "status": "completed",
+      "revision": "a8552ef5-28ac-4db4-9fac-bb95b42ec312"
+    },
+    "retainedRevisions": [
+      "a8552ef5-28ac-4db4-9fac-bb95b42ec312",
+      "ea59c782-8275-41b6-b14d-25f20d45b7ae"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

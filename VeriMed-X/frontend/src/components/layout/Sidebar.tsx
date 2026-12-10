@@ -1,10 +1,12 @@
-// Sidebar — Kinetic Typography brutalist top navigation bar.
-// Status dot + counts come from useHealth / useMetrics and auto-refresh every 30 s.
+// Header — developer-centric top navigation with geometric brand mark,
+// centred nav, theme toggle and a square primary CTA. Collapses into a
+// full-screen menu on small screens.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   Activity,
+  ArrowUpRight,
   BarChart3,
   Database,
   History,
@@ -15,129 +17,191 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useHealth, useMetrics } from "@/hooks/useApi";
+import { useHealth } from "@/hooks/useApi";
+import { ThemeToggle } from "@/components/theme/ThemeProvider";
 
 const NAV = [
-  { to: "/",            label: "Dashboard",        icon: Home        },
-  { to: "/query",       label: "Medical Query",    icon: Stethoscope },
-  { to: "/claims",      label: "Claim Explorer",   icon: Search      },
-  { to: "/evaluation",  label: "Evaluation",       icon: BarChart3   },
-  { to: "/history",     label: "Session History",  icon: History     },
-  { to: "/sources",     label: "Source Explorer",  icon: Database    },
-  { to: "/system",      label: "System Monitor",   icon: Activity    },
+  { to: "/",            label: "Dashboard",       icon: Home        },
+  { to: "/query",       label: "Medical Query",   icon: Stethoscope },
+  { to: "/claims",      label: "Claims",          icon: Search      },
+  { to: "/evaluation",  label: "Evaluation",      icon: BarChart3   },
+  { to: "/history",     label: "History",         icon: History     },
+  { to: "/sources",     label: "Sources",         icon: Database    },
+  { to: "/system",      label: "System",          icon: Activity    },
 ] as const;
 
-const STATUS_DOT: Record<string, string> = {
-  ok:       "#DFE104",
-  degraded: "#f97316",
-  error:    "#ef4444",
-};
+function BrandMark() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <path
+        d="M13 1.5 24.5 13 13 24.5 1.5 13 13 1.5Z"
+        stroke="var(--text-strong)"
+        strokeWidth="1.4"
+      />
+      <path d="M13 7 19 13 13 19 7 13 13 7Z" fill="var(--accent)" />
+      <path d="M13 2v6M13 18v6M2 13h6M18 13h6" stroke="var(--text-muted)" strokeWidth="1" />
+    </svg>
+  );
+}
 
 export function Sidebar() {
-  const { data: health }  = useHealth();
-  const { data: metrics } = useMetrics();
-  const location          = useLocation();
+  const { data: health } = useHealth();
+  const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const dotColor          = STATUS_DOT[health?.status ?? "error"] ?? "#ef4444";
-  const statusLabel       =
-    health?.status === "ok"        ? "All OK" :
-    health?.status === "degraded"  ? "Degraded" :
-                                     "Offline";
+
+  const status = health?.status ?? "error";
+  const statusClass =
+    status === "ok" ? "is-pass" : status === "degraded" ? "is-warn" : "is-fail";
+  const statusLabel =
+    status === "ok" ? "All systems" : status === "degraded" ? "Degraded" : "Offline";
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  const isActive = (to: string) =>
+    to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#09090B] border-b-2 border-[#3F3F46]">
-      <div className="max-w-[95vw] mx-auto min-h-[68px] py-2 flex items-center justify-between gap-4">
-        {/* Left: Brand lockup */}
-        <NavLink
-          to="/"
-          className="flex items-center gap-3 shrink-0 group"
-          onClick={() => setMobileOpen(false)}
-        >
-          <span className="bg-[#DFE104] text-black px-2 py-1 text-xs font-bold uppercase tracking-tighter">
-            V-X
-          </span>
-          <span className="text-lg md:text-xl font-bold uppercase tracking-tighter text-[#FAFAFA] group-hover:text-[#DFE104] transition-colors duration-300">
-            VeriMed-X
-          </span>
-          <span className="hidden xl:inline text-xs font-bold uppercase tracking-widest text-[#A1A1AA]">
-            v1.0.0
-          </span>
-        </NavLink>
+    <>
+      <header
+        className="sticky top-0 z-50 w-full border-b"
+        style={{
+          borderColor: "var(--border)",
+          background: "color-mix(in srgb, var(--bg) 82%, transparent)",
+          backdropFilter: "blur(14px)",
+          WebkitBackdropFilter: "blur(14px)",
+        }}
+      >
+        <div className="shell flex h-[72px] items-center justify-between gap-4">
+          {/* Brand */}
+          <NavLink to="/" className="flex shrink-0 items-center gap-2.5">
+            <BrandMark />
+            <span className="text-[19px] font-medium tracking-[-0.02em] text-[var(--text-strong)]">
+              VeriMed-X
+            </span>
+            <span className="mono hidden text-[11px] text-[var(--text-muted)] xl:inline">
+              v1.0
+            </span>
+          </NavLink>
 
-        {/* Center/Right: Desktop uppercase nav + live status */}
-        <nav className="hidden lg:flex items-center gap-1">
-          {NAV.map(({ to, label }) => {
-            const active = to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
-            return (
+          {/* Centre nav */}
+          <nav className="hidden items-center gap-1 lg:flex">
+            {NAV.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
                 className={cn(
-                  "px-3 py-2.5 text-xs xl:text-sm font-bold uppercase tracking-tighter whitespace-nowrap transition-colors duration-300",
-                  active
-                    ? "bg-[#DFE104] text-black"
-                    : "text-[#FAFAFA] hover:bg-[#DFE104] hover:text-black",
+                  "relative px-3 py-2 text-[15px] transition-colors duration-200",
+                  isActive(to)
+                    ? "text-[var(--text-strong)]"
+                    : "text-[var(--text-muted)] hover:text-[var(--text)]",
                 )}
               >
                 {label}
+                {isActive(to) && (
+                  <span
+                    className="absolute inset-x-3 -bottom-[1px] h-[2px]"
+                    style={{ background: "var(--accent)" }}
+                  />
+                )}
               </NavLink>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
 
-        <div className="hidden xl:flex items-center gap-3 border-l-2 border-[#3F3F46] pl-4 text-xs font-bold uppercase tracking-wider shrink-0">
-          <span className="w-2.5 h-2.5 shrink-0" style={{ background: dotColor }} aria-hidden />
-          <span className="text-[#FAFAFA]">System: {statusLabel}</span>
-          <span className="text-[#3F3F46]">/</span>
-          <span className="text-[#A1A1AA]">
-            {metrics ? `${metrics.total_claims} claims · ${metrics.total_sessions} sessions` : "Loading metrics…"}
-          </span>
+          {/* Right cluster */}
+          <div className="flex items-center gap-2.5">
+            <span className={cn("v-chip hidden md:inline-flex", statusClass)}>
+              <span className="dot" />
+              {statusLabel}
+            </span>
+            <ThemeToggle />
+            <NavLink to="/query" className="btn-square hidden sm:inline-flex">
+              New query
+              <ArrowUpRight size={14} />
+            </NavLink>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="icon-btn lg:hidden"
+              aria-label="Open navigation"
+            >
+              <Menu size={18} />
+            </button>
+          </div>
         </div>
+      </header>
 
-        {/* Mobile menu toggle (44px+ target) */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          className="lg:hidden h-11 w-11 border-2 border-[#3F3F46] flex items-center justify-center text-[#FAFAFA] hover:bg-[#DFE104] hover:text-black hover:border-[#DFE104] transition-colors duration-300"
-          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
-        >
-          {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-        </button>
-      </div>
-
-      {/* Mobile navigation drawer */}
+      {/* Full-screen mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#09090B] border-t-2 border-[#3F3F46] px-4 py-4 space-y-2">
-          {NAV.map(({ to, label, icon: Icon }) => {
-            const active = to === "/" ? location.pathname === "/" : location.pathname.startsWith(to);
-            return (
+        <div
+          className="fixed inset-0 z-[100] flex flex-col lg:hidden"
+          style={{ background: "var(--bg)" }}
+        >
+          <div className="flex h-[72px] items-center justify-between border-b px-5"
+               style={{ borderColor: "var(--border)" }}>
+            <div className="flex items-center gap-2.5">
+              <BrandMark />
+              <span className="text-[19px] font-medium text-[var(--text-strong)]">VeriMed-X</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              className="icon-btn"
+              aria-label="Close navigation"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          <nav className="flex-1 overflow-y-auto px-5 py-8">
+            {NAV.map(({ to, label, icon: Icon }, i) => (
               <NavLink
                 key={to}
                 to={to}
                 onClick={() => setMobileOpen(false)}
-                className={cn(
-                  "flex items-center gap-3 px-4 min-h-[44px] text-sm font-bold uppercase tracking-tighter border-2 transition-colors duration-300",
-                  active
-                    ? "bg-[#DFE104] border-[#DFE104] text-black"
-                    : "border-[#3F3F46] text-[#FAFAFA] hover:bg-[#DFE104] hover:text-black hover:border-[#DFE104]",
-                )}
+                className="flex items-center justify-between border-b py-5"
+                style={{ borderColor: "var(--border)" }}
               >
-                <Icon size={16} className="shrink-0" />
-                <span>{label}</span>
+                <span className="flex items-center gap-4">
+                  <span className="mono text-[11px] text-[var(--text-muted)]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className={cn(
+                      "headline text-[28px]",
+                      isActive(to) ? "text-[var(--accent-ink)]" : "text-[var(--text-strong)]",
+                    )}
+                  >
+                    {label}
+                  </span>
+                </span>
+                <Icon size={18} className="text-[var(--text-muted)]" />
               </NavLink>
-            );
-          })}
-          <div className="pt-3 mt-2 border-t-2 border-[#3F3F46] flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
-            <span className="flex items-center gap-2 text-[#FAFAFA]">
-              <span className="w-2.5 h-2.5" style={{ background: dotColor }} aria-hidden />
-              System: {statusLabel}
-            </span>
-            <span>
-              {metrics ? `${metrics.total_claims} claims · ${metrics.total_sessions} sessions` : "Loading metrics…"}
-            </span>
+            ))}
+          </nav>
+
+          <div className="border-t px-5 py-6" style={{ borderColor: "var(--border)" }}>
+            <div className="mb-4 flex items-center justify-between">
+              <span className={cn("v-chip", statusClass)}>
+                <span className="dot" />
+                {statusLabel}
+              </span>
+              <ThemeToggle />
+            </div>
+            <NavLink to="/query" className="btn-square w-full" onClick={() => setMobileOpen(false)}>
+              New query <ArrowUpRight size={14} />
+            </NavLink>
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

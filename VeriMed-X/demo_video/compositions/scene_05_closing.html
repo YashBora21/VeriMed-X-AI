@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; overflow: hidden; background: #0f172a; }
+    #shot-5 { width: 1920px; height: 1080px; display: block; transform-origin: center center; }
+  </style>
+  <div id="root" data-composition-id="scene_05_closing">
+    <img id="shot-5" src="assets/screens/05_evaluation.png" alt="Evaluation Tab" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Full view -> zoom into verdict donut & confidence chart -> zoom into top sources & safety miss -> zoom out
+    tl.to("#shot-5", { scale: 1.0, x: 0, y: 0, duration: 1.8 })
+      .to("#shot-5", { scale: 1.35, x: -90, y: 80, duration: 2.0, ease: "power2.inOut" }, 3.0)
+      .to("#shot-5", { scale: 1.35, x: -90, y: -150, duration: 2.0, ease: "power2.inOut" }, 10.5)
+      .to("#shot-5", { scale: 1.0, x: 0, y: 0, duration: 1.8, ease: "power2.inOut" }, 18.0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene_05_closing"] = tl;
+  </script>
+</template>

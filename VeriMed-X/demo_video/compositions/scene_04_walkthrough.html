@@ -1,0 +1,18 @@
+<template>
+  <style>
+    #root { width: 1920px; height: 1080px; overflow: hidden; background: #0f172a; }
+    #shot-4 { width: 1920px; height: 1080px; display: block; transform-origin: center center; }
+  </style>
+  <div id="root" data-composition-id="scene_04_walkthrough">
+    <img id="shot-4" src="assets/screens/04_history.png" alt="Session History Tab" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Full view -> zoom into session row & Open button -> zoom out
+    tl.to("#shot-4", { scale: 1.0, x: 0, y: 0, duration: 1.5 })
+      .to("#shot-4", { scale: 1.38, x: -110, y: 90, duration: 2.0, ease: "power2.inOut" }, 2.5)
+      .to("#shot-4", { scale: 1.0, x: 0, y: 0, duration: 1.8, ease: "power2.inOut" }, 10.5);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene_04_walkthrough"] = tl;
+  </script>
+</template>

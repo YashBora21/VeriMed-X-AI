@@ -32,3 +32,7 @@ Thumbs.db
 *.log
 
 .hermes
+
+.demo_video
+.docs
+DEMO_SCRIPTS.md
